@@ -1,0 +1,71 @@
+# Benchmark Anything
+
+Run one experiment, keep its raw samples, and plot that run whenever you want. The first experiment counts matching event IDs with a linear scan in C, C++, Rust and Python.
+
+## Run a benchmark
+
+Use Python 3.9+ from the repository root. The runner uses the standard library. Install only the toolchains for the variants you select (cc, c++ or rustc on PATH for native variants).
+
+```sh
+python3 bench.py list
+run=$(python3 bench.py run membership --variants python --repeat 7 --seed 42)
+echo "$run"
+```
+
+Omit --variants to run all four. Each invocation creates a unique directory under runs/membership/. Input generation and native compilation happen before timing. Each implementation must return the expected count in a warm-up and every measured run. Variant order is shuffled within each round. Failed runs do not publish partial results.
+
+## Plot one saved run
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-plot.txt
+.venv/bin/python bench.py plot "$run"
+.venv/bin/python bench.py plot "$run" --output comparison.svg
+```
+
+The default chart is latency.png in that run directory. Each dot is a sample and each horizontal bar is a median. The title lists the run's settings, and the footer lists compiler versions, CPU, OS and commit, so a posted chart says exactly what it measured. Pass a previous run directory at any time, even on a machine without the native compilers. The CSV is also suitable for independent notebooks or plotting scripts. Copy the entire run directory to share it.
+
+| Saved file | Contents |
+| --- | --- |
+| input.bin | Exact fixture supplied to each subprocess |
+| samples.csv | Round, variant and whole-process elapsed nanoseconds |
+| run.json | Experiment, parameters, seed, input digest, correctness result, Git revision/status, platform, compiler/runtime versions and build options |
+
+## Membership workload
+
+Input consists of little-endian unsigned 32-bit words: allowlist length, its keys, then all event IDs. Each matching event contributes one to the output, including repeated events. The seeded fixture uses 128 distinct keys and 8,192 queries, half hits. Implementations use linear search. Python uses built-in list membership.
+
+Timings start when the runner launches the process and end after it collects stdout. They include startup, input transfer, parsing, lookup and output. Implementations use their own input routines. Interpret these as command-line program latencies. Isolating lookup cost would require a separate in-process timing experiment.
+
+## Add an experiment
+
+Create experiments/<name>/experiment.py beside its implementation files. The CLI discovers it automatically. Follow the membership example or start with this interface:
+
+```python
+VARIANTS = {
+    "python": (None, "solution.py"),
+    "c": (["cc", "-O3", "solution.c"], None),
+}
+
+def fixture(seed):
+    # Example task: read one ASCII integer and print its square.
+    value = seed % 100
+    return str(value).encode(), str(value ** 2).encode(), {"value": value}
+```
+
+Each variant reads identical bytes on stdin and writes the expected answer to stdout. Build commands run in the experiment folder and the runner appends -o and a temporary binary path. Python variants run using the runner's interpreter. The fixture returns input bytes, expected output bytes (compared after stripping stdout whitespace) and JSON-serializable parameters. Save diagnostics to stderr. Use --variants to develop one implementation at a time. For publication, run a committed revision and keep its run folder with the chart.
+
+## Rust membership study
+
+The rust_membership experiment compares a borrowed slice scan, an owned sorted Vec with binary search, and Rust's standard HashSet. Each uses the same u32 input. Requires rustc 1.66 or newer. It builds fresh optimized binaries with the installed compiler.
+
+```sh
+run=$(python3 bench.py run rust_membership --keys 128 --queries 8192 --hit-percent 50 --repeat 15)
+python3 bench.py plot "$run" --metric lookup
+python3 bench.py plot "$run" --metric build
+python3 bench.py plot "$run" --metric process
+```
+
+Each command writes its own chart (lookup.png, build.png, latency.png). Lookup time covers one pass through the queries after constructing the index. Build time includes additional work on top of the decoded keys: borrowing for scan, copying and sorting for sorted, or allocating and inserting for hash. The scan's build measurement is near timer overhead. Process time also includes spawning, decoding, output and teardown. Raw stage values in samples.csv are nanoseconds per batch. The lookup plot divides by the actual query count. Each round launches fresh processes. Rust's default hash seeds can vary across processes. Warm-up is a separate process.
+
+To study a crossover, run the same seed, query count and hit percentage with 8, 128 and 8192 keys. Then hold key count fixed and vary queries to explore whether index construction pays off. Use 0 or 100 for --hit-percent to isolate misses or hits. A requested percentage is rounded down to an integer number of hits. Changing key count regenerates the fixture. Compare variants within each run on identical bytes.
