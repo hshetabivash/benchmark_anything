@@ -55,3 +55,65 @@ FIGURES = {
         "subtitle": "Compiled program on disk · Python runs as a script, so it has none",
     },
 }
+
+
+# The posting series (bench.py series), simplest idea first. Each entry is a
+# branded figure: metric, kind (bars, dots, tail, waterfall) and its text.
+# Templates can use {best}, {worst}, {ratio}, {repeats}, and per variant
+# {value_<name>}, {num_<name>}, {p90_<name>}, {p99_<name>}.
+SERIES = [
+    {
+        "id": "hellos-per-second", "metric": "rate", "unit": "hellos/s", "best_chip": "MOST",
+        "kicker": "Hello, world · how many per second",
+        "headline": "In one second, C says hello {num_c_static} times",
+        "subtitle": "Start, print “Hello, world”, exit, repeat · median of {repeats} runs",
+        "caption": "hellos per second · higher is better · bars show the median of {repeats} runs",
+    },
+    {
+        "id": "startup-time", "metric": "process",
+        "kicker": "Hello, world · startup time",
+        "headline": "{worst} is {ratio:.0f}× slower to say hello",
+        "subtitle": "Time to start, print “Hello, world” and exit · median of {repeats} runs per program",
+    },
+    {
+        "id": "peak-memory", "metric": "memory",
+        "kicker": "Hello, world · peak memory",
+        "headline": "{worst} needs {worst_value} to say hello",
+        "subtitle": "Peak resident memory while printing “Hello, world” · median of {repeats} runs",
+    },
+    {
+        "id": "executable-size", "metric": "size",
+        "kicker": "Hello, world · executable size",
+        "headline": "Static linking makes C {ratio:.0f}× bigger",
+        "subtitle": "Compiled program on disk · Python runs as a script, so it has none",
+    },
+    {
+        "id": "where-python-time-goes", "metric": "process", "kind": "waterfall",
+        "kicker": "Hello, world · where Python’s time goes",
+        "headline": "Where Python’s {value_python} goes",
+        "subtitle": "Each step is the extra time over the step above it · medians of {repeats} runs",
+        "steps": [("Start any process", "c_static"),
+                  ("Start the interpreter", "python_nosite"),
+                  ("Import the site module", "python")],
+        "total": "Python, start to exit",
+    },
+    {
+        "id": "system-calls", "metric": "syscalls",
+        "kicker": "Hello, world · system calls",
+        "headline": "Python: {num_python} system calls to say hello",
+        "subtitle": "Requests to the operating system during one run, counted with strace",
+        "caption": "system calls in one run · fewer means less startup work",
+    },
+    {
+        "id": "every-run", "metric": "process", "kind": "dots",
+        "kicker": "Hello, world · every run",
+        "headline": "{repeats} runs each: the gap never closes",
+        "subtitle": "Slowest C++ run: {max_cpp} · fastest Python run: {min_python_nosite}",
+    },
+    {
+        "id": "slowest-runs", "metric": "process", "kind": "tail",
+        "kicker": "Hello, world · slowest runs",
+        "headline": "Python’s slowest 1% of runs: {p99_python}",
+        "subtitle": "Median, slowest 10% and slowest 1% of {repeats} runs per program",
+    },
+]

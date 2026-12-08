@@ -144,6 +144,28 @@ def cpu_name():
     return platform.processor() or "unknown"
 
 
+def trace(commands, fixture, directory):
+    """One extra run per variant under strace -f -c: total system calls, and the
+    shared libraries each compiled program loads (from ldd). Linux only."""
+    calls, libraries = {}, {}
+    if not shutil.which("strace"):
+        print("--trace: strace not found; skipping system-call counts", file=sys.stderr)
+        return calls, libraries
+    for name, command in commands.items():
+        out = Path(directory) / f"strace-{name}.txt"
+        subprocess.run(["strace", "-f", "-c", "-o", str(out), *command], input=fixture,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+        for line in out.read_text().splitlines():
+            fields = line.split()
+            if fields and fields[-1] == "total":
+                calls[name] = int(fields[3])
+        if shutil.which("ldd") and not command[0].endswith(("python", Path(sys.executable).name)):
+            result = subprocess.run(["ldd", command[0]], capture_output=True, text=True)
+            libraries[name] = [line.split()[0] for line in result.stdout.splitlines()
+                               if "=>" in line or line.strip().startswith("/")]
+    return calls, libraries
+
+
 def run(args):
     path = experiments()[args.experiment]
     workload = load(path)
@@ -186,6 +208,7 @@ def run(args):
         launcher = None if args.no_launcher else build_launcher(stage)
         for command in commands.values():
             checked_call(command, inputs, expected, stages, launcher)
+        syscalls, libraries = trace(commands, inputs, stage) if args.trace else ({}, {})
         order = random.Random(args.seed)
         with (data / "samples.csv").open("w", newline="") as f:
             writer = csv.writer(f)
@@ -201,7 +224,8 @@ def run(args):
                         build_commands={n: workload.VARIANTS[n][0] for n in variants},
                         run_commands={n: [Path(c).name if os.path.isabs(c) else c for c in cmd]
                                       for n, cmd in commands.items()},
-                        binary_bytes=binary_bytes, labels=getattr(workload, "LABELS", {}),
+                        binary_bytes=binary_bytes, syscalls=syscalls, shared_libraries=libraries,
+                        labels=getattr(workload, "LABELS", {}),
                         title=getattr(workload, "TITLE", None),
                         os=platform.platform(), architecture=platform.machine(),
                         cpu=cpu_name(), logical_cpus=os.cpu_count(), commit=git_info("rev-parse", "HEAD"),
@@ -213,54 +237,76 @@ def run(args):
     print(destination)
 
 
-def chart_data(args):
-    folder = args.run_dir
-    meta = json.loads((folder / "run.json").read_text())
-    with (folder / "samples.csv").open() as f:
+METRICS = ("process", "rate", "build", "lookup", "memory", "size", "syscalls")
+
+
+def load_run(folder):
+    meta = json.loads((Path(folder) / "run.json").read_text())
+    with (Path(folder) / "samples.csv").open() as f:
         rows = list(csv.DictReader(f))
+    source = ROOT / "experiments" / meta["experiment"] / "experiment.py"
+    module = load(source) if source.exists() else None
+    return meta, rows, module
+
+
+def available_metrics(meta, rows):
+    """metric -> (column or metadata key, transform, description, unit, higher is better)"""
     columns = rows[0].keys() if rows else ()
-    metrics = {"process": ("elapsed_ns", 1e6, "Time to start, run and exit", "ms")}
+    metrics = {
+        "process": ("elapsed_ns", lambda v: v / 1e6, "Time to start, run and exit", "ms", False),
+        "rate": ("elapsed_ns", lambda v: 1e9 / v, "Completed runs per second", "runs/s", True),
+    }
     if "build_ns" in meta.get("stages", []):
-        metrics["build"] = ("build_ns", 1e3, "Additional index construction", "µs")
+        metrics["build"] = ("build_ns", lambda v: v / 1e3, "Additional index construction", "µs", False)
     if "lookup_ns" in meta.get("stages", []):
-        metrics["lookup"] = ("lookup_ns", meta["settings"]["queries"], "Lookup time", "ns/query")
+        q = meta["settings"]["queries"]
+        metrics["lookup"] = ("lookup_ns", lambda v: v / q, "Lookup time", "ns/query", False)
     if "peak_rss_kib" in columns and all(row["peak_rss_kib"] for row in rows):
-        metrics["memory"] = ("peak_rss_kib", 1024, "Peak resident memory", "MiB")
+        metrics["memory"] = ("peak_rss_kib", lambda v: v / 1024, "Peak resident memory", "MiB", False)
     if meta.get("binary_bytes"):
-        metrics["size"] = (None, 1024, "Executable size", "KiB")
-    if args.metric not in metrics:
+        metrics["size"] = ("meta:binary_bytes", lambda v: v / 1024, "Executable size", "KiB", False)
+    if meta.get("syscalls"):
+        metrics["syscalls"] = ("meta:syscalls", lambda v: v, "System calls in one run", "calls", False)
+    return metrics
+
+
+def chart_data(args, metric=None, figure=None):
+    folder = args.run_dir
+    metric = metric or args.metric
+    meta, rows, module = load_run(folder)
+    metrics = available_metrics(meta, rows)
+    if metric not in metrics:
         raise ValueError(f"This run supports: {', '.join(metrics)}")
-    column, divisor, label, unit = metrics[args.metric]
-    if column:
+    column, transform, label, unit, higher = metrics[metric]
+    single = column.startswith("meta:")
+    if single:
+        groups = {name: [transform(value)] for name, value in meta[column[5:]].items()}
+    else:
         groups = {name: [] for name in meta["variants"]}
         for row in rows:
-            groups[row["variant"]].append(int(row[column]) / divisor)
-    else:
-        groups = {name: [size / divisor] for name, size in meta["binary_bytes"].items()}
+            groups[row["variant"]].append(transform(int(row[column])))
     settings = " · ".join(f"{key}={value}" for key, value in meta["settings"].items())
     title = meta.get("title")
     if isinstance(title, dict):  # an experiment may title each metric separately
-        title = title.get(args.metric)
+        title = title.get(metric)
     heading = title or meta["experiment"] + (f" · {settings}" if settings else "")
-    if column:
-        detail = f"Each dot is one run ({meta['repeats']} per variant); the line marks the median"
+    if single:
+        detail = "One value per variant"
     else:
-        detail = "Compiled output for each variant, in bytes on disk"
+        detail = f"Each dot is one run ({meta['repeats']} per variant); the line marks the median"
     # "rustc 1.97.0 (2d8144b78 2026-07-07)" -> "rustc 1.97.0": drop build hashes and distro tags.
     tools = sorted({re.sub(r"^.*?clang version ", "clang ", re.sub(r"\s*\([^)]*\)", "", v))
                     for v in meta["tool_versions"].values()})
-    labels = {name: meta.get("labels", {}).get(name, name) for name in groups}
-    # Presentation text for branded figures comes from the experiment's FIGURES, when present.
-    source = ROOT / "experiments" / meta["experiment"] / "experiment.py"
-    module = load(source) if source.exists() else None
-    figure = getattr(module, "FIGURES", {}).get(args.metric, {})
+    labels = {name: meta.get("labels", {}).get(name, name) for name in meta["variants"]}
     labels.update({n: v for n, v in getattr(module, "LABELS", {}).items() if n in labels})
-    name = "latency" if args.metric == "process" else args.metric
+    if figure is None:  # presentation text for branded figures, from the experiment's FIGURES
+        figure = getattr(module, "FIGURES", {}).get(metric, {})
+    name = "latency" if metric == "process" else metric
     return dict(groups=groups, labels=labels, ylabel=f"{label} ({unit})", unit=unit,
                 title=[heading, detail], footer="; ".join(tools), tools=tools, log=args.log,
-                bars=column is None, metric=args.metric, repeats=meta["repeats"],
+                bars=single, metric=metric, repeats=meta["repeats"], higher_better=higher,
                 description=label, settings=settings, experiment=meta["experiment"],
-                figure=figure, theme=getattr(args, "theme", "dark")), folder / name
+                figure=figure, theme=getattr(args, "theme", "dark")), Path(folder) / name
 
 
 def plot_matplotlib(chart, dest):
@@ -297,6 +343,29 @@ def plot(args):
         print(path)
 
 
+def series(args):
+    """Render the experiment's SERIES: numbered branded figures, simplest first."""
+    meta, rows, module = load_run(args.run_dir)
+    specs = getattr(module, "SERIES", None)
+    if not specs:
+        raise ValueError(f"experiments/{meta['experiment']}/experiment.py defines no SERIES")
+    metrics = available_metrics(meta, rows)
+    ready = [spec for spec in specs if spec.get("metric", "process") in metrics]
+    for spec in specs:
+        if spec not in ready:
+            print(f"skipping {spec['id']}: this run has no {spec.get('metric')} data "
+                  f"(run with --trace for syscalls)", file=sys.stderr)
+    folder = args.output_dir or Path(args.run_dir) / "series" / args.theme
+    folder.mkdir(parents=True, exist_ok=True)
+    latex_plot = load(ROOT / "latex_plot.py")
+    for index, spec in enumerate(ready, start=1):
+        chart, _ = chart_data(args, metric=spec.get("metric", "process"), figure=spec)
+        chart["badge"] = f"{index} / {len(ready)}"
+        stem = folder / f"{index:02d}-{spec['id']}"
+        for path in latex_plot.render(chart, stem, args.formats, style="brand"):
+            print(path)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="action", required=True)
@@ -308,6 +377,8 @@ def main():
         target.add_argument("--seed", type=int, default=default(42))
         target.add_argument("--no-launcher", action="store_true", default=default(False),
                             help="time from the runner instead of tools/launch.c; skips peak memory")
+        target.add_argument("--trace", action="store_true", default=default(False),
+                            help="also count system calls per variant with strace (Linux)")
 
     run_options(runner, lambda value: value)
     workloads = runner.add_subparsers(dest="experiment", required=True)
@@ -319,8 +390,7 @@ def main():
             module.add_arguments(sub)
     chart = subs.add_parser("plot")
     chart.add_argument("run_dir", type=Path)
-    chart.add_argument("--metric", choices=["process", "build", "lookup", "memory", "size"],
-                       default="process")
+    chart.add_argument("--metric", choices=METRICS, default="process")
     chart.add_argument("--style", choices=["brand", "ranked", "columns"], default="brand",
                        help="brand: 16:9 headline figure for posting; ranked: every run as a dot; "
                             "columns: one column per variant (latex only)")
@@ -333,11 +403,20 @@ def main():
     chart.add_argument("--formats", nargs="+", default=["svg", "jpg"],
                        choices=["svg", "jpg", "png", "pdf", "tex"],
                        help="latex backend only (default: svg jpg)")
+    deck = subs.add_parser("series", help="render the experiment's SERIES of branded figures")
+    deck.add_argument("run_dir", type=Path)
+    deck.add_argument("--theme", choices=["dark", "light"], default="dark")
+    deck.add_argument("--formats", nargs="+", default=["svg", "jpg"],
+                      choices=["svg", "jpg", "png", "pdf", "tex"])
+    deck.add_argument("--output-dir", type=Path, help="default: <run>/series/<theme>")
+    deck.set_defaults(log=False)
     args = parser.parse_args()
     if args.action == "run":
         run(args)
     elif args.action == "plot":
         plot(args)
+    elif args.action == "series":
+        series(args)
     else:
         for name, path in experiments().items():
             print(name, ", ".join(load(path).VARIANTS))

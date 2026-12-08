@@ -28,6 +28,8 @@ python3 bench.py plot "$run" --metric memory                   # peak resident m
 python3 bench.py plot "$run" --metric size                     # compiled executable size
 python3 bench.py plot "$run" --style columns                   # one column per variant, in run order (also takes --log)
 python3 bench.py plot "$run" --formats svg jpg png pdf tex     # every format, including the .tex source
+python3 bench.py series "$run"                                 # the experiment's numbered figure series
+python3 bench.py series "$run" --theme light                   # same series on a light background
 python3 bench.py plot "$run" --output charts/comparison        # writes charts/comparison.svg and .jpg
 ```
 
@@ -41,7 +43,9 @@ python3 -m venv .venv
 .venv/bin/python bench.py plot "$run" --backend matplotlib --output comparison.png
 ```
 
-The default brand style is a 16:9 card for posting, rendered at 2400 x 1350 px in a dark or light theme. A headline states the finding, each program is a bar labelled with its median and its ratio to the best, bars are coloured by language (or one colour per row when variants are not language names), and the footer carries the toolchain and the @yab_dev mark. An experiment's FIGURES dict sets each metric's kicker, headline and subtitle; headlines can use {fastest}, {slowest}, {fastest_value}, {slowest_value} and {ratio:.0f}, filled from the run, and "spread": True adds a line over the middle 80% of runs. Without FIGURES the headline is written from the run. The ranked style shows every run as a dot, for readers who want the distribution. In the ranked and columns styles the title lists the run's settings (or the experiment's own TITLE), and the footer lists the compiler and runtime versions. CPU, OS and commit stay in run.json. Pass a previous run directory at any time, even on a machine without the native compilers. The CSV is also suitable for independent notebooks or plotting scripts. Copy the entire run directory to share it.
+The default brand style is a 16:9 card for posting, rendered at 2400 x 1350 px in a dark or light theme. A headline states the finding, each program is a bar labelled with its median and its ratio to the best, bars are coloured by language (or one colour per row when variants are not language names), and the footer carries the toolchain and the @yab_dev mark. An experiment's FIGURES dict sets each metric's kicker, headline and subtitle; headlines can use {fastest}, {slowest}, {fastest_value}, {slowest_value} and {ratio:.0f}, filled from the run, and "spread": True adds a line over the middle 80% of runs. Without FIGURES the headline is written from the run.
+
+An experiment's SERIES lists branded figures in posting order, simplest idea first; `bench.py series` renders them into `<run>/series/<theme>/` as `01-<id>.svg/.jpg`, `02-...`, each with a "2 / 8" badge. Each entry sets a metric (process, rate, memory, size, syscalls, build, lookup), a kind and its text. Kinds: bars (one labelled bar per program), dots (every run, log scale), tail (median, slowest 10% and slowest 1%), and waterfall (how one program's total builds up from other programs' medians, given as steps). Templates can also use {value_<variant>}, {num_<variant>}, {min_<variant>}, {max_<variant>}, {p90_<variant>} and {p99_<variant>}. Figures whose data a run lacks are skipped with a note; system-call figures need a run made with --trace. The ranked style shows every run as a dot, for readers who want the distribution. In the ranked and columns styles the title lists the run's settings (or the experiment's own TITLE), and the footer lists the compiler and runtime versions. CPU, OS and commit stay in run.json. Pass a previous run directory at any time, even on a machine without the native compilers. The CSV is also suitable for independent notebooks or plotting scripts. Copy the entire run directory to share it.
 
 | Saved file | Contents |
 | --- | --- |
@@ -51,7 +55,7 @@ The default brand style is a 16:9 card for posting, rendered at 2400 x 1350 px i
 
 ## How processes are timed
 
-The runner compiles tools/launch.c and starts every program through it. The launcher forks, execs the program, waits for it with wait4 and reports the elapsed time and the program's own peak resident memory. Launching directly from Python would report the runner's own memory as the program's peak, because Linux carries the replaced process image's high-water mark across exec. Pass --no-launcher to time from the runner instead; peak memory is then not recorded.
+The runner compiles tools/launch.c and starts every program through it. The launcher forks, execs the program, waits for it with wait4 and reports the elapsed time and the program's own peak resident memory. Launching directly from Python would report the runner's own memory as the program's peak, because Linux carries the replaced process image's high-water mark across exec. Pass --no-launcher to time from the runner instead; peak memory is then not recorded. Pass --trace to also run each variant once under `strace -f -c` (Linux) and record its total system calls and, for compiled programs, the shared libraries ldd lists; these extra runs are not timed.
 
 ## Membership workload
 

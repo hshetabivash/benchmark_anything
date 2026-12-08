@@ -31,7 +31,7 @@ DEFAULT_COLOUR = "2563A5"
 _SPECIAL = {
     "\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#",
     "_": r"\_", "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
-    "·": r"\textperiodcentered{}", "µ": r"$\mu$", "×": r"\texttimes{}",
+    "·": r"\textperiodcentered{}", "µ": r"$\mu$", "×": r"\texttimes{}", "→": r"$\rightarrow$", "\u00a0": "~",
     "–": r"--", "—": r"---",
 }
 
@@ -65,12 +65,26 @@ def _colours(names):
 
 
 # ---------------------------------------------------------------------------
-# Branded figure: a fixed 16:9 card for posting, rendered at 2400 x 1350 px.
+# Branded figures: fixed 16:9 cards for posting, rendered at 2400 x 1350 px.
+#
+# Every card shares one frame: a kicker (with an optional "3 / 8" series
+# badge), a headline that states the finding, a subtitle, the plot, a scale
+# caption and a footer with the toolchain and the brand mark. TeX measures the
+# headline and subtitle, and the plot fills whatever height is left.
+#
+# Kinds of plot inside the frame:
+#   bars       one bar per program, value and ratio tag at the end of each bar
+#   dots       every run as a dot, white line at the median (log scale)
+#   tail       median, 90th and 99th percentile per program (log scale)
+#   waterfall  how one program's total builds up from other programs' medians
 # ---------------------------------------------------------------------------
 
 BRAND = "@yab_dev"
+NBSP = "\u00a0"  # keeps a number and its unit on one line
 CANVAS_W, CANVAS_H = 16.0, 9.0          # cm
 RASTER_W, RASTER_H = 2400, 1350         # px for jpg / png
+MARGIN = 0.8
+FOOTER_H, PLOT_BOTTOM = 0.72, 1.8
 
 # One colour per language, tuned for each background. Every bar is also
 # labelled in text, so colour is never the only way to tell rows apart.
@@ -89,17 +103,21 @@ THEMES = {
         other="65A30D", cats=["2563EB", "EA580C", "16A34A", "9333EA", "DB2777", "0D9488", "CA8A04", "DC2626"]),
 }
 
-KICKERS = {"process": "Whole-program time", "build": "Index build time", "lookup": "Lookup time",
-           "memory": "Peak memory", "size": "Executable size"}
-BEST_WORD = {"process": "FASTEST", "build": "FASTEST", "lookup": "FASTEST",
-             "memory": "LOWEST", "size": "SMALLEST"}
+KICKERS = {"process": "Whole-program time", "rate": "Runs per second", "build": "Index build time",
+           "lookup": "Lookup time", "memory": "Peak memory", "size": "Executable size",
+           "syscalls": "System calls"}
+BEST_WORD = {"process": "FASTEST", "rate": "MOST", "build": "FASTEST", "lookup": "FASTEST",
+             "memory": "LOWEST", "size": "SMALLEST", "syscalls": "FEWEST"}
 UNIT_WORDS = {"ms": "milliseconds", "µs": "microseconds", "ns/query": "nanoseconds per query",
-              "MiB": "mebibytes (MiB)", "KiB": "kibibytes (KiB)"}
+              "MiB": "mebibytes (MiB)", "KiB": "kibibytes (KiB)", "calls": "system calls per run",
+              "runs/s": "completed runs per second"}
 DEFAULT_HEADLINES = {
-    "memory": "{slowest} uses {ratio:.0f}× the memory of {fastest}",
-    "size": "{slowest} is {ratio:.0f}× the size of {fastest}",
+    "rate": "{best} completes {ratio:.0f}× as many runs per second as {worst}",
+    "memory": "{worst} uses {ratio:.0f}× the memory of {best}",
+    "size": "{worst} is {ratio:.0f}× the size of {best}",
+    "syscalls": "{worst} makes {ratio:.0f}× the system calls of {best}",
 }
-DEFAULT_HEADLINE = "{fastest} is fastest; {slowest} takes {ratio:.0f}× as long"
+DEFAULT_HEADLINE = "{best} is fastest; {worst} takes {ratio:.0f}× as long"
 
 
 def _quantile(values, q):
@@ -119,8 +137,9 @@ def _nice_step(span, target=5):
     return 10 * power
 
 
-def _ratio_text(ratio):
-    return f"{ratio:.1f}×" if ratio < 9.95 else f"{ratio:.0f}×"
+def _ratio_text(ratio, fewer=False):
+    text = f"{ratio:.1f}×" if ratio < 9.95 else f"{ratio:.0f}×"
+    return text + " fewer" if fewer else text
 
 
 def _tick_text(value, step):
@@ -128,119 +147,124 @@ def _tick_text(value, step):
     return f"{value:,.{decimals}f}"
 
 
+def _em(size):
+    """Approximate width of one bold Helvetica character at `size` pt, in cm."""
+    return 0.6 * size / 72.27 * 2.54
+
+
+class _Scale:
+    """Maps values to x positions (cm), linear from zero or logarithmic."""
+
+    def __init__(self, x0, x1, low, high, log):
+        self.x0, self.x1, self.log = x0, x1, log
+        if log:
+            self.low, self.high = math.log10(low), math.log10(high)
+        else:
+            self.low, self.high = 0.0, high
+
+    def __call__(self, value):
+        v = math.log10(max(value, 1e-12)) if self.log else value
+        return self.x0 + (v - self.low) / (self.high - self.low) * (self.x1 - self.x0)
+
+    def ticks(self):
+        if self.log:
+            out = []
+            for e in range(math.floor(self.low) - 1, math.ceil(self.high) + 1):
+                for m in (1, 2, 5):
+                    v = m * 10 ** e
+                    if 10 ** self.low <= v <= 10 ** self.high:
+                        out.append((v, f"{v:g}"))
+            return out
+        step = _nice_step(self.high)
+        return [(i * step, _tick_text(i * step, step)) for i in range(0, 60) if i * step <= self.high + 1e-9]
+
+
+def _row_colours(names, t):
+    langs = [n.split("_")[0] for n in names]
+    if all(l in t["lang"] for l in langs):
+        return [t["lang"][l] for l in langs]
+    return [t["cats"][i % len(t["cats"])] for i in range(len(names))]
+
+
+def _fields(chart, names, medians, higher, unit):
+    """Values a headline or subtitle template may use."""
+    label, groups = chart["labels"], chart["groups"]
+    best, worst = names[0], names[-1]
+    ratio = (medians[best] / medians[worst] if higher else medians[worst] / medians[best]) \
+        if medians[best] and medians[worst] else float("inf")
+    fields = dict(best=label[best], worst=label[worst], fastest=label[best], slowest=label[worst],
+                  ratio=ratio, repeats=chart["repeats"],
+                  best_value=f"{number(medians[best])}{NBSP}{unit}", worst_value=f"{number(medians[worst])}{NBSP}{unit}",
+                  fastest_value=f"{number(medians[best])}{NBSP}{unit}", slowest_value=f"{number(medians[worst])}{NBSP}{unit}")
+    for name, values in groups.items():
+        fields[f"value_{name}"] = f"{number(statistics.median(values))}{NBSP}{unit}"
+        fields[f"min_{name}"] = f"{number(min(values))}{NBSP}{unit}"
+        fields[f"max_{name}"] = f"{number(max(values))}{NBSP}{unit}"
+        fields[f"num_{name}"] = number(statistics.median(values))
+        if len(values) >= 5:
+            fields[f"p90_{name}"] = f"{number(_quantile(values, 0.9))}{NBSP}{unit}"
+            fields[f"p99_{name}"] = f"{number(_quantile(values, 0.99))}{NBSP}{unit}"
+    return fields
+
+
 def brand_document(chart):
     t = THEMES[chart.get("theme", "dark")]
-    groups, metric, unit = chart["groups"], chart["metric"], chart["unit"]
-    medians = {n: statistics.median(v) for n, v in groups.items()}
-    names = sorted(groups, key=medians.get)
     figure = chart.get("figure", {})
-    # The spread line is opt-in: at a glance, labelled medians read faster than whiskers.
-    spread = figure.get("spread", False) and not chart["bars"] and all(len(groups[n]) >= 5 for n in names)
-    low = {n: _quantile(groups[n], 0.1) for n in names} if spread else {}
-    high = {n: _quantile(groups[n], 0.9) for n in names} if spread else {}
-    label = chart["labels"]
-    fastest, slowest = names[0], names[-1]
-    ratio = medians[slowest] / medians[fastest] if medians[fastest] else float("inf")
+    kind = figure.get("kind", "bars")
+    groups, metric = chart["groups"], chart["metric"]
+    unit = figure.get("unit", chart["unit"])
+    higher = chart.get("higher_better", False)
+    label = dict(chart["labels"])
+    medians = {n: statistics.median(v) for n, v in groups.items()}
+    names = sorted(groups, key=medians.get, reverse=higher)
+    fields = _fields(chart, names, medians, higher, unit)
+    if "caption" in figure:
+        figure = dict(figure, caption=figure["caption"].format(**fields))
 
-    fields = dict(fastest=label[fastest], slowest=label[slowest], ratio=ratio,
-                  fastest_value=f"{number(medians[fastest])} {unit}",
-                  slowest_value=f"{number(medians[slowest])} {unit}")
     headline = figure.get("headline", DEFAULT_HEADLINES.get(metric, DEFAULT_HEADLINE)).format(**fields)
     headline = headline[:1].upper() + headline[1:]
     kicker = figure.get("kicker", KICKERS.get(metric, chart["description"]))
     if "subtitle" in figure:
-        subtitle = figure["subtitle"].format(repeats=chart["repeats"])
+        subtitle = figure["subtitle"].format(**fields)
     else:
         subtitle = chart["description"] + (f" · {chart['settings']}" if chart["settings"] else "")
         if not chart["bars"]:
             subtitle += f" · median of {chart['repeats']} runs per program"
-    bars_note = "" if chart["bars"] else f" · bars show the median of {chart['repeats']} runs"
-    caption = f"{UNIT_WORDS.get(unit, unit)} · lower is better{bars_note}"
-    if spread:
-        caption += " · thin line spans the middle 80%"
-    caption = figure.get("caption", caption)
-
-    # Colour by language when every variant names one; otherwise one colour per row.
-    langs = [n.split("_")[0] for n in names]
-    if all(l in t["lang"] for l in langs):
-        fills = [t["lang"][l] for l in langs]
-    else:
-        fills = [t["cats"][i % len(t["cats"])] for i in range(len(names))]
-
-    margin, n = 0.8, len(names)
-    footer_h, plot_bottom = 0.72, 1.8
-    label_x, x0, x1 = 3.65, 3.9, CANVAS_W - margin
-    label_size = 15 if n <= 6 else 12 if n <= 9 else 10
-    value_size = label_size + 1
-    # Scale so every bar plus its value label and ratio tag fits inside the canvas.
-    em_cm = lambda size: size / 72.27 * 2.54
-    ends = {m: high.get(m, medians[m]) for m in names}
-    values = {m: f"{number(medians[m])} {unit}" for m in names}
-    chips = {m: (BEST_WORD.get(metric, "BEST") if i == 0 else _ratio_text(medians[m] / medians[fastest]))
-             for i, m in enumerate(names)}
-    room = {m: 0.16 + 0.6 * em_cm(value_size) * len(values[m]) + 0.18 + 0.62 * em_cm(10) * len(chips[m]) + 0.4
-            for m in names}
-    peak = max(ends.values()) or 1
-    scale = min([(x1 - x0) * 0.75 / peak] + [(x1 - x0 - room[m]) / ends[m] for m in names if ends[m] > 0])
-    X = lambda v: x0 + v * scale
-    step = _nice_step((x1 - x0) / scale)
-    ticks = [i * step for i in range(0, 60) if X(i * step) <= x1 + 1e-9]
 
     out = []
     add = out.append
     add(rf"\fill[bg] (0,0) rectangle ({CANVAS_W},{CANVAS_H});")
     y_kicker = CANVAS_H - 0.62
-    add(rf"\fill[accent] ({margin},{y_kicker - 0.17}) rectangle ({margin + 0.14},{y_kicker + 0.17});")
-    add(rf"\node[anchor=west, text=accent, font=\fontsize{{11}}{{13}}\selectfont\bfseries] at ({margin + 0.3},{y_kicker}) {{{escape(kicker.upper())}}};")
-    # Headline and subtitle stack; TeX measures them, so wrapped lines never collide.
-    add(rf"\node[anchor=north west, inner sep=0, text=fg, text width={CANVAS_W - 2 * margin}cm, align=left,"
-        rf" font=\fontsize{{22}}{{26}}\selectfont\bfseries] (head) at ({margin},{y_kicker - 0.42}) {{{escape(headline)}}};")
-    add(rf"\node[anchor=north west, inner sep=0, text=muted, text width={CANVAS_W - 2 * margin}cm, align=left,"
+    add(rf"\fill[accent] ({MARGIN},{y_kicker - 0.17}) rectangle ({MARGIN + 0.14},{y_kicker + 0.17});")
+    add(rf"\node[anchor=west, text=accent, font=\fontsize{{11}}{{13}}\selectfont\bfseries] at ({MARGIN + 0.3},{y_kicker}) {{{escape(kicker.upper())}}};")
+    if chart.get("badge"):
+        add(rf"\node[anchor=east, text=muted, font=\fontsize{{11}}{{13}}\selectfont\bfseries] at ({CANVAS_W - MARGIN},{y_kicker}) {{{escape(chart['badge'])}}};")
+    add(rf"\node[anchor=north west, inner sep=0, text=fg, text width={CANVAS_W - 2 * MARGIN}cm, align=left,"
+        rf" font=\fontsize{{22}}{{26}}\selectfont\bfseries] (head) at ({MARGIN},{y_kicker - 0.42}) {{{escape(headline)}}};")
+    add(rf"\node[anchor=north west, inner sep=0, text=muted, text width={CANVAS_W - 2 * MARGIN}cm, align=left,"
         rf" font=\fontsize{{12}}{{15}}\selectfont] (sub) at ([yshift=-0.2cm]head.south west) {{{escape(subtitle)}}};")
-    # Plot area: from below the subtitle down to the scale.
     add(r"\path let \p1 = (sub.south) in \pgfextra{\pgfmathparse{\y1/28.45274 - 0.45}\xdef\plottop{\pgfmathresult}};")
-    add(rf"\pgfmathsetmacro{{\pitch}}{{(\plottop - {plot_bottom}) / {n}}}")
-    add(r"\pgfmathsetmacro{\barh}{min(0.62, \pitch * 0.58)}")
-    for tick in ticks:
-        add(rf"\draw[grid, line width=0.6pt] ({X(tick):.4f},{plot_bottom}) -- ({X(tick):.4f},\plottop);")
-        add(rf"\node[anchor=north, text=muted, font=\fontsize{{10}}{{12}}\selectfont] at ({X(tick):.4f},{plot_bottom - 0.08}) {{{escape(_tick_text(tick, step))}}};")
-    add(rf"\node[anchor=north west, inner sep=0, text=muted, font=\fontsize{{10}}{{12}}\selectfont] at ({x0},{plot_bottom - 0.6}) {{{escape(caption)}}};")
-    for i, name in enumerate(names):
-        c = f"l{i}"
-        med = medians[name]
-        end = max(X(med), x0 + 0.08)
-        add(rf"\pgfmathsetmacro{{\rowy}}{{\plottop - \pitch * {i + 0.5}}}")
-        add(rf"\node[anchor=east, text=fg, font=\fontsize{{{label_size}}}{{{label_size + 2}}}\selectfont\bfseries] at ({label_x},\rowy) {{{escape(label[name])}}};")
-        add(rf"\fill[{c}, rounded corners=2.5pt] ({x0},\rowy-\barh/2) rectangle ({end:.4f},\rowy+\barh/2);")
-        right = end
-        if spread:
-            lo, hi = X(low[name]), X(high[name])
-            for colour_name, width in (("bg", 3.2), ("fg", 1.3)):
-                add(rf"\draw[{colour_name}, line width={width}pt, line cap=round] ({lo:.4f},\rowy) -- ({hi:.4f},\rowy)"
-                    rf" ({lo:.4f},\rowy-\barh*0.22) -- ({lo:.4f},\rowy+\barh*0.22) ({hi:.4f},\rowy-\barh*0.22) -- ({hi:.4f},\rowy+\barh*0.22);")
-            right = max(right, hi)
-        add(rf"\node[anchor=west, text={c}, font=\fontsize{{{value_size}}}{{{value_size + 2}}}\selectfont\bfseries] (val{i}) at ({right + 0.16:.4f},\rowy) {{{escape(values[name])}}};")
-        chip_fill, chip_text = ("accent", "bg") if i == 0 else ("chip", "muted")
-        add(rf"\node[anchor=west, fill={chip_fill}, text={chip_text}, rounded corners=3pt, inner xsep=5pt, inner ysep=3pt,"
-            rf" font=\fontsize{{10}}{{10}}\selectfont\bfseries] at ([xshift=5pt]val{i}.east) {{{escape(chips[name])}}};")
-    # Footer band: toolchain on the left, brand on the right.
-    add(rf"\fill[footer] (0,0) rectangle ({CANVAS_W},{footer_h});")
-    add(rf"\node[anchor=west, text=muted, font=\fontsize{{9.5}}{{11}}\selectfont] at ({margin},{footer_h / 2}) {{{escape(' · '.join(chart['tools']))}}};")
-    add(rf"\node[anchor=east, text=fg, font=\fontsize{{12}}{{14}}\selectfont\bfseries] (brand) at ({CANVAS_W - margin},{footer_h / 2}) {{{escape(BRAND)}}};")
+
+    body = {"bars": _bars, "dots": _dots, "tail": _tail, "waterfall": _waterfall}[kind]
+    colours = body(add, chart, figure, t, names, medians, unit, higher, label)
+
+    add(rf"\fill[footer] (0,0) rectangle ({CANVAS_W},{FOOTER_H});")
+    add(rf"\node[anchor=west, text=muted, font=\fontsize{{9.5}}{{11}}\selectfont] at ({MARGIN},{FOOTER_H / 2}) {{{escape(' · '.join(chart['tools']))}}};")
+    add(rf"\node[anchor=east, text=fg, font=\fontsize{{12}}{{14}}\selectfont\bfseries] (brand) at ({CANVAS_W - MARGIN},{FOOTER_H / 2}) {{{escape(BRAND)}}};")
     for k, h in enumerate((0.16, 0.26, 0.36)):  # a small rising-bars mark
         add(rf"\fill[accent] ([xshift={-0.62 + k * 0.17}cm, yshift=-0.18cm]brand.west) rectangle +(0.11,{h});")
 
-    colours = [rf"\definecolor{{{key}}}{{HTML}}{{{t[key]}}}" for key in
-               ("bg", "footer", "fg", "muted", "grid", "chip", "accent")]
-    colours += [rf"\definecolor{{l{i}}}{{HTML}}{{{fill}}}" for i, fill in enumerate(fills)]
+    defs = [rf"\definecolor{{{key}}}{{HTML}}{{{t[key]}}}" for key in
+            ("bg", "footer", "fg", "muted", "grid", "chip", "accent")]
+    defs += [rf"\definecolor{{l{i}}}{{HTML}}{{{fill}}}" for i, fill in enumerate(colours)]
     return r"""\documentclass[border=0pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage[scaled=1]{helvet}
 \renewcommand*\familydefault{\sfdefault}
 \usepackage{tikz}
 \usetikzlibrary{calc}
-\hyphenpenalty=10000 \exhyphenpenalty=10000
-""" + "\n".join(colours) + rf"""
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \frenchspacing
+""" + "\n".join(defs) + rf"""
 \begin{{document}}
 \begin{{tikzpicture}}[x=1cm, y=1cm]
 \useasboundingbox (0,0) rectangle ({CANVAS_W},{CANVAS_H});
@@ -248,6 +272,197 @@ def brand_document(chart):
 \end{tikzpicture}
 \end{document}
 """
+
+
+# -- shared pieces of the plot area -----------------------------------------
+
+def _rows(add, n):
+    add(rf"\pgfmathsetmacro{{\pitch}}{{(\plottop - {PLOT_BOTTOM}) / {n}}}")
+    add(r"\pgfmathsetmacro{\barh}{min(0.62, \pitch * 0.58)}")
+
+
+def _label_column(labels, size, minimum=3.65, maximum=8.0):
+    widest = max(len(text) for text in labels) * _em(size) * 0.92
+    return min(maximum, max(minimum, MARGIN + widest + 0.1))
+
+
+def _grid(add, scale, caption):
+    for value, text in scale.ticks():
+        x = scale(value)
+        add(rf"\draw[grid, line width=0.6pt] ({x:.4f},{PLOT_BOTTOM}) -- ({x:.4f},\plottop);")
+        add(rf"\node[anchor=north, text=muted, font=\fontsize{{10}}{{12}}\selectfont] at ({x:.4f},{PLOT_BOTTOM - 0.08}) {{{escape(text)}}};")
+    x = scale.x0 if scale.x0 + len(caption) * _em(10) * 0.85 <= CANVAS_W - MARGIN else MARGIN
+    add(rf"\node[anchor=north west, inner sep=0, text=muted, font=\fontsize{{10}}{{12}}\selectfont] at ({x},{PLOT_BOTTOM - 0.6}) {{{escape(caption)}}};")
+
+
+def _row_label(add, i, x, text, size):
+    add(rf"\pgfmathsetmacro{{\rowy}}{{\plottop - \pitch * {i + 0.5}}}")
+    add(rf"\node[anchor=east, text=fg, font=\fontsize{{{size}}}{{{size + 2}}}\selectfont\bfseries] at ({x - 0.25:.4f},\rowy) {{{escape(text)}}};")
+
+
+def _chip(add, anchor, text, best):
+    fill, ink = ("accent", "bg") if best else ("chip", "muted")
+    add(rf"\node[anchor=west, fill={fill}, text={ink}, rounded corners=3pt, inner xsep=5pt, inner ysep=3pt,"
+        rf" font=\fontsize{{10}}{{10}}\selectfont\bfseries] at ([xshift=5pt]{anchor}.east) {{{escape(text)}}};")
+
+
+def _sizes(n):
+    size = 15 if n <= 6 else 12 if n <= 9 else 10
+    return size, size + 1
+
+
+def _caption(chart, unit, higher, extra=""):
+    direction = "higher is better" if higher else "lower is better"
+    return f"{UNIT_WORDS.get(unit, unit)} · {direction}{extra}"
+
+
+# -- kinds --------------------------------------------------------------------
+
+def _bars(add, chart, figure, t, names, medians, unit, higher, label):
+    n = len(names)
+    size, value_size = _sizes(n)
+    x0 = _label_column([label[m] for m in names], size)
+    x1 = CANVAS_W - MARGIN
+    best = medians[names[0]]
+    values = {m: f"{number(medians[m])} {unit}" for m in names}
+    chips = {}
+    for i, m in enumerate(names):
+        if i == 0:
+            chips[m] = figure.get("best_chip", BEST_WORD.get(chart["metric"], "BEST"))
+        elif higher:
+            chips[m] = _ratio_text(best / medians[m], fewer=True) if medians[m] else "—"
+        else:
+            chips[m] = _ratio_text(medians[m] / best) if best else "—"
+    room = {m: 0.16 + _em(value_size) * len(values[m]) + 0.18 + _em(10) * 1.05 * len(chips[m]) + 0.4 for m in names}
+    peak = max(medians.values()) or 1
+    # Widest bar that still leaves room for every value label and tag.
+    width = min([(x1 - x0) * 0.75] + [(x1 - x0 - room[m]) * peak / medians[m] for m in names if medians[m] > 0])
+    scale = _Scale(x0, x0 + width, 0, peak, log=False)
+    _rows(add, n)
+    note = "" if chart["bars"] else f" · bars show the median of {chart['repeats']} runs"
+    _grid(add, _ExtendedScale(scale, x1), figure.get("caption", _caption(chart, unit, higher, note)))
+    for i, m in enumerate(names):
+        _row_label(add, i, x0, label[m], size)
+        end = max(scale(medians[m]), x0 + 0.08)
+        add(rf"\fill[l{i}, rounded corners=2.5pt] ({x0},\rowy-\barh/2) rectangle ({end:.4f},\rowy+\barh/2);")
+        add(rf"\node[anchor=west, text=l{i}, font=\fontsize{{{value_size}}}{{{value_size + 2}}}\selectfont\bfseries] (val{i}) at ({end + 0.16:.4f},\rowy) {{{escape(values[m])}}};")
+        _chip(add, f"val{i}", chips[m], i == 0)
+    return _row_colours(names, t)
+
+
+class _ExtendedScale(_Scale):
+    """A linear scale whose gridlines continue to the right edge of the plot."""
+
+    def __init__(self, base, right):
+        self.x0, self.log = base.x0, False
+        self.low = 0.0
+        self.high = (right - base.x0) / (base.x1 - base.x0) * base.high
+        self.x1 = right
+
+
+def _value_column(add, i, x, text, size):
+    add(rf"\node[anchor=west, text=l{i}, font=\fontsize{{{size}}}{{{size + 2}}}\selectfont\bfseries] at ({x:.4f},\rowy) {{{escape(text)}}};")
+
+
+def _dots(add, chart, figure, t, names, medians, unit, higher, label):
+    groups, n = chart["groups"], len(names)
+    size, value_size = _sizes(n)
+    x0 = _label_column([label[m] for m in names], size)
+    values = {m: f"{number(medians[m])} {unit}" for m in names}
+    right = max(_em(value_size) * len(v) for v in values.values()) + 0.45
+    x1 = CANVAS_W - MARGIN - right
+    every = [v for m in names for v in groups[m]]
+    log = figure.get("log", True)
+    scale = _Scale(x0, x1, min(every) / 1.15, max(every) * 1.15, log) if log else \
+        _Scale(x0, x1, 0, max(every) * 1.05, False)
+    _rows(add, n)
+    caption = figure.get("caption", f"{UNIT_WORDS.get(unit, unit)}{', log scale' if log else ''} · "
+                                    f"each dot is one run · white line marks the median")
+    _grid(add, scale, caption)
+    for i, m in enumerate(names):
+        _row_label(add, i, x0, label[m], size)
+        for k, v in enumerate(sorted(groups[m])):
+            offset = ((k * 0.618034) % 1 - 0.5) * 1.3
+            add(rf"\fill[l{i}, opacity=0.35] ({scale(v):.4f},\rowy+\barh*{offset:.3f}) circle (0.034);")
+        xm = scale(medians[m])
+        add(rf"\draw[fg, line width=2pt] ({xm:.4f},\rowy-\barh*0.8) -- ({xm:.4f},\rowy+\barh*0.8);")
+        _value_column(add, i, x1 + 0.3, values[m], value_size)
+    return _row_colours(names, t)
+
+
+def _tail(add, chart, figure, t, names, medians, unit, higher, label):
+    groups, n = chart["groups"], len(names)
+    size, value_size = _sizes(n)
+    x0 = _label_column([label[m] for m in names], size)
+    p = {m: (statistics.median(groups[m]), _quantile(groups[m], 0.9), _quantile(groups[m], 0.99)) for m in names}
+    texts = {m: f"{number(p[m][0])} → {number(p[m][2])} {unit}" for m in names}
+    right = max(_em(value_size - 2) * len(v) for v in texts.values()) + 0.45
+    x1 = CANVAS_W - MARGIN - right
+    low = min(v[0] for v in p.values()) / 1.25
+    high = max(v[2] for v in p.values()) * 1.2
+    log = figure.get("log", True)
+    scale = _Scale(x0, x1, low, high, log) if log else _Scale(x0, x1, 0, high, False)
+    _rows(add, n)
+    for value, text in scale.ticks():
+        x = scale(value)
+        add(rf"\draw[grid, line width=0.6pt] ({x:.4f},{PLOT_BOTTOM}) -- ({x:.4f},\plottop);")
+        add(rf"\node[anchor=north, text=muted, font=\fontsize{{10}}{{12}}\selectfont] at ({x:.4f},{PLOT_BOTTOM - 0.08}) {{{escape(text)}}};")
+    # Legend drawn with the same marks as the plot.
+    y = PLOT_BOTTOM - 0.78
+    add(rf"\node[anchor=west, inner sep=0, text=muted, font=\fontsize{{10}}{{12}}\selectfont] (cap) at ({x0},{y}) {{{escape(UNIT_WORDS.get(unit, unit) + (', log scale' if log else '') + ' ·')}}};")
+    add(rf"\fill[muted] ([xshift=0.25cm]cap.east) circle (0.09);")
+    add(rf"\node[anchor=west, inner sep=0, text=muted, font=\fontsize{{10}}{{12}}\selectfont] (k1) at ([xshift=0.42cm]cap.east) {{median}};")
+    add(rf"\draw[muted, line width=1.4pt] ([xshift=0.3cm]k1.east) circle (0.085);")
+    add(rf"\node[anchor=west, inner sep=0, text=muted, font=\fontsize{{10}}{{12}}\selectfont] (k2) at ([xshift=0.47cm]k1.east) {{slowest 10\%}};")
+    add(rf"\draw[muted, line width=2.2pt] ([xshift=0.3cm, yshift=-0.13cm]k2.east) -- +(0,0.26);")
+    add(rf"\node[anchor=west, inner sep=0, text=muted, font=\fontsize{{10}}{{12}}\selectfont] at ([xshift=0.45cm]k2.east) {{slowest 1\%}};")
+    for i, m in enumerate(names):
+        _row_label(add, i, x0, label[m], size)
+        a, b, c = (scale(v) for v in p[m])
+        add(rf"\draw[l{i}, line width=2.4pt, opacity=0.45, line cap=round] ({a:.4f},\rowy) -- ({c:.4f},\rowy);")
+        add(rf"\fill[l{i}] ({a:.4f},\rowy) circle (0.13);")
+        add(rf"\fill[bg] ({b:.4f},\rowy) circle (0.12); \draw[l{i}, line width=1.8pt] ({b:.4f},\rowy) circle (0.11);")
+        add(rf"\draw[l{i}, line width=3pt] ({c:.4f},\rowy-\barh*0.45) -- ({c:.4f},\rowy+\barh*0.45);")
+        _value_column(add, i, x1 + 0.3, texts[m], value_size - 2)
+    return _row_colours(names, t)
+
+
+def _waterfall(add, chart, figure, t, names, medians, unit, higher, label):
+    """figure["steps"]: [(row label, variant), ...]; each row adds that variant's
+    median minus the previous one. figure["total"]: label for the final full bar."""
+    steps = figure["steps"]
+    rows = [(text, variant) for text, variant in steps] + [(figure.get("total", "Total"), steps[-1][1])]
+    n = len(rows)
+    size, value_size = _sizes(n)
+    size = min(size, 14)
+    x0 = _label_column([text for text, _ in rows], size, maximum=8.2)
+    x1 = CANVAS_W - MARGIN
+    total = medians[steps[-1][1]]
+    room = 0.16 + _em(value_size) * 9 + 0.2 + _em(10) * 7 + 0.3
+    scale = _Scale(x0, x0 + min((x1 - x0) * 0.75, x1 - x0 - room), 0, total, False)
+    _rows(add, n)
+    _grid(add, _ExtendedScale(scale, x1), figure.get(
+        "caption", f"{UNIT_WORDS.get(unit, unit)} · each step is the difference between two programs' medians"))
+    colours, start = [], 0.0
+    for i, (text, variant) in enumerate(rows):
+        last = i == n - 1
+        end = medians[variant]
+        lo, hi = (0.0, end) if last else (start, end)
+        lang = variant.split("_")[0]
+        colours.append(t["accent"] if last else t["lang"].get(lang, t["other"]))
+        _row_label(add, i, x0, text, size)
+        add(rf"\fill[l{i}, rounded corners=2.5pt] ({scale(lo):.4f},\rowy-\barh/2) rectangle ({max(scale(hi), scale(lo) + 0.08):.4f},\rowy+\barh/2);")
+        if not last:
+            add(rf"\draw[muted, dashed, line width=0.8pt] ({scale(hi):.4f},\rowy-\barh/2) -- ({scale(hi):.4f},\rowy-\pitch+\barh/2);")
+        value = f"{number(end)} {unit}" if last else f"+{number(hi - lo)} {unit}"
+        add(rf"\node[anchor=west, text=l{i}, font=\fontsize{{{value_size}}}{{{value_size + 2}}}\selectfont\bfseries] (val{i}) at ({scale(hi) + 0.16:.4f},\rowy) {{{escape(value)}}};")
+        if last:
+            _chip(add, f"val{i}", "TOTAL", True)
+        else:
+            _chip(add, f"val{i}", f"{(hi - lo) / total * 100:.0f}%", False)
+        start = end
+    return colours
+
 
 def _footer(chart, width):
     return (rf"\node[anchor=north west, font=\scriptsize, text=black!55, text width={width}, align=left]"
