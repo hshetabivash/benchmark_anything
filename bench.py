@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import platform
 import random
+import re
 import shutil
 import statistics
 import subprocess
@@ -150,11 +151,9 @@ def chart_data(args):
         for row in csv.DictReader(f):
             groups[row["variant"]].append(int(row[column]) / divisor)
     settings = " · ".join(f"{key}={value}" for key, value in meta["settings"].items())
-    tools = sorted(set(meta["tool_versions"].values()))
-    commit = meta["commit"][:10] if meta.get("commit") else "none"
-    commit += " (uncommitted changes)" if meta.get("git_status") else ""
-    footer = (f"{'; '.join(tools)} · CPU: {meta['cpu']} · {meta['os']} · "
-              f"commit {commit} · run {meta['run_id']}")
+    # "rustc 1.97.0 (2d8144b78 2026-07-07)" -> "rustc 1.97.0": drop build hashes and distro tags.
+    tools = sorted({re.sub(r"\s*\([^)]*\)", "", v) for v in meta["tool_versions"].values()})
+    footer = "; ".join(tools)
     title = [f"{meta['experiment']} · {settings}",
              f"Each dot is one run ({meta['repeats']} per variant); bars mark medians"]
     name = "latency" if args.metric == "process" else args.metric

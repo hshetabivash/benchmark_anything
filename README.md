@@ -36,7 +36,7 @@ python3 -m venv .venv
 .venv/bin/python bench.py plot "$run" --backend matplotlib --output comparison.png
 ```
 
-In every chart, each dot is a sample and each horizontal bar is a median. The title lists the run's settings, and the footer lists compiler versions, CPU, OS and commit, so a posted chart says exactly what it measured. Pass a previous run directory at any time, even on a machine without the native compilers. The CSV is also suitable for independent notebooks or plotting scripts. Copy the entire run directory to share it.
+In every chart, each dot is a sample and each horizontal bar is a median. The title lists the run's settings, and the footer lists the compiler and runtime versions. CPU, OS and commit stay in run.json. Pass a previous run directory at any time, even on a machine without the native compilers. The CSV is also suitable for independent notebooks or plotting scripts. Copy the entire run directory to share it.
 
 | Saved file | Contents |
 | --- | --- |
