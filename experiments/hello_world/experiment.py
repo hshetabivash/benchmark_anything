@@ -58,11 +58,18 @@ FIGURES = {
 
 
 # The posting series (bench.py series), simplest idea first. Each entry is a
-# branded figure: metric, kind (bars, dots, tail, waterfall) and its text.
+# branded figure: metric, kind (bars, dots, tail, waterfall, code) and its text.
 # Templates can use {best}, {worst}, {ratio}, {repeats}, and per variant
 # {value_<name>}, {num_<name>}, {min_<name>}, {max_<name>}, {p90_<name>}, {p99_<name>},
 # and {min_group_<g>} / {max_group_<g>} for a named list of variants in "groups".
 SERIES = [
+    {
+        "id": "the-code", "metric": "process", "kind": "code", "canvas": "auto", "columns": 2,
+        "variants": ["c", "cpp", "rust", "python"],
+        "kicker": "Hello, world · the code",
+        "headline": "Same job, four languages",
+        "subtitle": "Each one prints “Hello, world” and exits · tags: median of {repeats} runs",
+    },
     {
         "id": "hellos-per-second", "metric": "rate", "unit": "hellos/s", "best_chip": "MOST",
         "kicker": "Hello, world · how many per second",

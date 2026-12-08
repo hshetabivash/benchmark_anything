@@ -270,6 +270,17 @@ def available_metrics(meta, rows):
     return metrics
 
 
+SOURCE_SUFFIXES = (".c", ".cc", ".cpp", ".cxx", ".rs", ".py", ".go", ".zig", ".java", ".js", ".ts")
+
+
+def source_file(module, folder, variant):
+    """(file name, text) of the source a variant builds or runs."""
+    build, command = module.VARIANTS[variant]
+    parts = build if build else ([command] if isinstance(command, str) else list(command))
+    name = next(part for part in reversed(parts) if Path(part).suffix in SOURCE_SUFFIXES)
+    return Path(name).name, (Path(folder) / name).read_text()
+
+
 def chart_data(args, metric=None, figure=None):
     folder = args.run_dir
     metric = metric or args.metric
@@ -301,12 +312,16 @@ def chart_data(args, metric=None, figure=None):
     labels.update({n: v for n, v in getattr(module, "LABELS", {}).items() if n in labels})
     if figure is None:  # presentation text for branded figures, from the experiment's FIGURES
         figure = getattr(module, "FIGURES", {}).get(metric, {})
+    sources = {}
+    if figure.get("kind") == "code" and module is not None:
+        for variant in figure.get("variants") or meta["variants"]:
+            sources[variant] = source_file(module, ROOT / "experiments" / meta["experiment"], variant)
     name = "latency" if metric == "process" else metric
     return dict(groups=groups, labels=labels, ylabel=f"{label} ({unit})", unit=unit,
                 title=[heading, detail], footer="; ".join(tools), tools=tools, log=args.log,
                 bars=single, metric=metric, repeats=meta["repeats"], higher_better=higher,
                 description=label, settings=settings, experiment=meta["experiment"],
-                figure=figure, theme=getattr(args, "theme", "dark")), Path(folder) / name
+                figure=figure, sources=sources, theme=getattr(args, "theme", "dark")), Path(folder) / name
 
 
 def plot_matplotlib(chart, dest):
@@ -332,6 +347,18 @@ def plot_matplotlib(chart, dest):
 
 
 def plot(args):
+    if args.figure:
+        _, _, module = load_run(args.run_dir)
+        specs = {spec["id"]: spec for spec in getattr(module, "SERIES", [])}
+        if args.figure not in specs:
+            raise ValueError(f"No figure {args.figure!r}; the series has: {', '.join(specs) or 'none'}")
+        spec = specs[args.figure]
+        chart, _ = chart_data(args, metric=spec.get("metric", "process"), figure=spec)
+        latex_plot = load(ROOT / "latex_plot.py")
+        stem = args.output.with_suffix("") if args.output else Path(args.run_dir) / args.figure
+        for path in latex_plot.render(chart, stem, args.formats, style="brand"):
+            print(path)
+        return
     chart, default_stem = chart_data(args)
     if args.backend == "latex":
         latex_plot = load(ROOT / "latex_plot.py")
@@ -396,6 +423,7 @@ def main():
                             "columns: one column per variant (latex only)")
     chart.add_argument("--theme", choices=["dark", "light"], default="dark",
                        help="brand style only (default: dark)")
+    chart.add_argument("--figure", help="render one figure of the experiment's SERIES, by id")
     chart.add_argument("--log", action="store_true", help="logarithmic value axis")
     chart.add_argument("--output", type=Path,
                        help="latex: file stem for every format; matplotlib: the image path")

@@ -79,12 +79,16 @@ def _colours(names):
 #   dots       every run as a dot, white line at the median (log scale)
 #   tail       median, 90th and 99th percentile per program (log scale)
 #   waterfall  how one program's total builds up from other programs' medians
+#   code       the programs' source side by side, syntax-coloured, each panel
+#              tagged with its measured median; canvas "16:9", "4:5", "1:1", or
+#              "auto" (as tall as the code needs); "columns" forces side by side
 # ---------------------------------------------------------------------------
 
 BRAND = "@yab_dev"
 NBSP = "\u00a0"  # keeps a number and its unit on one line
 CANVAS_W, CANVAS_H = 16.0, 9.0          # cm
-RASTER_W, RASTER_H = 2400, 1350         # px for jpg / png
+RASTER_W, RASTER_H = 2400, 1350         # px for jpg / png at 16:9
+CANVASES = {"16:9": 9 / 16, "4:5": 5 / 4, "1:1": 1.0}  # height / width
 MARGIN = 0.8
 FOOTER_H, PLOT_BOTTOM = 0.72, 1.8
 
@@ -239,10 +243,21 @@ def brand_document(chart):
         if not chart["bars"]:
             subtitle += f" · median of {chart['repeats']} runs per program"
 
+    canvas = figure.get("canvas", "16:9")
+    head_lines = max(1, math.ceil(len(headline) / 34))
+    sub_lines = max(1, math.ceil(len(subtitle) / 76))
+    header_height = 0.62 + 0.42 + head_lines * 0.92 + 0.2 + sub_lines * 0.53 + 0.45
+    code_bottom = FOOTER_H + (0.95 if figure.get("caption") else 0.45)
+    if kind == "code" and canvas == "auto":
+        # As tall as the code needs at the largest font its width allows: 16:9 up to 4:5.
+        H = min(CANVAS_W * CANVASES["4:5"], max(CANVAS_W * CANVASES["16:9"],
+                header_height + _code_height(chart, figure) + code_bottom))
+    else:
+        H = CANVAS_W * CANVASES[canvas]
     out = []
     add = out.append
-    add(rf"\fill[bg] (0,0) rectangle ({CANVAS_W},{CANVAS_H});")
-    y_kicker = CANVAS_H - 0.62
+    add(rf"\fill[bg] (0,0) rectangle ({CANVAS_W},{H});")
+    y_kicker = H - 0.62
     add(rf"\fill[accent] ({MARGIN},{y_kicker - 0.17}) rectangle ({MARGIN + 0.14},{y_kicker + 0.17});")
     add(rf"\node[anchor=west, text=accent, font=\fontsize{{11}}{{13}}\selectfont\bfseries] at ({MARGIN + 0.3},{y_kicker}) {{{escape(kicker.upper())}}};")
     if chart.get("badge"):
@@ -253,8 +268,14 @@ def brand_document(chart):
         rf" font=\fontsize{{12}}{{15}}\selectfont] (sub) at ([yshift=-0.2cm]head.south west) {{{escape(subtitle)}}};")
     add(r"\path let \p1 = (sub.south) in \pgfextra{\pgfmathparse{\y1/28.45274 - 0.45}\xdef\plottop{\pgfmathresult}};")
 
-    body = {"bars": _bars, "dots": _dots, "tail": _tail, "waterfall": _waterfall}[kind]
-    colours = body(add, chart, figure, t, names, medians, unit, higher, label)
+    extra = []
+    if kind == "code":
+        # Code panels are laid out in Python from a generous estimate of where the subtitle ends.
+        colours, extra = _code(add, chart, figure, t, names, medians, unit, higher, label,
+                               H - header_height, code_bottom)
+    else:
+        body = {"bars": _bars, "dots": _dots, "tail": _tail, "waterfall": _waterfall}[kind]
+        colours = body(add, chart, figure, t, names, medians, unit, higher, label)
 
     add(rf"\fill[footer] (0,0) rectangle ({CANVAS_W},{FOOTER_H});")
     add(rf"\node[anchor=west, text=muted, font=\fontsize{{9.5}}{{11}}\selectfont] at ({MARGIN},{FOOTER_H / 2}) {{{escape(' · '.join(chart['tools']))}}};")
@@ -264,18 +285,20 @@ def brand_document(chart):
 
     defs = [rf"\definecolor{{{key}}}{{HTML}}{{{t[key]}}}" for key in
             ("bg", "footer", "fg", "muted", "grid", "chip", "accent")]
-    defs += [rf"\definecolor{{l{i}}}{{HTML}}{{{fill}}}" for i, fill in enumerate(colours)]
+    defs += [rf"\definecolor{{l{i}}}{{HTML}}{{{fill}}}" for i, fill in enumerate(colours)] + extra
     return r"""\documentclass[border=0pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage[scaled=1]{helvet}
 \renewcommand*\familydefault{\sfdefault}
+\renewcommand\ttdefault{txtt}
 \usepackage{tikz}
 \usetikzlibrary{calc}
+\newlength\cw
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \frenchspacing
 """ + "\n".join(defs) + rf"""
 \begin{{document}}
 \begin{{tikzpicture}}[x=1cm, y=1cm]
-\useasboundingbox (0,0) rectangle ({CANVAS_W},{CANVAS_H});
+\useasboundingbox (0,0) rectangle ({CANVAS_W},{H});
 """ + "\n".join(out) + r"""
 \end{tikzpicture}
 \end{document}
@@ -472,6 +495,178 @@ def _waterfall(add, chart, figure, t, names, medians, unit, higher, label):
     return colours
 
 
+
+# -- code: programs side by side ------------------------------------------------
+
+CODE_THEMES = {
+    "dark": dict(panel="0F1A2E", border="22304A", code="E2E8F0", kw="F472B6", type="22D3EE",
+                 fn="60A5FA", str="A3E635", com="64748B", num="FB923C", pre="F59E0B", punct="94A3B8"),
+    "light": dict(panel="F8FAFC", border="E2E8F0", code="0F172A", kw="BE185D", type="0E7490",
+                  fn="1D4ED8", str="4D7C0F", com="94A3B8", num="C2410C", pre="B45309", punct="64748B"),
+}
+CODE_EM = 0.525           # txtt character width, in em
+CODE_LEAD = 1.4           # line height, in multiples of the font size
+CODE_HEADER, CODE_PADX, CODE_PADY, CODE_GAP = 0.72, 0.32, 0.26, 0.32
+
+
+def _code_style(token):
+    from pygments import token as T
+    for kind, style in ((T.Comment.Preproc, "pre"), (T.Comment.PreprocFile, "str"), (T.Comment, "com"),
+                        (T.Keyword.Type, "type"), (T.Keyword, "kw"), (T.Name.Builtin, "type"),
+                        (T.Name.Class, "type"), (T.Name.Namespace, "type"), (T.Name.Function, "fn"),
+                        (T.Name.Decorator, "pre"), (T.String, "str"), (T.Number, "num"),
+                        (T.Operator, "punct"), (T.Punctuation, "punct")):
+        if token in kind:
+            return style
+    return "code"
+
+
+def _code_lines(text, filename):
+    """[(style, text), ...] per line, syntax-coloured with Pygments when it is installed."""
+    text = text.expandtabs(4).rstrip("\n")
+    try:
+        from pygments.lexers import get_lexer_for_filename
+        tokens = [(_code_style(kind), value) for kind, value in
+                  get_lexer_for_filename(filename, stripnl=False).get_tokens(text)]
+    except Exception:  # no Pygments, or an unknown extension: plain text
+        tokens = [("code", text)]
+    lines, line = [], []
+    for style, value in tokens:
+        parts = value.split("\n")
+        for k, part in enumerate(parts):
+            if k:
+                lines.append(line)
+                line = []
+            if part:
+                line.append((style, part))
+    lines.append(line)
+    while lines and not lines[-1]:
+        lines.pop()
+    return lines
+
+
+_CODE_SPECIAL = {"\\": r"\textbackslash{}", "{": r"\{", "}": r"\}", "#": r"\#", "$": r"\$", "%": r"\%",
+                 "&": r"\&", "_": r"\_", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}",
+                 "'": r"\textquotesingle{}", "`": r"\textasciigrave{}", "-": r"-{}", "<": r"<{}", ">": r">{}"}
+
+
+def _code_tex(line):
+    out = []
+    for style, text in line:
+        chunk, spaces = [], 0
+        for ch in text + "\0":
+            if ch == " ":
+                spaces += 1
+                continue
+            if spaces:
+                chunk.append(rf"\hspace*{{{spaces}\cw}}")
+                spaces = 0
+            if ch != "\0":
+                chunk.append(_CODE_SPECIAL.get(ch, ch))
+        body = "".join(chunk)
+        if style == "kw":
+            body = rf"\textbf{{{body}}}"
+        out.append(rf"\textcolor{{c{style}}}{{{body}}}")
+    return "".join(out) or r"\strut"
+
+
+def _code_layout(blocks, width, height, columns=None):
+    """Pick the grid (columns x rows) that gives the largest font; side by side wins ties."""
+    pt = 2.54 / 72.27
+    best = None
+    for cols in ([columns] if columns else range(1, len(blocks) + 1)):
+        rows = [blocks[r:r + cols] for r in range(0, len(blocks), cols)]
+        panel_w = (width - (cols - 1) * CODE_GAP) / cols
+        chars = max(max((sum(len(t) for _, t in line) for line in b["lines"]), default=1) for b in blocks)
+        fs_w = (panel_w - 2 * CODE_PADX - 0.15) / (chars * CODE_EM * pt)
+        row_lines = [max(len(b["lines"]) for b in row) for row in rows]
+        fixed = len(rows) * (CODE_HEADER + 2 * CODE_PADY) + (len(rows) - 1) * CODE_GAP
+        fs_h = (height - fixed) / (sum(row_lines) * CODE_LEAD * pt)
+        size = min(fs_w, fs_h, 15)
+        if size < 7 and best is not None and not columns:
+            continue  # unreadable; keep the layout we have
+        if best is None or size > best[0] * 1.12 or (size >= best[0] * 0.88 and cols > best[1]):
+            best = (size, cols, rows, row_lines, panel_w)
+    return best
+
+
+def _code_blocks(chart, figure):
+    order = figure.get("variants") or list(chart["sources"])
+    return [dict(name=n, file=chart["sources"][n][0],
+                 lines=_code_lines(chart["sources"][n][1], chart["sources"][n][0])) for n in order]
+
+
+def _code_height(chart, figure):
+    """Grid height (cm) at the largest font the canvas width allows."""
+    blocks = _code_blocks(chart, figure)
+    size, cols, rows, row_lines, _ = _code_layout(blocks, CANVAS_W - 2 * MARGIN, 1000, figure.get("columns"))
+    lead = math.floor(size * 2) / 2 * CODE_LEAD * 2.54 / 72.27
+    return sum(CODE_HEADER + 2 * CODE_PADY + n * lead for n in row_lines) + (len(rows) - 1) * CODE_GAP + 0.05
+
+
+def _code(add, chart, figure, t, names, medians, unit, higher, label, top_estimate, bottom):
+    c = CODE_THEMES[chart.get("theme", "dark")]
+    blocks = _code_blocks(chart, figure)
+    width = CANVAS_W - 2 * MARGIN
+    size, cols, rows, row_lines, panel_w = _code_layout(blocks, width, top_estimate - bottom, figure.get("columns"))
+    size = math.floor(size * 2) / 2
+    lead = size * CODE_LEAD * 2.54 / 72.27
+    shown = [b["name"] for b in blocks if b["name"] in medians]
+    fastest = min(shown, key=medians.get) if shown else None
+    # Panels hang from the measured bottom of the subtitle (\plottop).
+    add(rf"\begin{{scope}}[yshift={{(\plottop - {top_estimate:.4f})*1cm}}]")
+    add(rf"\setlength{{\cw}}{{{size * CODE_EM:.4f}pt}}")
+    colours, y, k = [], top_estimate, 0
+    for r, row in enumerate(rows):
+        h = CODE_HEADER + 2 * CODE_PADY + row_lines[r] * lead
+        for col, b in enumerate(row):
+            i, x = k, MARGIN + col * (panel_w + CODE_GAP)
+            k += 1
+            lang = b["name"].split("_")[0]
+            colours.append(t["lang"].get(lang, t["cats"][i % len(t["cats"])]))
+            box = rf"({x:.4f},{y - h:.4f}) rectangle ({x + panel_w:.4f},{y:.4f})"
+            add(rf"\fill[cpanel, rounded corners=6pt] {box};")
+            add(rf"\begin{{scope}}\clip[rounded corners=6pt] {box}; \fill[l{i}] ({x:.4f},{y - h:.4f}) rectangle ({x + 0.1:.4f},{y:.4f}); \end{{scope}}")
+            add(rf"\draw[cborder, rounded corners=6pt, line width=0.7pt] {box};")
+            add(rf"\draw[cborder, line width=0.7pt] ({x + 0.1:.4f},{y - CODE_HEADER:.4f}) -- ({x + panel_w:.4f},{y - CODE_HEADER:.4f});")
+            name_text = label.get(b["name"], b["name"])
+            chip_text = None
+            if b["name"] in medians:
+                best = b["name"] == fastest
+                chip_text = f"{number(medians[b['name']])}{NBSP}{unit}"
+                if best and len(shown) > 1 and panel_w > 6:
+                    chip_text += " · FASTEST"
+            # Header: language, file name, time tag. Drop the file name, then shrink, until it fits.
+            room = panel_w - 2 * CODE_PADX - 0.2
+            label_pt, show_file = 13, True
+            def header_width(label_pt, show_file):
+                w = len(name_text) * _em(label_pt) * 1.05
+                w += (0.25 + len(b["file"]) * CODE_EM * 11 * 2.54 / 72.27) if show_file else 0
+                w += (0.45 + len(chip_text) * _em(10)) if chip_text else 0
+                return w
+            if header_width(label_pt, show_file) > room:
+                show_file = False
+            while header_width(label_pt, show_file) > room and label_pt > 9:
+                label_pt -= 1
+            add(rf"\node[anchor=west, inner sep=0, text=l{i}, font=\fontsize{{{label_pt}}}{{{label_pt + 2}}}\selectfont\bfseries] (lang{i}) at ({x + CODE_PADX + 0.08:.4f},{y - CODE_HEADER / 2:.4f}) {{{escape(name_text)}}};")
+            if show_file:
+                add(rf"\node[anchor=west, inner sep=0, text=muted, font=\ttfamily\fontsize{{11}}{{13}}\selectfont] at ([xshift=7pt]lang{i}.east) {{{_code_tex([('plain', b['file'])]).replace(r'\textcolor{cplain}', '')}}};")
+            if chip_text:
+                fill, ink = ("accent", "bg") if best else ("chip", f"l{i}")
+                text = chip_text
+                add(rf"\node[anchor=east, fill={fill}, text={ink}, rounded corners=3pt, inner xsep=5pt, inner ysep=3pt,"
+                    rf" font=\fontsize{{10}}{{10}}\selectfont\bfseries] at ({x + panel_w - CODE_PADX:.4f},{y - CODE_HEADER / 2:.4f}) {{{escape(text)}}};")
+            for n_line, line in enumerate(b["lines"]):
+                base = y - CODE_HEADER - CODE_PADY - (n_line + 0.78) * lead
+                add(rf"\node[anchor=base west, inner sep=0, font=\ttfamily\fontsize{{{size}}}{{{size * CODE_LEAD:.2f}}}\selectfont] at ({x + CODE_PADX + 0.1:.4f},{base:.4f}) {{{_code_tex(line)}}};")
+        y -= h + CODE_GAP
+    add(r"\end{scope}")
+    caption = figure.get("caption")
+    if caption:
+        add(rf"\node[anchor=north west, inner sep=0, text=muted, font=\fontsize{{10}}{{12}}\selectfont] at ({MARGIN},{bottom - 0.25}) {{{escape(caption)}}};")
+    return colours, [rf"\definecolor{{c{k}}}{{HTML}}{{{v}}}" for k, v in c.items()] + [rf"\definecolor{{cplain}}{{HTML}}{{{t['muted']}}}"]
+
+
 def _footer(chart, width):
     return (rf"\node[anchor=north west, font=\scriptsize, text=black!55, text width={width}, align=left]"
             rf" at ([yshift=-4pt]current axis.outer south west) {{{escape(chart['footer'])}}};")
@@ -618,7 +813,7 @@ def render(chart, stem, formats=("svg", "jpg"), style="ranked"):
                 subprocess.run(["pdftocairo", "-svg", str(pdf), str(dest)], check=True)
             else:
                 flag = ["-jpeg", "-jpegopt", "quality=95"] if fmt == "jpg" else ["-png"]
-                size = (["-scale-to-x", str(RASTER_W), "-scale-to-y", str(RASTER_H)]
+                size = (["-scale-to-x", str(RASTER_W), "-scale-to-y", "-1"]
                         if style == "brand" else ["-r", str(DPI)])
                 subprocess.run(["pdftocairo", *flag, *size, "-singlefile", str(pdf), str(stem)], check=True)
             written.append(dest)
