@@ -1,0 +1,529 @@
+# Benchmark to-do list
+
+Work top to bottom. Tick each step as it lands. Every item's full post copy is in [QUESTIONS.md](QUESTIONS.md) under the same number; its experiment goes in `experiments/<name>/`.
+
+Steps per question: **built** (experiment folder runs and passes its correctness check) · **measured** (run from a committed revision, run folder kept) · **chart** (SVG + JPG made with `bench.py plot`) · **posted** (on X, with the reply linking the data).
+
+## Runner features these questions need
+
+- [ ] `sweep` command: one setting across many values, one line per variant
+- [ ] Peak memory per run (needed from post 008 onward)
+- [ ] One chart panel per language, and separate build and probe charts (series 1 rule)
+- [ ] A named C hash-table implementation for C hash comparisons
+- [ ] Paired, interleaved runs across several seeds (posts 096–099)
+- [ ] Hardware counters: cache and branch misses, page faults
+
+## Containers across C, C++, Rust, and Python (Posts 001–030)
+
+- [ ] **001** Scan or build a set for 128 IDs: at what batch size? · `scan-vs-set`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **002** Lookup time vs whole-CLI time · `lookup-vs-process`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **003** Rust: sorted Vec vs HashSet lookup at 8,192 keys · `rust-sorted-vs-hashset`
+    - [x] built
+    - [x] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **004** Rust: index build cost at 8,192 keys · `rust-index-build`
+    - [x] built
+    - [x] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **005** Rust: how far a linear scan stretches · `rust-scan-scaling`
+    - [x] built
+    - [x] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **006** Python: list vs set at 0, 50 and 100% hits · `python-list-vs-set-hits`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **007** C: hot ID first vs last in the array · `c-hot-id-placement`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **008** Bitmap vs hash set memory by density · `bitmap-vs-hashset`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **009** C++: sorted vector vs std::map for range queries · `cpp-vector-vs-map-ranges`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **010** Rust: BTreeSet vs sorted Vec under updates · `rust-btreeset-vs-sorted-vec`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **011** C++: exact, oversized or default hash capacity · `cpp-hash-reserve`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **012** Python: churned set vs fresh set · `python-churned-set`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **013** C: open addressing cost as the table fills · `c-open-addressing-load`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **014** Python: deque vs list.pop(0) sliding window · `python-deque-vs-list-window`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **015** C: ring buffer vs linked bounded queue · `c-ring-vs-linked-queue`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **016** C++: deque vs vector with large records · `cpp-deque-vs-vector-records`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **017** Python: list of ints vs packed array · `python-list-vs-array-ids`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **018** Python: reused vs fresh query strings · `python-string-hash-reuse`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **019** Rust: string keys vs interned integer keys · `rust-string-interning`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **020** Python: size-20 heap vs sort everything · `python-heap-vs-sort-top20`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **021** Histogram: array vs dictionary by ID range · `histogram-array-vs-dict`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **022** Python: dict.fromkeys vs seen set for ordered dedup · `python-ordered-dedup`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **023** C++: merge vs hash set intersection · `cpp-merge-vs-hash-intersect`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **024** C++: inline vs pointer map values · `cpp-inline-vs-pointer-values`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **025** Graph: bit matrix vs adjacency lists · `bit-matrix-vs-adjacency`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **026** Rust: `Vec<Vec<u32>>` vs compressed sparse row · `rust-csr-conversion`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **027** Sorting a batch of lookups first · `sorted-batch-lookups`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **028** Cache: exact LRU vs FIFO at 90% hits · `lru-vs-fifo`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **029** Python list vs packed buffer into native code · `python-native-boundary`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **030** How many unique IDs fit in 256 MiB · `ids-in-256mib`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+
+## Syntax and the work it selects (Posts 031–050)
+
+- [ ] **031** Rust: iterator chain vs for loop · `rust-iterator-vs-loop`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **032** Python: comprehension vs append loop · `python-comprehension-vs-append`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **033** Python: sum over generator vs list · `python-generator-vs-list-sum`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **034** C++: auto vs const auto& in range-for · `cpp-range-for-copy`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **035** C: array indexing vs pointer iteration · `c-index-vs-pointer`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **036** Rust: Option combinators vs explicit match · `rust-option-vs-match`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **037** Python: catch KeyError vs check first · `python-eafp-vs-lbyl`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **038** C++: exceptions vs error values · `cpp-exceptions-vs-errors`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **039** Python: bytes slices vs memoryview · `python-bytes-vs-memoryview`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **040** Rust: owned vs borrowed tokens · `rust-clone-vs-borrow`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **041** C++: virtual vs static dispatch · `cpp-virtual-vs-static`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **042** Rust: enum match vs trait object · `rust-enum-vs-trait-object`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **043** C: switch vs function-pointer table · `c-switch-vs-fn-table`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **044** Python: keyword vs positional arguments · `python-keyword-args`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **045** Python: str.join vs concatenation · `python-join-vs-concat`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **046** C++: emplace_back vs push_back · `cpp-emplace-vs-push`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **047** Rust: indexing two slices vs zip · `rust-index-vs-zip`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **048** C: does restrict help this loop? · `c-restrict`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **049** Python: short-circuit predicate order · `python-short-circuit-order`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **050** NumPy: temporaries vs preallocated output · `numpy-temporaries`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+
+## Memory and numerical kernels (Posts 051–070)
+
+- [ ] **051** Matrix traversal: rows vs columns · `matrix-traversal-order`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **052** Array of structs vs separate arrays · `aos-vs-soa`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **053** Copy scattered records into one buffer? · `pack-scattered-records`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **054** Pointer chain vs sequential scan · `pointer-chasing`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **055** Padding two hot counters · `false-sharing-padding`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **056** Reusable scratch buffer per worker · `scratch-buffer-reuse`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **057** Reordering struct fields to save 8 bytes · `struct-field-reorder`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **058** Explicit prefetch for a known gather · `software-prefetch`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **059** BLAS vs a compiled dot-product loop · `blas-vs-dot-loop`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **060** Compensated summation: error per millisecond · `compensated-summation`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **061** Materialize a transpose or use a strided view? · `materialize-transpose`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **062** Sparse vs dense matrix-vector multiply · `sparse-vs-dense-matvec`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **063** Reuse a factorization across solves · `reuse-factorization`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **064** float32 vs float64 at the same residual · `float32-vs-float64-solver`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **065** Mixed precision with iterative refinement · `iterative-refinement`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **066** Batched calls for tiny matrix products · `batched-small-matmul`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **067** CPU threads by matrix shape · `threads-by-matrix-shape`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **068** C: fusing two array passes · `c-loop-fusion`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **069** Truncated vs full SVD for the top five values · `truncated-svd`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **070** When a GPU earns back the bus trip · `gpu-offload-crossover`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+
+## Runtime, I/O and concurrency (Posts 071–085)
+
+- [ ] **071** Python to Rust: elements per call · `python-to-rust-batch-size`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **072** Python process pool for millisecond tasks · `python-process-pool-chunks`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **073** Parse integers straight from bytes · `parse-ints-from-bytes`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **074** Binary vs text file read twice · `binary-vs-text-file`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **075** Compressed vs raw file load time · `compressed-vs-raw-load`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **076** mmap vs buffered reads for 1% of a file · `mmap-vs-buffered`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **077** Group commit interval vs p99 acknowledgment · `group-commit`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **078** A million tiny files vs one indexed archive · `pack-tiny-files`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **079** Columnar reader skipping unused fields · `columnar-skip-columns`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **080** Worker pool vs serial loop by task size · `worker-pool-task-size`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **081** Work stealing with a few long jobs · `work-stealing`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **082** Queue capacity as a burst buffer · `queue-burst-capacity`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **083** When sharding a mutex stops helping · `sharded-mutex`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **084** Read-write lock at 95% reads · `rwlock-read-heavy`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **085** Local counter flush frequency vs lag · `counter-flush-frequency`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+
+## End-to-end systems and measurement (Posts 086–100)
+
+- [ ] **086** Local LLM: CPU threads for decoding · `llm-decode-threads`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **087** Local LLM: time to first token · `llm-time-to-first-token`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **088** Local LLM: 4-bit speed and quality · `llm-4bit-quantization`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **089** Inference batching window vs p99 · `inference-batching-window`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **090** Long context vs next-token time · `long-context-decode`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **091** Keeping tensors resident on the GPU · `gpu-resident-tensors`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **092** Renumbering graph vertices · `graph-vertex-renumbering`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **093** Bloom filter in front of storage · `bloom-filter-front`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **094** Faster index vs API latency · `index-vs-api-latency`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **095** Bounded vs unbounded queue under overload · `bounded-vs-unbounded-queue`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **096** Can run order pick the winner? · `run-order-bias`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **097** Samples needed to see a 5% gain · `samples-for-5-percent`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **098** Timer bracket vs the operation · `timer-overhead`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **099** Does the winner survive a new seed? · `seed-robustness`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
+- [ ] **100** Same ranking on a second CPU? · `second-cpu-rankings`
+    - [ ] built
+    - [ ] measured
+    - [ ] chart
+    - [ ] posted
