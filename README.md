@@ -22,6 +22,10 @@ Charts are drawn with LaTeX (pgfplots) and converted to SVG and JPG. This needs 
 # Debian/Ubuntu: sudo apt install texlive-latex-extra texlive-pictures poppler-utils
 # macOS:         brew install --cask basictex && sudo tlmgr install pgfplots standalone && brew install poppler
 python3 bench.py plot "$run"                                   # latency.svg + latency.jpg
+python3 bench.py plot "$run" --log                             # logarithmic axis for wide ranges
+python3 bench.py plot "$run" --metric memory                   # peak resident memory per run
+python3 bench.py plot "$run" --metric size                     # compiled executable size
+python3 bench.py plot "$run" --style columns                   # one column per variant, in run order
 python3 bench.py plot "$run" --formats svg jpg png pdf tex     # every format, including the .tex source
 python3 bench.py plot "$run" --output charts/comparison        # writes charts/comparison.svg and .jpg
 ```
@@ -36,19 +40,23 @@ python3 -m venv .venv
 .venv/bin/python bench.py plot "$run" --backend matplotlib --output comparison.png
 ```
 
-In every chart, each dot is a sample and each horizontal bar is a median. The title lists the run's settings, and the footer lists the compiler and runtime versions. CPU, OS and commit stay in run.json. Pass a previous run directory at any time, even on a machine without the native compilers. The CSV is also suitable for independent notebooks or plotting scripts. Copy the entire run directory to share it.
+The default ranked style puts one row per variant, fastest first, coloured by language, with each median and its ratio to the top row printed at the right. In every chart each dot is a sample and the line marks the median. The title lists the run's settings (or the experiment's own TITLE), and the footer lists the compiler and runtime versions. CPU, OS and commit stay in run.json. Pass a previous run directory at any time, even on a machine without the native compilers. The CSV is also suitable for independent notebooks or plotting scripts. Copy the entire run directory to share it.
 
 | Saved file | Contents |
 | --- | --- |
 | input.bin | Exact fixture supplied to each subprocess |
-| samples.csv | Round, variant and whole-process elapsed nanoseconds |
-| run.json | Experiment, parameters, seed, input digest, correctness result, Git revision/status, platform, compiler/runtime versions and build options |
+| samples.csv | Round, variant, whole-process elapsed nanoseconds, peak resident KiB and any in-process stages |
+| run.json | Experiment, parameters, seed, input digest, correctness result, Git revision/status, platform, CPU, compiler/runtime versions, build and run commands, executable sizes and timer |
+
+## How processes are timed
+
+The runner compiles tools/launch.c and starts every program through it. The launcher forks, execs the program, waits for it with wait4 and reports the elapsed time and the program's own peak resident memory. Launching directly from Python would report the runner's own memory as the program's peak, because Linux carries the replaced process image's high-water mark across exec. Pass --no-launcher to time from the runner instead; peak memory is then not recorded.
 
 ## Membership workload
 
 Input consists of little-endian unsigned 32-bit words: allowlist length, its keys, then all event IDs. Each matching event contributes one to the output, including repeated events. The seeded fixture uses 128 distinct keys and 8,192 queries, half hits. Implementations use linear search. Python uses built-in list membership.
 
-Timings start when the runner launches the process and end after it collects stdout. They include startup, input transfer, parsing, lookup and output. Implementations use their own input routines. Interpret these as command-line program latencies. Isolating lookup cost would require a separate in-process timing experiment.
+Timings start when the launcher forks the process and end when the process exits. They include startup, input transfer, parsing, lookup and output. Implementations use their own input routines. Interpret these as command-line program latencies. Isolating lookup cost would require a separate in-process timing experiment.
 
 ## Add an experiment
 
@@ -66,7 +74,7 @@ def fixture(seed):
     return str(value).encode(), str(value ** 2).encode(), {"value": value}
 ```
 
-Each variant reads identical bytes on stdin and writes the expected answer to stdout. Build commands run in the experiment folder and the runner appends -o and a temporary binary path. Python variants run using the runner's interpreter. The fixture returns input bytes, expected output bytes (compared after stripping stdout whitespace) and JSON-serializable parameters. Save diagnostics to stderr. Use --variants to develop one implementation at a time. For publication, run a committed revision and keep its run folder with the chart.
+Each variant reads identical bytes on stdin and writes the expected answer to stdout. Build commands run in the experiment folder and the runner appends -o and a temporary binary path. Python variants run using the runner's interpreter; give a list such as ["-S", "solution.py"] to pass interpreter flags. Optional LABELS map variant names to chart labels, and TITLE sets the chart title (a string, or a dict per metric). The fixture returns input bytes, expected output bytes (compared after stripping stdout whitespace) and JSON-serializable parameters. Save diagnostics to stderr. Use --variants to develop one implementation at a time. For publication, run a committed revision and keep its run folder with the chart.
 
 ## Rust membership study
 
