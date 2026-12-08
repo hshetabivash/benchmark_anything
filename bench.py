@@ -250,10 +250,17 @@ def chart_data(args):
     tools = sorted({re.sub(r"^.*?clang version ", "clang ", re.sub(r"\s*\([^)]*\)", "", v))
                     for v in meta["tool_versions"].values()})
     labels = {name: meta.get("labels", {}).get(name, name) for name in groups}
+    # Presentation text for branded figures comes from the experiment's FIGURES, when present.
+    source = ROOT / "experiments" / meta["experiment"] / "experiment.py"
+    module = load(source) if source.exists() else None
+    figure = getattr(module, "FIGURES", {}).get(args.metric, {})
+    labels.update({n: v for n, v in getattr(module, "LABELS", {}).items() if n in labels})
     name = "latency" if args.metric == "process" else args.metric
     return dict(groups=groups, labels=labels, ylabel=f"{label} ({unit})", unit=unit,
-                title=[heading, detail], footer="; ".join(tools), log=args.log,
-                bars=column is None), folder / name
+                title=[heading, detail], footer="; ".join(tools), tools=tools, log=args.log,
+                bars=column is None, metric=args.metric, repeats=meta["repeats"],
+                description=label, settings=settings, experiment=meta["experiment"],
+                figure=figure, theme=getattr(args, "theme", "dark")), folder / name
 
 
 def plot_matplotlib(chart, dest):
@@ -314,8 +321,11 @@ def main():
     chart.add_argument("run_dir", type=Path)
     chart.add_argument("--metric", choices=["process", "build", "lookup", "memory", "size"],
                        default="process")
-    chart.add_argument("--style", choices=["ranked", "columns"], default="ranked",
-                       help="ranked: one row per variant, fastest first (latex only)")
+    chart.add_argument("--style", choices=["brand", "ranked", "columns"], default="brand",
+                       help="brand: 16:9 headline figure for posting; ranked: every run as a dot; "
+                            "columns: one column per variant (latex only)")
+    chart.add_argument("--theme", choices=["dark", "light"], default="dark",
+                       help="brand style only (default: dark)")
     chart.add_argument("--log", action="store_true", help="logarithmic value axis")
     chart.add_argument("--output", type=Path,
                        help="latex: file stem for every format; matplotlib: the image path")

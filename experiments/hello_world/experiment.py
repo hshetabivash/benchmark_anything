@@ -24,7 +24,7 @@ VARIANTS = {
 
 LABELS = {
     "c": "C",
-    "c_static": "C, static",
+    "c_static": "C (static)",
     "cpp": "C++",
     "rust": "Rust",
     "python": "Python",
@@ -34,3 +34,24 @@ LABELS = {
 
 def fixture(seed):
     return b"", b"Hello, world!", {}
+
+
+# Branded figures (bench.py plot, default style). Headlines are filled from the
+# run: {fastest}, {slowest}, {fastest_value}, {slowest_value}, {ratio}.
+FIGURES = {
+    "process": {
+        "kicker": "Hello, world · startup time",
+        "headline": "{slowest} is {ratio:.0f}× slower to say hello",
+        "subtitle": "Time to start, print “Hello, world” and exit · median of {repeats} runs per program",
+    },
+    "memory": {
+        "kicker": "Hello, world · peak memory",
+        "headline": "{slowest} needs {slowest_value} to say hello",
+        "subtitle": "Peak resident memory while printing “Hello, world” · median of {repeats} runs",
+    },
+    "size": {
+        "kicker": "Hello, world · executable size",
+        "headline": "Static linking makes C {ratio:.0f}× bigger",
+        "subtitle": "Compiled program on disk · Python runs as a script, so it has none",
+    },
+}

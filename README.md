@@ -22,10 +22,11 @@ Charts are drawn with LaTeX (pgfplots) and converted to SVG and JPG. This needs 
 # Debian/Ubuntu: sudo apt install texlive-latex-extra texlive-pictures poppler-utils
 # macOS:         brew install --cask basictex && sudo tlmgr install pgfplots standalone && brew install poppler
 python3 bench.py plot "$run"                                   # latency.svg + latency.jpg
-python3 bench.py plot "$run" --log                             # logarithmic axis for wide ranges
+python3 bench.py plot "$run" --theme light                     # light background instead of dark
+python3 bench.py plot "$run" --style ranked --log              # every run as a dot, log axis
 python3 bench.py plot "$run" --metric memory                   # peak resident memory per run
 python3 bench.py plot "$run" --metric size                     # compiled executable size
-python3 bench.py plot "$run" --style columns                   # one column per variant, in run order
+python3 bench.py plot "$run" --style columns                   # one column per variant, in run order (also takes --log)
 python3 bench.py plot "$run" --formats svg jpg png pdf tex     # every format, including the .tex source
 python3 bench.py plot "$run" --output charts/comparison        # writes charts/comparison.svg and .jpg
 ```
@@ -40,7 +41,7 @@ python3 -m venv .venv
 .venv/bin/python bench.py plot "$run" --backend matplotlib --output comparison.png
 ```
 
-The default ranked style puts one row per variant, fastest first, coloured by language, with each median and its ratio to the top row printed at the right. In every chart each dot is a sample and the line marks the median. The title lists the run's settings (or the experiment's own TITLE), and the footer lists the compiler and runtime versions. CPU, OS and commit stay in run.json. Pass a previous run directory at any time, even on a machine without the native compilers. The CSV is also suitable for independent notebooks or plotting scripts. Copy the entire run directory to share it.
+The default brand style is a 16:9 card for posting, rendered at 2400 x 1350 px in a dark or light theme. A headline states the finding, each program is a bar labelled with its median and its ratio to the best, bars are coloured by language (or one colour per row when variants are not language names), and the footer carries the toolchain and the @yab_dev mark. An experiment's FIGURES dict sets each metric's kicker, headline and subtitle; headlines can use {fastest}, {slowest}, {fastest_value}, {slowest_value} and {ratio:.0f}, filled from the run, and "spread": True adds a line over the middle 80% of runs. Without FIGURES the headline is written from the run. The ranked style shows every run as a dot, for readers who want the distribution. In the ranked and columns styles the title lists the run's settings (or the experiment's own TITLE), and the footer lists the compiler and runtime versions. CPU, OS and commit stay in run.json. Pass a previous run directory at any time, even on a machine without the native compilers. The CSV is also suitable for independent notebooks or plotting scripts. Copy the entire run directory to share it.
 
 | Saved file | Contents |
 | --- | --- |
@@ -74,7 +75,7 @@ def fixture(seed):
     return str(value).encode(), str(value ** 2).encode(), {"value": value}
 ```
 
-Each variant reads identical bytes on stdin and writes the expected answer to stdout. Build commands run in the experiment folder and the runner appends -o and a temporary binary path. Python variants run using the runner's interpreter; give a list such as ["-S", "solution.py"] to pass interpreter flags. Optional LABELS map variant names to chart labels, and TITLE sets the chart title (a string, or a dict per metric). The fixture returns input bytes, expected output bytes (compared after stripping stdout whitespace) and JSON-serializable parameters. Save diagnostics to stderr. Use --variants to develop one implementation at a time. For publication, run a committed revision and keep its run folder with the chart.
+Each variant reads identical bytes on stdin and writes the expected answer to stdout. Build commands run in the experiment folder and the runner appends -o and a temporary binary path. Python variants run using the runner's interpreter; give a list such as ["-S", "solution.py"] to pass interpreter flags. Optional LABELS map variant names to chart labels, FIGURES sets the branded figure's text per metric, and TITLE sets the ranked and columns chart title (a string, or a dict per metric). The fixture returns input bytes, expected output bytes (compared after stripping stdout whitespace) and JSON-serializable parameters. Save diagnostics to stderr. Use --variants to develop one implementation at a time. For publication, run a committed revision and keep its run folder with the chart.
 
 ## Rust membership study
 

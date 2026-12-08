@@ -7,7 +7,7 @@ Every program in this folder prints `Hello, world!` and nothing else, so the mea
 | Variant | What it is |
 | --- | --- |
 | C | `printf`, clang `-O2`, dynamically linked to the C library |
-| C, static | The same C program linked with `-static`, so no shared libraries load at startup |
+| C (static) | The same C program linked with `-static`, so no shared libraries load at startup |
 | C++ | `std::cout`, clang++ `-O2`, dynamically linked to the C++ standard library |
 | Rust | `println!`, rustc `-C opt-level=3`, std's debug info stripped as `cargo build --release` does |
 | Python | `print`, run by the same interpreter as the runner |
@@ -17,7 +17,7 @@ Run it and chart it:
 
 ```sh
 run=$(python3 bench.py run hello_world --repeat 300)
-python3 bench.py plot "$run" --log                    # startup time
+python3 bench.py plot "$run"                          # startup time
 python3 bench.py plot "$run" --metric memory          # peak resident memory
 python3 bench.py plot "$run" --metric size            # executable size
 ```
