@@ -321,7 +321,7 @@ def chart_data(args, metric=None, figure=None):
                 title=[heading, detail], footer="; ".join(tools), tools=tools, log=args.log,
                 bars=single, metric=metric, repeats=meta["repeats"], higher_better=higher,
                 description=label, settings=settings, experiment=meta["experiment"],
-                figure=figure, sources=sources, theme=getattr(args, "theme", "dark")), Path(folder) / name
+                figure=figure, sources=sources, theme=getattr(args, "theme", "light")), Path(folder) / name
 
 
 def plot_matplotlib(chart, dest):
@@ -421,8 +421,8 @@ def main():
     chart.add_argument("--style", choices=["brand", "ranked", "columns"], default="brand",
                        help="brand: 16:9 headline figure for posting; ranked: every run as a dot; "
                             "columns: one column per variant (latex only)")
-    chart.add_argument("--theme", choices=["dark", "light"], default="dark",
-                       help="brand style only (default: dark)")
+    chart.add_argument("--theme", choices=["light", "dark"], default="light",
+                       help="brand style only (default: light)")
     chart.add_argument("--figure", help="render one figure of the experiment's SERIES, by id")
     chart.add_argument("--log", action="store_true", help="logarithmic value axis")
     chart.add_argument("--output", type=Path,
@@ -433,7 +433,7 @@ def main():
                        help="latex backend only (default: svg jpg)")
     deck = subs.add_parser("series", help="render the experiment's SERIES of branded figures")
     deck.add_argument("run_dir", type=Path)
-    deck.add_argument("--theme", choices=["dark", "light"], default="dark")
+    deck.add_argument("--theme", choices=["light", "dark"], default="light")
     deck.add_argument("--formats", nargs="+", default=["svg", "jpg"],
                       choices=["svg", "jpg", "png", "pdf", "tex"])
     deck.add_argument("--output-dir", type=Path, help="default: <run>/series/<theme>")

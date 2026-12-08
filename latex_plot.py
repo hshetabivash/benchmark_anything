@@ -8,7 +8,7 @@ Styles:
   headline states the finding, each program is a bar labelled with its
   median and its ratio to the best, a thin line spans the middle 80% of
   runs, and the footer carries the toolchain and the @yab_dev mark.
-  Themes: dark (default) and light.
+  Themes: light (default) and dark.
 - ranked: one row per variant, fastest (smallest median) on top, each run a
   dot, the median a vertical line with its value printed at the right.
   Single-value metrics (such as executable size) are drawn as bars.
@@ -214,7 +214,7 @@ def _fields(chart, names, medians, higher, unit):
 
 
 def brand_document(chart):
-    t = THEMES[chart.get("theme", "dark")]
+    t = THEMES[chart.get("theme", "light")]
     figure = chart.get("figure", {})
     kind = figure.get("kind", "bars")
     groups, metric = chart["groups"], chart["metric"]
@@ -605,7 +605,7 @@ def _code_height(chart, figure):
 
 
 def _code(add, chart, figure, t, names, medians, unit, higher, label, top_estimate, bottom):
-    c = CODE_THEMES[chart.get("theme", "dark")]
+    c = CODE_THEMES[chart.get("theme", "light")]
     blocks = _code_blocks(chart, figure)
     width = CANVAS_W - 2 * MARGIN
     size, cols, rows, row_lines, panel_w = _code_layout(blocks, width, top_estimate - bottom, figure.get("columns"))
@@ -631,7 +631,7 @@ def _code(add, chart, figure, t, names, medians, unit, higher, label, top_estima
             add(rf"\draw[cborder, line width=0.7pt] ({x + 0.1:.4f},{y - CODE_HEADER:.4f}) -- ({x + panel_w:.4f},{y - CODE_HEADER:.4f});")
             name_text = label.get(b["name"], b["name"])
             chip_text = None
-            if b["name"] in medians:
+            if figure.get("tags", True) and b["name"] in medians:  # "tags": False hides results
                 best = b["name"] == fastest
                 chip_text = f"{number(medians[b['name']])}{NBSP}{unit}"
                 if best and len(shown) > 1 and panel_w > 6:
