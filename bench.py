@@ -385,10 +385,18 @@ def series(args):
     folder = args.output_dir or Path(args.run_dir) / "series" / args.theme
     folder.mkdir(parents=True, exist_ok=True)
     latex_plot = load(ROOT / "latex_plot.py")
-    for index, spec in enumerate(ready, start=1):
+    # Question cards ("numbered": False) carry no badge and sort first as 00-;
+    # result figures are numbered among themselves: 1 / N ... N / N.
+    total = sum(1 for spec in ready if spec.get("numbered", True))
+    index = 0
+    for spec in ready:
         chart, _ = chart_data(args, metric=spec.get("metric", "process"), figure=spec)
-        chart["badge"] = f"{index} / {len(ready)}"
-        stem = folder / f"{index:02d}-{spec['id']}"
+        if spec.get("numbered", True):
+            index += 1
+            chart["badge"] = f"{index} / {total}"
+            stem = folder / f"{index:02d}-{spec['id']}"
+        else:
+            stem = folder / f"00-{spec['id']}"
         for path in latex_plot.render(chart, stem, args.formats, style="brand"):
             print(path)
 

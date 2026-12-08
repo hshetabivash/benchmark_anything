@@ -65,7 +65,8 @@ FIGURES = {
 SERIES = [
     {
         "id": "the-code", "metric": "process", "kind": "code", "canvas": "auto", "columns": 2,
-        "variants": ["c", "cpp", "rust", "python"], "tags": False,  # the question card: no results
+        "variants": ["c", "cpp", "rust", "python"],
+        "tags": False, "numbered": False,  # the question card: no results, no page number
         "kicker": "Hello, world · the code",
         "headline": "Same job, four languages",
         "subtitle": "Each one prints “Hello, world” and exits. Which one finishes first?",
