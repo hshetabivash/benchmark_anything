@@ -56,6 +56,8 @@ def number(value):
     """Short human formatting: 3 significant figures, no exponent."""
     if value == 0:
         return "0"
+    if float(value).is_integer() and abs(value) >= 1:  # counts stay whole: 17, not 17.0
+        return f"{int(value):,}"
     digits = max(0, 2 - int(math.floor(math.log10(abs(value)))))
     return f"{value:,.{digits}f}"
 
@@ -218,6 +220,12 @@ def brand_document(chart):
     medians = {n: statistics.median(v) for n, v in groups.items()}
     names = sorted(groups, key=medians.get, reverse=higher)
     fields = _fields(chart, names, medians, higher, unit)
+    # Named groups of variants: {min_group_<name>} and {max_group_<name>} span all their runs.
+    for group, members in figure.get("groups", {}).items():
+        runs = [v for m in members if m in chart["groups"] for v in chart["groups"][m]]
+        if runs:
+            fields[f"min_group_{group}"] = f"{number(min(runs))}{NBSP}{unit}"
+            fields[f"max_group_{group}"] = f"{number(max(runs))}{NBSP}{unit}"
     if "caption" in figure:
         figure = dict(figure, caption=figure["caption"].format(**fields))
 
@@ -377,7 +385,7 @@ def _dots(add, chart, figure, t, names, medians, unit, higher, label):
         _Scale(x0, x1, 0, max(every) * 1.05, False)
     _rows(add, n)
     caption = figure.get("caption", f"{UNIT_WORDS.get(unit, unit)}{', log scale' if log else ''} · "
-                                    f"each dot is one run · white line marks the median")
+                                    f"each dot is one run · the line marks the median")
     _grid(add, scale, caption)
     for i, m in enumerate(names):
         _row_label(add, i, x0, label[m], size)

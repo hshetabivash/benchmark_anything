@@ -60,12 +60,13 @@ FIGURES = {
 # The posting series (bench.py series), simplest idea first. Each entry is a
 # branded figure: metric, kind (bars, dots, tail, waterfall) and its text.
 # Templates can use {best}, {worst}, {ratio}, {repeats}, and per variant
-# {value_<name>}, {num_<name>}, {p90_<name>}, {p99_<name>}.
+# {value_<name>}, {num_<name>}, {min_<name>}, {max_<name>}, {p90_<name>}, {p99_<name>},
+# and {min_group_<g>} / {max_group_<g>} for a named list of variants in "groups".
 SERIES = [
     {
         "id": "hellos-per-second", "metric": "rate", "unit": "hellos/s", "best_chip": "MOST",
         "kicker": "Hello, world · how many per second",
-        "headline": "In one second, C says hello {num_c_static} times",
+        "headline": "C says hello {num_c_static} times a second",
         "subtitle": "Start, print “Hello, world”, exit, repeat · median of {repeats} runs",
         "caption": "hellos per second · higher is better · bars show the median of {repeats} runs",
     },
@@ -108,7 +109,8 @@ SERIES = [
         "id": "every-run", "metric": "process", "kind": "dots",
         "kicker": "Hello, world · every run",
         "headline": "{repeats} runs each: the gap never closes",
-        "subtitle": "Slowest C++ run: {max_cpp} · fastest Python run: {min_python_nosite}",
+        "subtitle": "Slowest compiled run: {max_group_compiled} · fastest Python run: {min_group_python}",
+        "groups": {"compiled": ["c", "c_static", "cpp", "rust"], "python": ["python", "python_nosite"]},
     },
     {
         "id": "slowest-runs", "metric": "process", "kind": "tail",
