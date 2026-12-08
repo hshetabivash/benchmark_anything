@@ -7,7 +7,7 @@ Styles:
 - brand (default): a 16:9 card for posting, rendered at 2400 x 1350 px. A
   headline states the finding, each program is a bar labelled with its
   median and its ratio to the best, a thin line spans the middle 80% of
-  runs, and the footer carries the toolchain and the @yab_dev mark.
+  runs, and the footer carries the toolchain and the @latentlambda mark.
   Themes: light (default) and dark.
 - ranked: one row per variant, fastest (smallest median) on top, each run a
   dot, the median a vertical line with its value printed at the right.
@@ -84,7 +84,7 @@ def _colours(names):
 #              "auto" (as tall as the code needs); "columns" forces side by side
 # ---------------------------------------------------------------------------
 
-BRAND = "@yab_dev"
+BRAND = "@latentlambda"
 NBSP = "\u00a0"  # keeps a number and its unit on one line
 CANVAS_W, CANVAS_H = 16.0, 9.0          # cm
 RASTER_W, RASTER_H = 2400, 1350         # px for jpg / png at 16:9

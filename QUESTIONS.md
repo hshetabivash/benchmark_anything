@@ -1,4 +1,4 @@
-# Benchmark questions: 100 X posts for @yab_dev
+# Benchmark questions: 100 X posts for @latentlambda
 
 Publish in reading order. Finish the container series before opening the syntax series. Each blockquote is standalone post copy. Posts 003–005 report measured Rust results. The other drafts pose experiments and make no claim about who wins.
 
