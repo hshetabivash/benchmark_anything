@@ -16,14 +16,27 @@ Omit --variants to run all four. Each invocation creates a unique directory unde
 
 ## Plot one saved run
 
+Charts are drawn with LaTeX (pgfplots) and converted to SVG and JPG. This needs pdflatex with the pgfplots and standalone packages, and pdftocairo from poppler-utils. The Python side still needs only the standard library.
+
+```sh
+# Debian/Ubuntu: sudo apt install texlive-latex-extra texlive-pictures poppler-utils
+# macOS:         brew install --cask basictex && sudo tlmgr install pgfplots standalone && brew install poppler
+python3 bench.py plot "$run"                                   # latency.svg + latency.jpg
+python3 bench.py plot "$run" --formats svg jpg png pdf tex     # every format, including the .tex source
+python3 bench.py plot "$run" --output charts/comparison        # writes charts/comparison.svg and .jpg
+```
+
+JPG and PNG are rendered at 300 dpi; use one of them for X, which does not accept SVG. Use SVG for web pages and the README. The `.tex` file can be edited and recompiled for one-off styling.
+
+To draw with matplotlib instead, install it and pass `--backend matplotlib`:
+
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-plot.txt
-.venv/bin/python bench.py plot "$run"
-.venv/bin/python bench.py plot "$run" --output comparison.svg
+.venv/bin/python bench.py plot "$run" --backend matplotlib --output comparison.png
 ```
 
-The default chart is latency.png in that run directory. Each dot is a sample and each horizontal bar is a median. The title lists the run's settings, and the footer lists compiler versions, CPU, OS and commit, so a posted chart says exactly what it measured. Pass a previous run directory at any time, even on a machine without the native compilers. The CSV is also suitable for independent notebooks or plotting scripts. Copy the entire run directory to share it.
+In every chart, each dot is a sample and each horizontal bar is a median. The title lists the run's settings, and the footer lists compiler versions, CPU, OS and commit, so a posted chart says exactly what it measured. Pass a previous run directory at any time, even on a machine without the native compilers. The CSV is also suitable for independent notebooks or plotting scripts. Copy the entire run directory to share it.
 
 | Saved file | Contents |
 | --- | --- |
@@ -66,6 +79,6 @@ python3 bench.py plot "$run" --metric build
 python3 bench.py plot "$run" --metric process
 ```
 
-Each command writes its own chart (lookup.png, build.png, latency.png). Lookup time covers one pass through the queries after constructing the index. Build time includes additional work on top of the decoded keys: borrowing for scan, copying and sorting for sorted, or allocating and inserting for hash. The scan's build measurement is near timer overhead. Process time also includes spawning, decoding, output and teardown. Raw stage values in samples.csv are nanoseconds per batch. The lookup plot divides by the actual query count. Each round launches fresh processes. Rust's default hash seeds can vary across processes. Warm-up is a separate process.
+Each command writes its own chart (lookup, build and latency, each as .svg and .jpg). Lookup time covers one pass through the queries after constructing the index. Build time includes additional work on top of the decoded keys: borrowing for scan, copying and sorting for sorted, or allocating and inserting for hash. The scan's build measurement is near timer overhead. Process time also includes spawning, decoding, output and teardown. Raw stage values in samples.csv are nanoseconds per batch. The lookup plot divides by the actual query count. Each round launches fresh processes. Rust's default hash seeds can vary across processes. Warm-up is a separate process.
 
 To study a crossover, run the same seed, query count and hit percentage with 8, 128 and 8192 keys. Then hold key count fixed and vary queries to explore whether index construction pays off. Use 0 or 100 for --hit-percent to isolate misses or hits. A requested percentage is rounded down to an integer number of hits. Changing key count regenerates the fixture. Compare variants within each run on identical bytes.

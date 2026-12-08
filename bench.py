@@ -134,11 +134,7 @@ def run(args):
     print(destination)
 
 
-def plot(args):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
+def chart_data(args):
     folder = args.run_dir
     meta = json.loads((folder / "run.json").read_text())
     groups = {name: [] for name in meta["variants"]}
@@ -153,25 +149,47 @@ def plot(args):
     with (folder / "samples.csv").open() as f:
         for row in csv.DictReader(f):
             groups[row["variant"]].append(int(row[column]) / divisor)
-    fig, ax = plt.subplots(figsize=(8, 4.8), layout="constrained")
-    fig.get_layout_engine().set(h_pad=0.25)
-    for x, (name, samples) in enumerate(groups.items()):
-        ax.scatter([x] * len(samples), samples, alpha=0.45, color="#2563a5")
-        ax.plot(x, statistics.median(samples), "_", markersize=25, color="black")
-    ax.set_xticks(range(len(groups)), list(groups))
-    ax.set_ylabel(ylabel)
-    ax.set_ylim(bottom=0)
     settings = " · ".join(f"{key}={value}" for key, value in meta["settings"].items())
-    ax.set_title(f"{meta['experiment']} · {settings}\n"
-                 f"Each dot is one run ({meta['repeats']} per variant); bars mark medians", fontsize=11)
     tools = sorted(set(meta["tool_versions"].values()))
     commit = meta["commit"][:10] if meta.get("commit") else "none"
     commit += " (uncommitted changes)" if meta.get("git_status") else ""
-    fig.text(0.01, 0.005, f"{'; '.join(tools)} · CPU: {meta['cpu']} · {meta['os']} · "
-             f"commit {commit} · run {meta['run_id']}", fontsize=7, color="#555555", wrap=True)
-    dest = args.output or folder / ("latency.png" if args.metric == "process" else f"{args.metric}.png")
+    footer = (f"{'; '.join(tools)} · CPU: {meta['cpu']} · {meta['os']} · "
+              f"commit {commit} · run {meta['run_id']}")
+    title = [f"{meta['experiment']} · {settings}",
+             f"Each dot is one run ({meta['repeats']} per variant); bars mark medians"]
+    name = "latency" if args.metric == "process" else args.metric
+    return dict(groups=groups, ylabel=ylabel, title=title, footer=footer), folder / name
+
+
+def plot_matplotlib(chart, dest):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig, ax = plt.subplots(figsize=(8, 4.8), layout="constrained")
+    fig.get_layout_engine().set(h_pad=0.25)
+    for x, (name, samples) in enumerate(chart["groups"].items()):
+        ax.scatter([x] * len(samples), samples, alpha=0.45, color="#2563a5")
+        ax.plot(x, statistics.median(samples), "_", markersize=25, color="black")
+    ax.set_xticks(range(len(chart["groups"])), list(chart["groups"]))
+    ax.set_ylabel(chart["ylabel"])
+    ax.set_ylim(bottom=0)
+    ax.set_title("\n".join(chart["title"]), fontsize=11)
+    fig.text(0.01, 0.005, chart["footer"], fontsize=7, color="#555555", wrap=True)
     fig.savefig(dest, dpi=160)
-    print(dest)
+    return [dest]
+
+
+def plot(args):
+    chart, default_stem = chart_data(args)
+    if args.backend == "latex":
+        latex_plot = load(ROOT / "latex_plot.py")
+        stem = args.output.with_suffix("") if args.output else default_stem
+        written = latex_plot.render(chart, stem, args.formats)
+    else:
+        written = plot_matplotlib(chart, args.output or default_stem.with_suffix(".png"))
+    for path in written:
+        print(path)
 
 
 def main():
@@ -195,7 +213,12 @@ def main():
     chart = subs.add_parser("plot")
     chart.add_argument("run_dir", type=Path)
     chart.add_argument("--metric", choices=["process", "build", "lookup"], default="process")
-    chart.add_argument("--output", type=Path)
+    chart.add_argument("--output", type=Path,
+                       help="latex: file stem for every format; matplotlib: the image path")
+    chart.add_argument("--backend", choices=["latex", "matplotlib"], default="latex")
+    chart.add_argument("--formats", nargs="+", default=["svg", "jpg"],
+                       choices=["svg", "jpg", "png", "pdf", "tex"],
+                       help="latex backend only (default: svg jpg)")
     args = parser.parse_args()
     if args.action == "run":
         run(args)
