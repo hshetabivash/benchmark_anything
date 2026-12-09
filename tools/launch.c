@@ -2,7 +2,9 @@
  *
  * usage: launch FD PROGRAM [ARGS...]
  *
- * Writes "<elapsed_ns> <peak_rss_kib>\n" to file descriptor FD, then exits
+ * Writes "<elapsed_ns> <peak_rss_kib> <user_us> <system_us>\n" to file
+ * descriptor FD (peak memory of the largest process in the program's tree;
+ * CPU time summed over the whole tree), then exits
  * with the program's exit status. stdin, stdout and stderr pass straight
  * through to the program.
  *
@@ -59,7 +61,9 @@ int main(int argc, char **argv) {
 #else
     long peak_kib = usage.ru_maxrss;        /* KiB on Linux */
 #endif
-    dprintf(report, "%lld %ld\n", elapsed, peak_kib);
+    long long user_us = (long long)usage.ru_utime.tv_sec * 1000000LL + usage.ru_utime.tv_usec;
+    long long sys_us = (long long)usage.ru_stime.tv_sec * 1000000LL + usage.ru_stime.tv_usec;
+    dprintf(report, "%lld %ld %lld %lld\n", elapsed, peak_kib, user_us, sys_us);
     if (WIFEXITED(status)) return WEXITSTATUS(status);
     return 128 + WTERMSIG(status);
 }

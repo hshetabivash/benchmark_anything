@@ -95,7 +95,7 @@ def spawn(command, fixture, launcher=None):
     if launcher:
         with os.fdopen(report_r, "rb") as report:
             fields = report.read().split()
-        if len(fields) == 2:
+        if len(fields) >= 2:
             elapsed, peak_kib = int(fields[0]), int(fields[1])
     if proc.returncode:
         raise subprocess.CalledProcessError(proc.returncode, command)
@@ -425,6 +425,8 @@ def main():
     run_options(runner, lambda value: value)
     workloads = runner.add_subparsers(dest="experiment", required=True)
     for name, path in experiments().items():
+        if getattr(load(path), "KIND", "run") == "build":
+            continue
         sub = workloads.add_parser(name)
         run_options(sub, lambda _: argparse.SUPPRESS)
         module = load(path)
@@ -458,6 +460,12 @@ def main():
                       help="override every chart's canvas; code cards keep theirs. "
                            "Use 1:1 for posts with several images, which X crops to near-square tiles")
     deck.set_defaults(log=False)
+    builder = subs.add_parser("build", help="time builds of real projects under several settings (KIND = \"build\")")
+    builder.add_argument("experiment", choices=[n for n, p in experiments().items()
+                                                if getattr(load(p), "KIND", "run") == "build"])
+    builder.add_argument("--blocks", type=int, help="paired build blocks (default: the experiment's BLOCKS)")
+    builder.add_argument("--rounds", type=int, help="benchmark rounds (default: the experiment's RUNTIME_ROUNDS)")
+    builder.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     if args.action == "run":
         run(args)
@@ -465,9 +473,13 @@ def main():
         plot(args)
     elif args.action == "series":
         series(args)
+    elif args.action == "build":
+        import build_bench
+        build_bench.run_build(args, sys.modules[__name__])
     else:
         for name, path in experiments().items():
-            print(name, ", ".join(load(path).VARIANTS))
+            module = load(path)
+            print(name, ", ".join(getattr(module, "VARIANTS", None) or getattr(module, "SETTINGS", {})))
 
 
 if __name__ == "__main__":
