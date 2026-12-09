@@ -29,6 +29,7 @@ python3 bench.py plot "$run" --metric size                     # compiled execut
 python3 bench.py plot "$run" --style columns                   # one column per variant, in run order (also takes --log)
 python3 bench.py plot "$run" --formats svg jpg png pdf tex     # every format, including the .tex source
 python3 bench.py series "$run"                                 # the experiment's figure series, in posting order
+python3 bench.py series "$run" --canvas 1:1                  # square charts for posts with several images (X crops wide ones)
 python3 bench.py series "$run" --theme dark                    # same series on a dark background
 python3 bench.py plot "$run" --output charts/comparison        # writes charts/comparison.svg and .jpg
 ```

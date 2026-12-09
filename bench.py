@@ -346,13 +346,20 @@ def plot_matplotlib(chart, dest):
     return [dest]
 
 
+def with_canvas(spec, canvas):
+    """The spec with its canvas replaced, for charts; code cards keep their own."""
+    if not canvas or spec.get("kind") == "code":
+        return spec
+    return {**spec, "canvas": canvas}
+
+
 def plot(args):
     if args.figure:
         _, _, module = load_run(args.run_dir)
         specs = {spec["id"]: spec for spec in getattr(module, "SERIES", [])}
         if args.figure not in specs:
             raise ValueError(f"No figure {args.figure!r}; the series has: {', '.join(specs) or 'none'}")
-        spec = specs[args.figure]
+        spec = with_canvas(specs[args.figure], args.canvas)
         chart, _ = chart_data(args, metric=spec.get("metric", "process"), figure=spec)
         latex_plot = load(ROOT / "latex_plot.py")
         stem = args.output.with_suffix("") if args.output else Path(args.run_dir) / args.figure
@@ -382,13 +389,15 @@ def series(args):
         if spec not in ready:
             print(f"skipping {spec['id']}: this run has no {spec.get('metric')} data "
                   f"(run with --trace for syscalls)", file=sys.stderr)
-    folder = args.output_dir or Path(args.run_dir) / "series" / args.theme
+    suffix = "-" + args.canvas.replace(":", "x") if args.canvas else ""
+    folder = args.output_dir or Path(args.run_dir) / "series" / (args.theme + suffix)
     folder.mkdir(parents=True, exist_ok=True)
     latex_plot = load(ROOT / "latex_plot.py")
     # Figures carry no page numbers. The 01-, 02- file prefixes only keep the
     # series in posting order; question cards ("numbered": False) sort first as 00-.
     index = 0
     for spec in ready:
+        spec = with_canvas(spec, args.canvas)
         chart, _ = chart_data(args, metric=spec.get("metric", "process"), figure=spec)
         if spec.get("numbered", True):
             index += 1
@@ -430,6 +439,8 @@ def main():
     chart.add_argument("--theme", choices=["light", "dark"], default="light",
                        help="brand style only (default: light)")
     chart.add_argument("--figure", help="render one figure of the experiment's SERIES, by id")
+    chart.add_argument("--canvas", choices=["16:9", "4:5", "1:1"],
+                       help="override the figure's canvas (charts only); 1:1 survives X's multi-image crop")
     chart.add_argument("--log", action="store_true", help="logarithmic value axis")
     chart.add_argument("--output", type=Path,
                        help="latex: file stem for every format; matplotlib: the image path")
@@ -442,7 +453,10 @@ def main():
     deck.add_argument("--theme", choices=["light", "dark"], default="light")
     deck.add_argument("--formats", nargs="+", default=["svg", "jpg"],
                       choices=["svg", "jpg", "png", "pdf", "tex"])
-    deck.add_argument("--output-dir", type=Path, help="default: <run>/series/<theme>")
+    deck.add_argument("--output-dir", type=Path, help="default: <run>/series/<theme>[-<canvas>]")
+    deck.add_argument("--canvas", choices=["16:9", "4:5", "1:1"],
+                      help="override every chart's canvas; code cards keep theirs. "
+                           "Use 1:1 for posts with several images, which X crops to near-square tiles")
     deck.set_defaults(log=False)
     args = parser.parse_args()
     if args.action == "run":
