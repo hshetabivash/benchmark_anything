@@ -1,0 +1,38 @@
+{
+  "_comment": "Open-source TypeScript projects, pinned by commit. 'check' is the project's own type-check invocation without the compiler name; the benchmark runs it with TypeScript 6 (tsc6) and TypeScript 7 (tsc). Four of these are on Microsoft's TS7 announcement list.",
+  "ky": {
+    "size": "small",
+    "repo": "https://github.com/sindresorhus/ky",
+    "commit": "253f2974a1c8e61f885a62206471e4e3972518b5",
+    "check": ["-p", "tsconfig.json", "--noEmit"],
+    "note": "no lockfile: dependencies resolve at install time and are recorded"
+  },
+  "playwright": {
+    "size": "medium",
+    "repo": "https://github.com/microsoft/playwright",
+    "commit": "ed3aadffe09393dc4b8d271429f0e2628d508721",
+    "check": ["-p", "tsconfig.json", "--noEmit"],
+    "in_microsoft_table": true
+  },
+  "bluesky": {
+    "size": "medium",
+    "repo": "https://github.com/bluesky-social/social-app",
+    "commit": "3bbd509d9d98e0982c41f23ddd0e786272c002c6",
+    "check": ["-p", "tsconfig.check.web.json", "--noEmit"],
+    "in_microsoft_table": true
+  },
+  "vscode": {
+    "size": "large",
+    "repo": "https://github.com/microsoft/vscode",
+    "commit": "c9741cd49eecc728e087a1d21f73ed66800b79a2",
+    "check": ["-p", "src/tsconfig.json", "--noEmit", "--skipLibCheck"],
+    "in_microsoft_table": true
+  },
+  "sentry": {
+    "size": "very large",
+    "repo": "https://github.com/getsentry/sentry",
+    "commit": "20ee36faea1c4c52536e879fe26817d111c69079",
+    "check": ["-p", "tsconfig.json", "--noEmit"],
+    "in_microsoft_table": true
+  }
+}
