@@ -7,7 +7,7 @@
 \renewcommand*\familydefault{\sfdefault}
 \renewcommand\ttdefault{txtt}
 \usepackage{tikz}
-\usetikzlibrary{calc}
+\usetikzlibrary{calc,arrows.meta}
 \hyphenpenalty=10000 \exhyphenpenalty=10000 \frenchspacing
 \definecolor{bg}{HTML}{FFFFFF}
 \definecolor{footer}{HTML}{F1F5F9}
@@ -18,14 +18,23 @@
 \definecolor{lc}{HTML}{2563EB}
 \definecolor{lcpp}{HTML}{9333EA}
 \definecolor{lrust}{HTML}{EA580C}
-\newcommand\flag[1]{\tikz[baseline=(f.base)]\node[fill=bg, draw=accent, line width=0.7pt, rounded corners=2pt,
-  inner xsep=4pt, inner ysep=2.5pt, text=fg, font=\fontsize{10}{12}\selectfont\ttfamily\bfseries] (f) {#1};}
-\newcommand\project[5]{% top y, colour, name, language, description
-  \fill[footer, rounded corners=4pt] (8.6,#1) rectangle (15.2,#1-1.25);
-  \fill[#2] (8.6,#1-0.1) rectangle (8.72,#1-1.15);
-  \node[anchor=north west, inner sep=0, text=fg, font=\fontsize{14}{16}\selectfont\bfseries] at (9.0,#1-0.2) {#3};
-  \node[anchor=north east, inner sep=0, text=#2, font=\fontsize{11}{13}\selectfont\bfseries] at (14.9,#1-0.25) {#4};
-  \node[anchor=north west, inner sep=0, text=muted, font=\fontsize{10}{12}\selectfont] at (9.0,#1-0.78) {#5};}
+\tikzset{
+  colhead/.style={anchor=west, inner sep=0, text=accent, font=\fontsize{9.5}{11}\selectfont\bfseries},
+  chip/.style={anchor=west, fill=bg, draw=accent, line width=0.7pt, rounded corners=2pt,
+    inner xsep=4pt, inner ysep=2.5pt, text=fg, font=\fontsize{10.5}{12}\selectfont\bfseries},
+  note/.style={anchor=west, inner sep=0, text=muted, font=\fontsize{9}{11}\selectfont},
+  corner/.style={inner sep=0, text=fg, font=\fontsize{12}{14}\selectfont\bfseries},
+  payer/.style={inner sep=0, text=muted, font=\fontsize{8.5}{10}\selectfont},
+}
+\newcommand\knob[3]{% y, flag, what it does
+  \node[chip] at (1.45,#1) {#2};
+  \node[note] at (1.45,#1-0.43) {#3};}
+\newcommand\project[5]{% top y, colour, name, language, why it's here
+  \fill[footer, rounded corners=4pt] (11.3,#1) rectangle (15.2,#1-1.12);
+  \fill[#2] (11.3,#1-0.1) rectangle (11.41,#1-1.02);
+  \node[anchor=north west, inner sep=0, text=fg, font=\fontsize{12.5}{14}\selectfont\bfseries] at (11.62,#1-0.2) {#3};
+  \node[anchor=north east, inner sep=0, text=#2, font=\fontsize{10}{12}\selectfont\bfseries] at (14.95,#1-0.24) {#4};
+  \node[anchor=north west, inner sep=0, text=muted, font=\fontsize{9}{11}\selectfont] at (11.62,#1-0.7) {#5};}
 \begin{document}
 \begin{tikzpicture}[x=1cm, y=1cm]
 \useasboundingbox (0,0) rectangle (16,9);
@@ -34,34 +43,44 @@
 \fill[accent] (0.8,8.21) rectangle (0.94,8.55);
 \node[anchor=west, text=accent, font=\fontsize{11}{13}\selectfont\bfseries] at (1.1,8.38) {BENCHMARK ANYTHING \textperiodcentered{} BUILD TRIANGLE};
 \node[anchor=north west, inner sep=0, text=fg, font=\fontsize{22}{26}\selectfont\bfseries] at (0.8,7.96) {Faster code, or faster builds?};
-\node[anchor=north west, inner sep=0, text=muted, font=\fontsize{11.5}{14}\selectfont] at (0.8,7.12) {Same source, same tests. One flag moves all three corners.};
-% the triangle
-\coordinate (run) at (4.3,6.1);
-\coordinate (build) at (2.0,2.75);
-\coordinate (size) at (6.6,2.75);
+\node[anchor=north west, inner sep=0, text=muted, font=\fontsize{11}{13}\selectfont] at (0.8,7.12) {One flag, three real projects: what does it cost, and what does it buy?};
+% column dividers
+\draw[grid, line width=0.8pt] (5.55,6.35) -- (5.55,1.75);
+\draw[grid, line width=0.8pt] (11.0,6.35) -- (11.0,1.75);
+% 1. the knob
+\node[colhead] at (0.8,6.2) {1 \textperiodcentered{} THE KNOB};
+\draw[accent!45, line width=1.6pt, -{Latex[length=2.2mm]}] (1.0,5.75) -- (1.0,2.2);
+\node[rotate=90, text=muted, font=\fontsize{8}{9}\selectfont] at (0.72,3.95) {more optimization};
+\knob{5.7}{-O2}{the common baseline}
+\knob{4.75}{-O3}{more aggressive passes}
+\knob{3.8}{ThinLTO}{cross-file, in parallel}
+\knob{2.85}{full LTO}{whole program, at link time}
+% 2. what it moves
+\node[colhead] at (5.85,6.2) {2 \textperiodcentered{} WHAT IT MOVES};
+\coordinate (run) at (8.28,5.0);
+\coordinate (build) at (6.95,2.85);
+\coordinate (size) at (9.6,2.85);
 \fill[accent!7] (run) -- (build) -- (size) -- cycle;
-\draw[accent, line width=1.4pt, line join=round] (run) -- (build) -- (size) -- cycle;
-\foreach \p in {run, build, size} \fill[accent] (\p) circle (0.11);
-\node[anchor=west, text=fg, font=\fontsize{13}{15}\selectfont\bfseries] at ($(run)+(0.55,0.02)$) {Run speed};
-\node[anchor=west, text=muted, font=\fontsize{9.5}{11}\selectfont] at ($(run)+(0.55,-0.45)$) {paid by every user};
-\node[anchor=north, text=fg, font=\fontsize{13}{15}\selectfont\bfseries] at ($(build)+(0,-0.18)$) {Build time};
-\node[anchor=north, text=muted, font=\fontsize{9.5}{11}\selectfont] at ($(build)+(0,-0.66)$) {paid on every CI run};
-\node[anchor=north, text=fg, font=\fontsize{13}{15}\selectfont\bfseries] at ($(size)+(0,-0.18)$) {Binary size};
-\node[anchor=north, text=muted, font=\fontsize{9.5}{11}\selectfont] at ($(size)+(0,-0.66)$) {paid on every deploy};
-% the flags under test, inside the triangle
-\node at (3.75,4.0) {\flag{-O2}};
-\node at (4.85,4.0) {\flag{-O3}};
-\node at (3.33,3.25) {\flag{ThinLTO}};
-\node at (5.13,3.25) {\flag{full LTO}};
-% the projects
-\project{6.35}{lc}{SQLite}{C}{a database engine in one big file}
-\project{4.8}{lcpp}{simdjson}{C++}{a template-heavy JSON parser}
-\project{3.25}{lrust}{ripgrep}{Rust}{code search, dozens of crates}
-% the question
-\node[anchor=west, text=fg, font=\fontsize{13.5}{16}\selectfont\bfseries] at (0.8,1.05) {-O2, -O3 or LTO: who wins once you count the build?};
+\draw[accent, line width=1.3pt, line join=round] (run) -- (build) -- (size) -- cycle;
+\foreach \p in {run, build, size} \fill[accent] (\p) circle (0.1);
+\node[corner, anchor=south] at ($(run)+(0,0.42)$) {Run speed};
+\node[payer, anchor=south] at ($(run)+(0,0.15)$) {paid by every user};
+\node[corner, anchor=north] at ($(build)+(0,-0.2)$) {Build time};
+\node[payer, anchor=north] at ($(build)+(0,-0.62)$) {paid per CI run};
+\node[corner, anchor=north] at ($(size)+(0,-0.2)$) {Binary size};
+\node[payer, anchor=north] at ($(size)+(0,-0.62)$) {paid per deploy};
+% 3. real code
+\node[colhead] at (11.3,6.2) {3 \textperiodcentered{} REAL CODE};
+\project{5.85}{lc}{SQLite}{C}{one huge source file}
+\project{4.48}{lcpp}{simdjson}{C++}{heavy C++ templates}
+\project{3.11}{lrust}{ripgrep}{Rust}{dozens of crates}
+% what is measured
+\draw[grid, line width=0.8pt] (0.8,1.5) -- (15.2,1.5);
+\node[anchor=west, inner sep=0, text=fg, font=\fontsize{9.5}{11}\selectfont\bfseries] (m) at (0.8,1.1) {Measured:};
+\node[anchor=west, inner sep=0, text=muted, font=\fontsize{9.5}{11}\selectfont] at ($(m.east)+(0.15,0)$) {clean build \textperiodcentered{} build + tests \textperiodcentered{} benchmark runtime \textperiodcentered{} binary size \textperiodcentered{} peak build memory};
 % footer
 \fill[footer] (0,0) rectangle (16,0.72);
-\node[anchor=west, text=muted, font=\fontsize{9.5}{11}\selectfont] at (0.8,0.36) {clang 18.1.3 \textperiodcentered{} rustc 1.97.0 \textperiodcentered{} each project's own tests and benchmark};
+\node[anchor=west, text=muted, font=\fontsize{9.5}{11}\selectfont] at (0.8,0.36) {clang 18.1.3 \textperiodcentered{} rustc 1.97.0 \textperiodcentered{} pinned project versions};
 \node[anchor=east, text=fg, font=\fontsize{12}{14}\selectfont\bfseries] (brand) at (15.2,0.36) {@latentlambda};
 \foreach \k/\h in {0/0.16, 1/0.26, 2/0.36} \fill[accent] ([xshift={-0.62cm + \k*0.17cm}, yshift=-0.18cm]brand.west) rectangle +(0.11,\h);
 \end{tikzpicture}
