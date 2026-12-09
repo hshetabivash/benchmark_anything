@@ -69,8 +69,7 @@ def _colours(names):
 # ---------------------------------------------------------------------------
 # Branded figures: fixed 16:9 cards for posting, rendered at 2400 x 1350 px.
 #
-# Every card shares one frame: a kicker (with an optional "3 / 8" series
-# badge), a headline that states the finding, a subtitle, the plot, a scale
+# Every card shares one frame: a kicker, a headline that states the finding, a subtitle, the plot, a scale
 # caption and a footer with the toolchain and the brand mark. TeX measures the
 # headline and subtitle, and the plot fills whatever height is left.
 #
@@ -260,8 +259,6 @@ def brand_document(chart):
     y_kicker = H - 0.62
     add(rf"\fill[accent] ({MARGIN},{y_kicker - 0.17}) rectangle ({MARGIN + 0.14},{y_kicker + 0.17});")
     add(rf"\node[anchor=west, text=accent, font=\fontsize{{11}}{{13}}\selectfont\bfseries] at ({MARGIN + 0.3},{y_kicker}) {{{escape(kicker.upper())}}};")
-    if chart.get("badge"):
-        add(rf"\node[anchor=east, text=muted, font=\fontsize{{11}}{{13}}\selectfont\bfseries] at ({CANVAS_W - MARGIN},{y_kicker}) {{{escape(chart['badge'])}}};")
     add(rf"\node[anchor=north west, inner sep=0, text=fg, text width={CANVAS_W - 2 * MARGIN}cm, align=left,"
         rf" font=\fontsize{{22}}{{26}}\selectfont\bfseries] (head) at ({MARGIN},{y_kicker - 0.42}) {{{escape(headline)}}};")
     add(rf"\node[anchor=north west, inner sep=0, text=muted, text width={CANVAS_W - 2 * MARGIN}cm, align=left,"
