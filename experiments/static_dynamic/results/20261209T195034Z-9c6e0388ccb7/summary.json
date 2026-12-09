@@ -1,0 +1,738 @@
+{
+  "builds": {
+    "speedtest1/static_pie": {
+      "build_s": 22.655623384,
+      "link_s": 0.048278769,
+      "blocks": 1
+    },
+    "hello_c/musl_static": {
+      "build_s": 0.024677912,
+      "link_s": 0.00840412,
+      "blocks": 5,
+      "extra_link_s": -0.005816527,
+      "extra_build_s": -0.008939709
+    },
+    "lua/musl_static": {
+      "build_s": 4.927106726000001,
+      "link_s": 0.023843674,
+      "blocks": 5,
+      "extra_link_s": 0.0002624950000000015,
+      "extra_build_s": -0.10837801399999947
+    },
+    "hello_c/static_pie": {
+      "build_s": 0.04822163,
+      "link_s": 0.032840023,
+      "blocks": 5,
+      "extra_link_s": 0.01844789,
+      "extra_build_s": 0.016907508
+    },
+    "lua/dyn_pie": {
+      "build_s": 5.062825050000001,
+      "link_s": 0.025307661,
+      "blocks": 5
+    },
+    "lua/static_pie": {
+      "build_s": 5.021769889,
+      "link_s": 0.048355099,
+      "blocks": 5,
+      "extra_link_s": 0.022056404,
+      "extra_build_s": 0.0030462149999994637
+    },
+    "speedtest1/dyn_pie": {
+      "build_s": 22.984007041999998,
+      "link_s": 0.022303711,
+      "blocks": 1
+    },
+    "speedtest1/static": {
+      "build_s": 21.250122742000002,
+      "link_s": 0.043146431,
+      "blocks": 1
+    },
+    "hello_cpp/cpp_dyn": {
+      "build_s": 0.219164302,
+      "link_s": 0.042518616,
+      "blocks": 5
+    },
+    "lua/static": {
+      "build_s": 5.174954605000002,
+      "link_s": 0.050022171,
+      "blocks": 5,
+      "extra_link_s": 0.024827305000000004,
+      "extra_build_s": 0.10772520499999949
+    },
+    "speedtest1/dyn_lazy": {
+      "build_s": 25.571410366000002,
+      "link_s": 0.022789739,
+      "blocks": 1
+    },
+    "lua/dyn_nopie": {
+      "build_s": 5.090274784,
+      "link_s": 0.024165751,
+      "blocks": 5,
+      "extra_link_s": -0.0002179720000000003,
+      "extra_build_s": -0.03961804700000027
+    },
+    "hello_c/dyn_nopie": {
+      "build_s": 0.032426685999999996,
+      "link_s": 0.013740242,
+      "blocks": 5,
+      "extra_link_s": -0.0006746400000000007,
+      "extra_build_s": -0.0018505029999999964
+    },
+    "lua/dyn_lazy": {
+      "build_s": 5.11652637,
+      "link_s": 0.027454144,
+      "blocks": 5,
+      "extra_link_s": 0.004048046999999999,
+      "extra_build_s": 0.053701319999999164
+    },
+    "hello_c/dyn_lazy": {
+      "build_s": 0.032005929,
+      "link_s": 0.015282218,
+      "blocks": 5,
+      "extra_link_s": 0.0010615710000000007,
+      "extra_build_s": -0.0005884139999999954
+    },
+    "speedtest1/dyn_nopie": {
+      "build_s": 24.134994831,
+      "link_s": 0.021701857,
+      "blocks": 1
+    },
+    "hello_cpp/cpp_static_std": {
+      "build_s": 0.245650888,
+      "link_s": 0.058119586,
+      "blocks": 5,
+      "extra_link_s": 0.010722912000000001,
+      "extra_build_s": 0.010731539999999984
+    },
+    "hello_cpp/cpp_static": {
+      "build_s": 0.259597441,
+      "link_s": 0.082807654,
+      "blocks": 5,
+      "extra_link_s": 0.038021875000000004,
+      "extra_build_s": 0.039071995
+    },
+    "hello_c/dyn_pie": {
+      "build_s": 0.033555958999999996,
+      "link_s": 0.01423755,
+      "blocks": 5
+    },
+    "hello_c/static": {
+      "build_s": 0.048935287,
+      "link_s": 0.032337013,
+      "blocks": 5,
+      "extra_link_s": 0.016868177999999998,
+      "extra_build_s": 0.015541149000000004
+    },
+    "speedtest1/musl_static": {
+      "build_s": 22.315930776,
+      "link_s": 0.023902346,
+      "blocks": 1
+    }
+  },
+  "shipping": {
+    "hello_c/dyn_pie": {
+      "bytes": 15960,
+      "stripped_bytes": 14472,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424
+      },
+      "shipped_bytes": 2380512,
+      "glibc_needed": "2.34",
+      "runs_without_libc": false,
+      "extra_shipped_bytes": 0,
+      "size_rule_prefers_static": false
+    },
+    "hello_c/dyn_nopie": {
+      "bytes": 15864,
+      "stripped_bytes": 14488,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424
+      },
+      "shipped_bytes": 2380528,
+      "glibc_needed": "2.34",
+      "runs_without_libc": false,
+      "extra_shipped_bytes": 16,
+      "size_rule_prefers_static": false
+    },
+    "hello_c/dyn_lazy": {
+      "bytes": 16040,
+      "stripped_bytes": 14552,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424
+      },
+      "shipped_bytes": 2380592,
+      "glibc_needed": "2.34",
+      "runs_without_libc": false,
+      "extra_shipped_bytes": 80,
+      "size_rule_prefers_static": false
+    },
+    "hello_c/static": {
+      "bytes": 785336,
+      "stripped_bytes": 706576,
+      "shared_libraries": {},
+      "shipped_bytes": 706576,
+      "glibc_needed": null,
+      "runs_without_libc": true,
+      "extra_shipped_bytes": -1673936,
+      "size_rule_prefers_static": true
+    },
+    "hello_c/static_pie": {
+      "bytes": 822528,
+      "stripped_bytes": 743760,
+      "shared_libraries": {},
+      "shipped_bytes": 743760,
+      "glibc_needed": null,
+      "runs_without_libc": true,
+      "extra_shipped_bytes": -1636752,
+      "size_rule_prefers_static": true
+    },
+    "hello_c/musl_static": {
+      "bytes": 18504,
+      "stripped_bytes": 13688,
+      "shared_libraries": {},
+      "shipped_bytes": 13688,
+      "glibc_needed": null,
+      "runs_without_libc": true,
+      "extra_shipped_bytes": -2366824,
+      "size_rule_prefers_static": true
+    },
+    "hello_cpp/cpp_dyn": {
+      "bytes": 16152,
+      "stripped_bytes": 14472,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424,
+        "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": 183024,
+        "/usr/lib/x86_64-linux-gnu/libm.so.6": 952616,
+        "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": 2592224
+      },
+      "shipped_bytes": 6108376,
+      "glibc_needed": "2.34",
+      "runs_without_libc": false,
+      "extra_shipped_bytes": 0,
+      "size_rule_prefers_static": false
+    },
+    "hello_cpp/cpp_static_std": {
+      "bytes": 1433224,
+      "stripped_bytes": 1047640,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424
+      },
+      "shipped_bytes": 3413680,
+      "glibc_needed": "2.38",
+      "runs_without_libc": false,
+      "extra_shipped_bytes": -2694696,
+      "size_rule_prefers_static": false
+    },
+    "hello_cpp/cpp_static": {
+      "bytes": 2330520,
+      "stripped_bytes": 1862288,
+      "shared_libraries": {},
+      "shipped_bytes": 1862288,
+      "glibc_needed": null,
+      "runs_without_libc": true,
+      "extra_shipped_bytes": -4246088,
+      "size_rule_prefers_static": true
+    },
+    "lua/dyn_pie": {
+      "bytes": 323896,
+      "stripped_bytes": 288992,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424,
+        "/usr/lib/x86_64-linux-gnu/libm.so.6": 952616
+      },
+      "shipped_bytes": 3607648,
+      "glibc_needed": "2.38",
+      "runs_without_libc": false,
+      "extra_shipped_bytes": 0,
+      "size_rule_prefers_static": false
+    },
+    "lua/dyn_nopie": {
+      "bytes": 316216,
+      "stripped_bytes": 281416,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424,
+        "/usr/lib/x86_64-linux-gnu/libm.so.6": 952616
+      },
+      "shipped_bytes": 3600072,
+      "glibc_needed": "2.38",
+      "runs_without_libc": false,
+      "extra_shipped_bytes": -7576,
+      "size_rule_prefers_static": false
+    },
+    "lua/dyn_lazy": {
+      "bytes": 324648,
+      "stripped_bytes": 289744,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424,
+        "/usr/lib/x86_64-linux-gnu/libm.so.6": 952616
+      },
+      "shipped_bytes": 3608400,
+      "glibc_needed": "2.38",
+      "runs_without_libc": false,
+      "extra_shipped_bytes": 752,
+      "size_rule_prefers_static": false
+    },
+    "lua/static": {
+      "bytes": 1519864,
+      "stripped_bytes": 1390928,
+      "shared_libraries": {},
+      "shipped_bytes": 1390928,
+      "glibc_needed": null,
+      "runs_without_libc": true,
+      "extra_shipped_bytes": -2216720,
+      "size_rule_prefers_static": true
+    },
+    "lua/static_pie": {
+      "bytes": 1577440,
+      "stripped_bytes": 1448496,
+      "shared_libraries": {},
+      "shipped_bytes": 1448496,
+      "glibc_needed": null,
+      "runs_without_libc": true,
+      "extra_shipped_bytes": -2159152,
+      "size_rule_prefers_static": true
+    },
+    "lua/musl_static": {
+      "bytes": 411520,
+      "stripped_bytes": 358288,
+      "shared_libraries": {},
+      "shipped_bytes": 358288,
+      "glibc_needed": null,
+      "runs_without_libc": true,
+      "extra_shipped_bytes": -3249360,
+      "size_rule_prefers_static": true
+    },
+    "speedtest1/dyn_pie": {
+      "bytes": 1266504,
+      "stripped_bytes": 1182536,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424
+      },
+      "shipped_bytes": 3548576,
+      "glibc_needed": "2.34",
+      "runs_without_libc": false,
+      "extra_shipped_bytes": 0,
+      "size_rule_prefers_static": false
+    },
+    "speedtest1/dyn_nopie": {
+      "bytes": 1229848,
+      "stripped_bytes": 1145984,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424
+      },
+      "shipped_bytes": 3512024,
+      "glibc_needed": "2.34",
+      "runs_without_libc": false,
+      "extra_shipped_bytes": -36552,
+      "size_rule_prefers_static": false
+    },
+    "speedtest1/dyn_lazy": {
+      "bytes": 1262864,
+      "stripped_bytes": 1178896,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424
+      },
+      "shipped_bytes": 3544936,
+      "glibc_needed": "2.34",
+      "runs_without_libc": false,
+      "extra_shipped_bytes": -3640,
+      "size_rule_prefers_static": false
+    },
+    "speedtest1/static": {
+      "bytes": 2144016,
+      "stripped_bytes": 1976968,
+      "shared_libraries": {},
+      "shipped_bytes": 1976968,
+      "glibc_needed": null,
+      "runs_without_libc": true,
+      "extra_shipped_bytes": -1571608,
+      "size_rule_prefers_static": true
+    },
+    "speedtest1/static_pie": {
+      "bytes": 2234448,
+      "stripped_bytes": 2067400,
+      "shared_libraries": {},
+      "shipped_bytes": 2067400,
+      "glibc_needed": null,
+      "runs_without_libc": true,
+      "extra_shipped_bytes": -1481176,
+      "size_rule_prefers_static": true
+    },
+    "speedtest1/musl_static": {
+      "bytes": 1275576,
+      "stripped_bytes": 1181968,
+      "shared_libraries": {},
+      "shipped_bytes": 1181968,
+      "glibc_needed": null,
+      "runs_without_libc": true,
+      "extra_shipped_bytes": -2366608,
+      "size_rule_prefers_static": true
+    }
+  },
+  "startup": {
+    "hello_c/static": {
+      "median_ms": 0.8480645,
+      "p90_ms": 0.9935695000000001,
+      "saved_ms": 0.07405,
+      "faster_rounds": 173,
+      "rounds": 200,
+      "matters": false
+    },
+    "hello_c/static_pie": {
+      "median_ms": 0.841647,
+      "p90_ms": 0.9644454,
+      "saved_ms": 0.08367550000000001,
+      "faster_rounds": 179,
+      "rounds": 200,
+      "matters": false
+    },
+    "hello_cpp/cpp_static_std": {
+      "median_ms": 1.017075,
+      "p90_ms": 1.1708204,
+      "saved_ms": 0.5004134999999998,
+      "faster_rounds": 200,
+      "rounds": 200,
+      "matters": true
+    },
+    "hello_cpp/cpp_dyn": {
+      "median_ms": 1.5209074999999999,
+      "p90_ms": 1.7180031,
+      "saved_ms": -0.0,
+      "faster_rounds": 0,
+      "rounds": 200,
+      "matters": false
+    },
+    "lua/static_pie": {
+      "median_ms": 0.931789,
+      "p90_ms": 1.0526674,
+      "saved_ms": 0.1359074999999999,
+      "faster_rounds": 190,
+      "rounds": 200,
+      "matters": true
+    },
+    "lua/static": {
+      "median_ms": 0.9456395,
+      "p90_ms": 1.1360161,
+      "saved_ms": 0.12302399999999997,
+      "faster_rounds": 181,
+      "rounds": 200,
+      "matters": true
+    },
+    "lua/dyn_lazy": {
+      "median_ms": 1.057791,
+      "p90_ms": 1.2120484,
+      "saved_ms": 0.0070389999999999064,
+      "faster_rounds": 107,
+      "rounds": 200,
+      "matters": false
+    },
+    "lua/musl_static": {
+      "median_ms": 0.39343700000000004,
+      "p90_ms": 0.5047434,
+      "saved_ms": 0.6708879999999999,
+      "faster_rounds": 200,
+      "rounds": 200,
+      "matters": true
+    },
+    "hello_c/musl_static": {
+      "median_ms": 0.23818499999999998,
+      "p90_ms": 0.30881780000000003,
+      "saved_ms": 0.692936,
+      "faster_rounds": 199,
+      "rounds": 200,
+      "matters": true
+    },
+    "hello_cpp/cpp_static": {
+      "median_ms": 0.952857,
+      "p90_ms": 1.1139437,
+      "saved_ms": 0.5646825,
+      "faster_rounds": 198,
+      "rounds": 200,
+      "matters": true
+    },
+    "hello_c/dyn_nopie": {
+      "median_ms": 0.9250385,
+      "p90_ms": 1.08402,
+      "saved_ms": 0.007335000000000036,
+      "faster_rounds": 112,
+      "rounds": 200,
+      "matters": false
+    },
+    "hello_c/dyn_pie": {
+      "median_ms": 0.9318605,
+      "p90_ms": 1.0803654,
+      "saved_ms": -0.0,
+      "faster_rounds": 0,
+      "rounds": 200,
+      "matters": false
+    },
+    "lua/dyn_pie": {
+      "median_ms": 1.068406,
+      "p90_ms": 1.2072119000000001,
+      "saved_ms": -0.0,
+      "faster_rounds": 0,
+      "rounds": 200,
+      "matters": false
+    },
+    "hello_c/dyn_lazy": {
+      "median_ms": 0.9351385,
+      "p90_ms": 1.1221899999999998,
+      "saved_ms": -0.0012225000000000152,
+      "faster_rounds": 99,
+      "rounds": 200,
+      "matters": false
+    },
+    "lua/dyn_nopie": {
+      "median_ms": 1.0442680000000002,
+      "p90_ms": 1.1891824,
+      "saved_ms": 0.01624900000000007,
+      "faster_rounds": 123,
+      "rounds": 200,
+      "matters": false
+    }
+  },
+  "runtime": {
+    "speedtest1/static_pie": {
+      "median_s": 1.112661738,
+      "change_pct": -1.0533459366677844,
+      "slower_rounds": 8,
+      "rounds": 20,
+      "peak_mib": 71.22265625,
+      "verdict": "neutral"
+    },
+    "lua_strings/dyn_pie": {
+      "median_s": 1.179057582,
+      "change_pct": 0.0,
+      "slower_rounds": 0,
+      "rounds": 20,
+      "peak_mib": 119.0546875,
+      "verdict": "neutral"
+    },
+    "lua_strings/dyn_nopie": {
+      "median_s": 1.1660769384999998,
+      "change_pct": -0.0910812386504042,
+      "slower_rounds": 10,
+      "rounds": 20,
+      "peak_mib": 119.046875,
+      "verdict": "neutral"
+    },
+    "lua_numeric/static_pie": {
+      "median_s": 0.812906876,
+      "change_pct": 1.2213550785334306,
+      "slower_rounds": 13,
+      "rounds": 20,
+      "peak_mib": 1.2890625,
+      "verdict": "neutral"
+    },
+    "speedtest1/dyn_nopie": {
+      "median_s": 1.1048162315,
+      "change_pct": -2.4121731148691143,
+      "slower_rounds": 5,
+      "rounds": 20,
+      "peak_mib": 72.1171875,
+      "verdict": "faster"
+    },
+    "speedtest1/musl_static": {
+      "median_s": 2.2462993850000004,
+      "change_pct": 99.88395811824488,
+      "slower_rounds": 20,
+      "rounds": 20,
+      "peak_mib": 76.99609375,
+      "verdict": "flag: 5%+ slower"
+    },
+    "lua_strings/musl_static": {
+      "median_s": 1.813289257,
+      "change_pct": 53.617722424359926,
+      "slower_rounds": 20,
+      "rounds": 20,
+      "peak_mib": 119.42578125,
+      "verdict": "flag: 5%+ slower"
+    },
+    "lua_alloc/dyn_pie": {
+      "median_s": 1.0010782950000001,
+      "change_pct": 0.0,
+      "slower_rounds": 0,
+      "rounds": 20,
+      "peak_mib": 99.7265625,
+      "verdict": "neutral"
+    },
+    "lua_numeric/dyn_nopie": {
+      "median_s": 0.8031158795,
+      "change_pct": 0.8086547239775492,
+      "slower_rounds": 14,
+      "rounds": 20,
+      "peak_mib": 2.28125,
+      "verdict": "neutral"
+    },
+    "speedtest1/static": {
+      "median_s": 1.1211406135000002,
+      "change_pct": -0.6859911592434501,
+      "slower_rounds": 7,
+      "rounds": 20,
+      "peak_mib": 71.109375,
+      "verdict": "neutral"
+    },
+    "speedtest1/dyn_lazy": {
+      "median_s": 1.1427372905,
+      "change_pct": 1.6015292806101797,
+      "slower_rounds": 13,
+      "rounds": 20,
+      "peak_mib": 72.2421875,
+      "verdict": "neutral"
+    },
+    "lua_strings/dyn_lazy": {
+      "median_s": 1.173545272,
+      "change_pct": -1.171631549522546,
+      "slower_rounds": 9,
+      "rounds": 20,
+      "peak_mib": 119.0546875,
+      "verdict": "neutral"
+    },
+    "lua_numeric/dyn_pie": {
+      "median_s": 0.8008853765,
+      "change_pct": 0.0,
+      "slower_rounds": 0,
+      "rounds": 20,
+      "peak_mib": 2.2890625,
+      "verdict": "neutral"
+    },
+    "lua_numeric/musl_static": {
+      "median_s": 0.8115835585,
+      "change_pct": 1.8951079762526173,
+      "slower_rounds": 13,
+      "rounds": 20,
+      "peak_mib": 0.4453125,
+      "verdict": "neutral"
+    },
+    "lua_alloc/static_pie": {
+      "median_s": 0.964400302,
+      "change_pct": -1.7454235515173993,
+      "slower_rounds": 7,
+      "rounds": 20,
+      "peak_mib": 98.7890625,
+      "verdict": "neutral"
+    },
+    "lua_strings/static_pie": {
+      "median_s": 1.2024998464999999,
+      "change_pct": -0.16350898563128236,
+      "slower_rounds": 10,
+      "rounds": 20,
+      "peak_mib": 117.9140625,
+      "verdict": "neutral"
+    },
+    "lua_numeric/dyn_lazy": {
+      "median_s": 0.801333987,
+      "change_pct": -0.10587169532729804,
+      "slower_rounds": 10,
+      "rounds": 20,
+      "peak_mib": 2.322265625,
+      "verdict": "neutral"
+    },
+    "lua_alloc/dyn_lazy": {
+      "median_s": 0.994755628,
+      "change_pct": 1.0355245930142916,
+      "slower_rounds": 11,
+      "rounds": 20,
+      "peak_mib": 99.7265625,
+      "verdict": "neutral"
+    },
+    "lua_alloc/dyn_nopie": {
+      "median_s": 0.9873348525000001,
+      "change_pct": 1.5190413240282583,
+      "slower_rounds": 11,
+      "rounds": 20,
+      "peak_mib": 99.72265625,
+      "verdict": "neutral"
+    },
+    "lua_numeric/static": {
+      "median_s": 0.819057366,
+      "change_pct": 2.243810088494911,
+      "slower_rounds": 14,
+      "rounds": 20,
+      "peak_mib": 1.3125,
+      "verdict": "slower"
+    },
+    "speedtest1/dyn_pie": {
+      "median_s": 1.1327191485,
+      "change_pct": 0.0,
+      "slower_rounds": 0,
+      "rounds": 20,
+      "peak_mib": 72.19140625,
+      "verdict": "neutral"
+    },
+    "lua_alloc/musl_static": {
+      "median_s": 1.267305637,
+      "change_pct": 26.686277909154192,
+      "slower_rounds": 20,
+      "rounds": 20,
+      "peak_mib": 106.84765625,
+      "verdict": "flag: 5%+ slower"
+    },
+    "lua_alloc/static": {
+      "median_s": 1.0063673985000001,
+      "change_pct": 3.3299255560595062,
+      "slower_rounds": 14,
+      "rounds": 20,
+      "peak_mib": 98.8125,
+      "verdict": "slower"
+    },
+    "lua_strings/static": {
+      "median_s": 1.1850483975000001,
+      "change_pct": 1.710917098223353,
+      "slower_rounds": 12,
+      "rounds": 20,
+      "peak_mib": 118.0625,
+      "verdict": "neutral"
+    }
+  },
+  "scaling": {
+    "1/dyn_lazy": {
+      "median_ms": 0.977237
+    },
+    "1/dyn_now": {
+      "median_ms": 0.986928
+    },
+    "1/static": {
+      "median_ms": 0.8830100000000001
+    },
+    "10/dyn_lazy": {
+      "median_ms": 1.1474555
+    },
+    "10/dyn_now": {
+      "median_ms": 1.149284
+    },
+    "10/static": {
+      "median_ms": 0.905802
+    },
+    "50/dyn_lazy": {
+      "median_ms": 1.9582875
+    },
+    "50/dyn_now": {
+      "median_ms": 1.966569
+    },
+    "50/static": {
+      "median_ms": 0.9580765
+    },
+    "200/dyn_lazy": {
+      "median_ms": 6.6518695
+    },
+    "200/dyn_now": {
+      "median_ms": 6.502776
+    },
+    "200/static": {
+      "median_ms": 1.164603
+    }
+  }
+}

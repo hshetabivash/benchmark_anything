@@ -1,0 +1,453 @@
+{
+  "experiment": "static_dynamic",
+  "run_id": "20261209T195034Z-9c6e0388ccb7",
+  "utc": "2026-12-09T19:50:34.976279+00:00",
+  "seed": 42,
+  "blocks": 5,
+  "startup_rounds": 200,
+  "runtime_rounds": 20,
+  "scaling_rounds": 100,
+  "common_flags": [
+    "-O2",
+    "-DNDEBUG"
+  ],
+  "variants": {
+    "dyn_pie": {
+      "compile": [
+        "-fPIE"
+      ],
+      "link": [
+        "-pie"
+      ],
+      "label": "glibc dynamic (default)",
+      "compiler": "gcc"
+    },
+    "dyn_nopie": {
+      "compile": [
+        "-fno-pie"
+      ],
+      "link": [
+        "-no-pie"
+      ],
+      "label": "glibc dynamic, no PIE",
+      "compiler": "gcc"
+    },
+    "dyn_lazy": {
+      "compile": [
+        "-fPIE"
+      ],
+      "link": [
+        "-pie",
+        "-Wl,-z,lazy"
+      ],
+      "label": "glibc dynamic, lazy binding",
+      "compiler": "gcc"
+    },
+    "static": {
+      "compile": [
+        "-fno-pie"
+      ],
+      "link": [
+        "-no-pie",
+        "-static"
+      ],
+      "label": "glibc static",
+      "compiler": "gcc"
+    },
+    "static_pie": {
+      "compile": [
+        "-fPIE"
+      ],
+      "link": [
+        "-static-pie"
+      ],
+      "label": "glibc static PIE",
+      "compiler": "gcc"
+    },
+    "musl_static": {
+      "compile": [
+        "-fno-pie"
+      ],
+      "link": [
+        "-no-pie",
+        "-static"
+      ],
+      "label": "musl static",
+      "compiler": "musl-gcc"
+    },
+    "cpp_dyn": {
+      "compile": [],
+      "link": [],
+      "label": "libstdc++ dynamic (default)",
+      "compiler": "g++"
+    },
+    "cpp_static_std": {
+      "compile": [],
+      "link": [
+        "-static-libstdc++",
+        "-static-libgcc"
+      ],
+      "label": "libstdc++ static",
+      "compiler": "g++"
+    },
+    "cpp_static": {
+      "compile": [
+        "-fno-pie"
+      ],
+      "link": [
+        "-no-pie",
+        "-static"
+      ],
+      "label": "fully static",
+      "compiler": "g++"
+    }
+  },
+  "programs": {
+    "hello_c": {
+      "sources": [
+        "experiments/static_dynamic/workloads/hello.c"
+      ],
+      "extra": [],
+      "libs": []
+    },
+    "hello_cpp": {
+      "sources": [
+        "experiments/static_dynamic/workloads/hello.cpp"
+      ],
+      "extra": [],
+      "libs": []
+    },
+    "lua": {
+      "sources": [
+        "experiments/static_dynamic/sources/lua/lapi.c",
+        "experiments/static_dynamic/sources/lua/lauxlib.c",
+        "experiments/static_dynamic/sources/lua/lbaselib.c",
+        "experiments/static_dynamic/sources/lua/lcode.c",
+        "experiments/static_dynamic/sources/lua/lcorolib.c",
+        "experiments/static_dynamic/sources/lua/lctype.c",
+        "experiments/static_dynamic/sources/lua/ldblib.c",
+        "experiments/static_dynamic/sources/lua/ldebug.c",
+        "experiments/static_dynamic/sources/lua/ldo.c",
+        "experiments/static_dynamic/sources/lua/ldump.c",
+        "experiments/static_dynamic/sources/lua/lfunc.c",
+        "experiments/static_dynamic/sources/lua/lgc.c",
+        "experiments/static_dynamic/sources/lua/linit.c",
+        "experiments/static_dynamic/sources/lua/liolib.c",
+        "experiments/static_dynamic/sources/lua/llex.c",
+        "experiments/static_dynamic/sources/lua/lmathlib.c",
+        "experiments/static_dynamic/sources/lua/lmem.c",
+        "experiments/static_dynamic/sources/lua/loadlib.c",
+        "experiments/static_dynamic/sources/lua/lobject.c",
+        "experiments/static_dynamic/sources/lua/lopcodes.c",
+        "experiments/static_dynamic/sources/lua/loslib.c",
+        "experiments/static_dynamic/sources/lua/lparser.c",
+        "experiments/static_dynamic/sources/lua/lstate.c",
+        "experiments/static_dynamic/sources/lua/lstring.c",
+        "experiments/static_dynamic/sources/lua/lstrlib.c",
+        "experiments/static_dynamic/sources/lua/ltable.c",
+        "experiments/static_dynamic/sources/lua/ltablib.c",
+        "experiments/static_dynamic/sources/lua/ltm.c",
+        "experiments/static_dynamic/sources/lua/lua.c",
+        "experiments/static_dynamic/sources/lua/lundump.c",
+        "experiments/static_dynamic/sources/lua/lutf8lib.c",
+        "experiments/static_dynamic/sources/lua/lvm.c",
+        "experiments/static_dynamic/sources/lua/lzio.c"
+      ],
+      "extra": [
+        "-DLUA_USE_POSIX"
+      ],
+      "libs": [
+        "-lm"
+      ]
+    },
+    "speedtest1": {
+      "sources": [
+        "experiments/build_triangle/sources/sqlite-amalgamation/sqlite3.c",
+        "experiments/build_triangle/sources/sqlite-amalgamation/speedtest1.c"
+      ],
+      "extra": [
+        "-I/home/claude/benchmark_anything/experiments/build_triangle/sources/sqlite-amalgamation",
+        "-DSQLITE_THREADSAFE=0",
+        "-DSQLITE_OMIT_LOAD_EXTENSION"
+      ],
+      "libs": [
+        "-lm"
+      ]
+    }
+  },
+  "workloads": {
+    "lua_alloc": {
+      "program": "lua",
+      "args": [
+        "alloc.lua",
+        "18"
+      ]
+    },
+    "lua_strings": {
+      "program": "lua",
+      "args": [
+        "strings.lua",
+        "1000000"
+      ]
+    },
+    "lua_numeric": {
+      "program": "lua",
+      "args": [
+        "numeric.lua",
+        "800"
+      ]
+    },
+    "speedtest1": {
+      "program": "speedtest1",
+      "args": [
+        "--memdb",
+        "--size",
+        "50"
+      ]
+    }
+  },
+  "startup_args": {
+    "hello_c": [],
+    "hello_cpp": [],
+    "lua": [
+      "-e",
+      ""
+    ]
+  },
+  "scaling": {
+    "libraries": [
+      1,
+      10,
+      50,
+      200
+    ],
+    "functions_per_library": 100
+  },
+  "thresholds": {
+    "size": "prefer static if everything shipped is at most 1 MB more than the dynamic total",
+    "startup": "static matters for a CLI if it saves at least 0.1 ms per start (100 s per million starts)",
+    "runtime": "static is neutral if hot-loop runtime moves less than 2%; flag a libc 5% or more slower",
+    "portability": "static wins outright where the target has an older glibc or no libc"
+  },
+  "shipping": {
+    "hello_c/dyn_pie": {
+      "bytes": 15960,
+      "stripped_bytes": 14472,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424
+      },
+      "shipped_bytes": 2380512,
+      "glibc_needed": "2.34",
+      "runs_without_libc": false
+    },
+    "hello_c/dyn_nopie": {
+      "bytes": 15864,
+      "stripped_bytes": 14488,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424
+      },
+      "shipped_bytes": 2380528,
+      "glibc_needed": "2.34",
+      "runs_without_libc": false
+    },
+    "hello_c/dyn_lazy": {
+      "bytes": 16040,
+      "stripped_bytes": 14552,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424
+      },
+      "shipped_bytes": 2380592,
+      "glibc_needed": "2.34",
+      "runs_without_libc": false
+    },
+    "hello_c/static": {
+      "bytes": 785336,
+      "stripped_bytes": 706576,
+      "shared_libraries": {},
+      "shipped_bytes": 706576,
+      "glibc_needed": null,
+      "runs_without_libc": true
+    },
+    "hello_c/static_pie": {
+      "bytes": 822528,
+      "stripped_bytes": 743760,
+      "shared_libraries": {},
+      "shipped_bytes": 743760,
+      "glibc_needed": null,
+      "runs_without_libc": true
+    },
+    "hello_c/musl_static": {
+      "bytes": 18504,
+      "stripped_bytes": 13688,
+      "shared_libraries": {},
+      "shipped_bytes": 13688,
+      "glibc_needed": null,
+      "runs_without_libc": true
+    },
+    "hello_cpp/cpp_dyn": {
+      "bytes": 16152,
+      "stripped_bytes": 14472,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424,
+        "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": 183024,
+        "/usr/lib/x86_64-linux-gnu/libm.so.6": 952616,
+        "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": 2592224
+      },
+      "shipped_bytes": 6108376,
+      "glibc_needed": "2.34",
+      "runs_without_libc": false
+    },
+    "hello_cpp/cpp_static_std": {
+      "bytes": 1433224,
+      "stripped_bytes": 1047640,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424
+      },
+      "shipped_bytes": 3413680,
+      "glibc_needed": "2.38",
+      "runs_without_libc": false
+    },
+    "hello_cpp/cpp_static": {
+      "bytes": 2330520,
+      "stripped_bytes": 1862288,
+      "shared_libraries": {},
+      "shipped_bytes": 1862288,
+      "glibc_needed": null,
+      "runs_without_libc": true
+    },
+    "lua/dyn_pie": {
+      "bytes": 323896,
+      "stripped_bytes": 288992,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424,
+        "/usr/lib/x86_64-linux-gnu/libm.so.6": 952616
+      },
+      "shipped_bytes": 3607648,
+      "glibc_needed": "2.38",
+      "runs_without_libc": false
+    },
+    "lua/dyn_nopie": {
+      "bytes": 316216,
+      "stripped_bytes": 281416,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424,
+        "/usr/lib/x86_64-linux-gnu/libm.so.6": 952616
+      },
+      "shipped_bytes": 3600072,
+      "glibc_needed": "2.38",
+      "runs_without_libc": false
+    },
+    "lua/dyn_lazy": {
+      "bytes": 324648,
+      "stripped_bytes": 289744,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424,
+        "/usr/lib/x86_64-linux-gnu/libm.so.6": 952616
+      },
+      "shipped_bytes": 3608400,
+      "glibc_needed": "2.38",
+      "runs_without_libc": false
+    },
+    "lua/static": {
+      "bytes": 1519864,
+      "stripped_bytes": 1390928,
+      "shared_libraries": {},
+      "shipped_bytes": 1390928,
+      "glibc_needed": null,
+      "runs_without_libc": true
+    },
+    "lua/static_pie": {
+      "bytes": 1577440,
+      "stripped_bytes": 1448496,
+      "shared_libraries": {},
+      "shipped_bytes": 1448496,
+      "glibc_needed": null,
+      "runs_without_libc": true
+    },
+    "lua/musl_static": {
+      "bytes": 411520,
+      "stripped_bytes": 358288,
+      "shared_libraries": {},
+      "shipped_bytes": 358288,
+      "glibc_needed": null,
+      "runs_without_libc": true
+    },
+    "speedtest1/dyn_pie": {
+      "bytes": 1266504,
+      "stripped_bytes": 1182536,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424
+      },
+      "shipped_bytes": 3548576,
+      "glibc_needed": "2.34",
+      "runs_without_libc": false
+    },
+    "speedtest1/dyn_nopie": {
+      "bytes": 1229848,
+      "stripped_bytes": 1145984,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424
+      },
+      "shipped_bytes": 3512024,
+      "glibc_needed": "2.34",
+      "runs_without_libc": false
+    },
+    "speedtest1/dyn_lazy": {
+      "bytes": 1262864,
+      "stripped_bytes": 1178896,
+      "shared_libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": 236616,
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": 2129424
+      },
+      "shipped_bytes": 3544936,
+      "glibc_needed": "2.34",
+      "runs_without_libc": false
+    },
+    "speedtest1/static": {
+      "bytes": 2144016,
+      "stripped_bytes": 1976968,
+      "shared_libraries": {},
+      "shipped_bytes": 1976968,
+      "glibc_needed": null,
+      "runs_without_libc": true
+    },
+    "speedtest1/static_pie": {
+      "bytes": 2234448,
+      "stripped_bytes": 2067400,
+      "shared_libraries": {},
+      "shipped_bytes": 2067400,
+      "glibc_needed": null,
+      "runs_without_libc": true
+    },
+    "speedtest1/musl_static": {
+      "bytes": 1275576,
+      "stripped_bytes": 1181968,
+      "shared_libraries": {},
+      "shipped_bytes": 1181968,
+      "glibc_needed": null,
+      "runs_without_libc": true
+    }
+  },
+  "tool_versions": {
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "g++": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "ld": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+    "glibc": "ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39",
+    "musl": "1.2.6 (github.com/kraj/musl, commit 9fa28ece75d8a2191de7c5bb53bed224c5947417)"
+  },
+  "timer": "tools/launch.c: fork, exec and wait4; peak memory and CPU time cover the process tree",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "logical_cpus": 2,
+  "commit": "b51a1146c1142eadf9fe2cfa2e95b420864f0ef4",
+  "git_status": "?? experiments/static_dynamic/analyze.py"
+}

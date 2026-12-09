@@ -363,6 +363,8 @@ def _bars(add, chart, figure, t, names, medians, unit, higher, label):
             chips[m] = _ratio_text(best / medians[m], fewer=True) if medians[m] else "—"
         else:
             chips[m] = _ratio_text(medians[m] / best) if best else "—"
+    if figure.get("tags") is False:  # no ratio tags, e.g. when the values are already percentages
+        chips = {m: "" for m in names}
     room = {m: 0.16 + _em(value_size) * len(values[m]) + 0.18 + _em(10) * 1.05 * len(chips[m]) + 0.4 for m in names}
     peak = max(medians.values()) or 1
     # Widest bar that still leaves room for every value label and tag.
@@ -376,7 +378,10 @@ def _bars(add, chart, figure, t, names, medians, unit, higher, label):
         end = max(scale(medians[m]), x0 + 0.08)
         add(rf"\fill[l{i}, rounded corners=2.5pt] ({x0},\rowy-\barh/2) rectangle ({end:.4f},\rowy+\barh/2);")
         add(rf"\node[anchor=west, text=l{i}, font=\fontsize{{{value_size}}}{{{value_size + 2}}}\selectfont\bfseries] (val{i}) at ({end + 0.16:.4f},\rowy) {{{escape(values[m])}}};")
-        _chip(add, f"val{i}", chips[m], i == 0)
+        if chips[m]:
+            _chip(add, f"val{i}", chips[m], i == 0)
+    if figure.get("colours"):  # {row id: "RRGGBB"}, e.g. one colour per kind of build
+        return [figure["colours"][m] for m in names]
     return _row_colours(names, t)
 
 
