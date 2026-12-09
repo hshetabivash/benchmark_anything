@@ -1,0 +1,354 @@
+{
+  "sqlite/O2": {
+    "build_s": {
+      "median": 20.161078243000002,
+      "min": 19.466513932,
+      "max": 20.698557529
+    },
+    "cpu_s": {
+      "median": 20.025533000000003,
+      "min": 19.295834,
+      "max": 20.579332
+    },
+    "peak_build_mib": 238.87890625,
+    "runtime_s": {
+      "median": 1.202253558,
+      "min": 1.144495958,
+      "max": 1.302479473
+    },
+    "stripped_bytes": 1312496,
+    "steps_s": {
+      "compile sqlite3.c": 19.800270286,
+      "compile speedtest1.c": 0.332002477,
+      "link": 0.034399817
+    },
+    "phases_s": {
+      "frontend": 0.8211081743276042,
+      "optimize_and_codegen": 19.311164588672394,
+      "link": 0.034399817
+    }
+  },
+  "sqlite/O3": {
+    "build_s": {
+      "median": 21.281810462,
+      "min": 20.891367225,
+      "max": 21.709834168000004
+    },
+    "cpu_s": {
+      "median": 21.173224,
+      "min": 20.757135,
+      "max": 21.560765
+    },
+    "peak_build_mib": 247.375,
+    "runtime_s": {
+      "median": 1.187705531,
+      "min": 1.123696603,
+      "max": 1.286774095
+    },
+    "stripped_bytes": 1419088,
+    "steps_s": {
+      "compile sqlite3.c": 20.911334912,
+      "compile speedtest1.c": 0.327009287,
+      "link": 0.034366384
+    },
+    "phases_s": {
+      "frontend": 0.8941871666951318,
+      "optimize_and_codegen": 20.34415703230487,
+      "link": 0.034366384
+    },
+    "vs_baseline": {
+      "extra_build_s": {
+        "median": 1.5487559250000018,
+        "min": 0.1928096960000012,
+        "max": 1.8152965299999977
+      },
+      "runtime_change_s": {
+        "median": -0.015590337499999829,
+        "min": -0.12722085000000005,
+        "max": 0.07404910500000006
+      },
+      "runtime_change_pct": -1.296759522669662,
+      "size_change_pct": 8.121319988784737,
+      "peak_change_pct": 3.556652985135633
+    },
+    "release_threshold": {
+      "runtime_cut_pct": 1.296759522669662,
+      "fits_memory": true,
+      "adopt": false
+    }
+  },
+  "sqlite/thinlto": {
+    "build_s": {
+      "median": 24.006433078,
+      "min": 23.44345263,
+      "max": 24.892144903
+    },
+    "cpu_s": {
+      "median": 24.191842,
+      "min": 23.603123,
+      "max": 25.068839
+    },
+    "peak_build_mib": 224.69140625,
+    "runtime_s": {
+      "median": 1.200297449,
+      "min": 1.133067344,
+      "max": 1.307067894
+    },
+    "stripped_bytes": 1314768,
+    "steps_s": {
+      "compile sqlite3.c": 10.022938473,
+      "compile speedtest1.c": 0.157134738,
+      "link": 13.833734671
+    },
+    "phases_s": {
+      "frontend": 0.890963592105644,
+      "optimize_and_codegen": 9.289109618894356,
+      "link": 13.833734671
+    },
+    "vs_baseline": {
+      "extra_build_s": {
+        "median": 4.016978622,
+        "min": 3.580326502000002,
+        "max": 4.707334103999997
+      },
+      "runtime_change_s": {
+        "median": -0.006248345499999974,
+        "min": -0.147095682,
+        "max": 0.09563445100000001
+      },
+      "runtime_change_pct": -0.5197194434087901,
+      "size_change_pct": 0.1731052894637486,
+      "peak_change_pct": -5.939201674488581
+    },
+    "release_threshold": {
+      "runtime_cut_pct": 0.5197194434087901,
+      "fits_memory": true,
+      "adopt": false
+    }
+  },
+  "sqlite/fulllto": {
+    "build_s": {
+      "median": 24.797376934,
+      "min": 24.009477244,
+      "max": 25.771131022
+    },
+    "cpu_s": {
+      "median": 24.552290999999997,
+      "min": 23.933657,
+      "max": 25.639809999999997
+    },
+    "peak_build_mib": 227.5546875,
+    "runtime_s": {
+      "median": 1.1812547965,
+      "min": 1.118139158,
+      "max": 1.27268683
+    },
+    "stripped_bytes": 1325728,
+    "steps_s": {
+      "compile sqlite3.c": 11.881060011,
+      "compile speedtest1.c": 0.192103316,
+      "link": 12.727663034
+    },
+    "phases_s": {
+      "frontend": 0.9276402711356471,
+      "optimize_and_codegen": 11.145523055864354,
+      "link": 12.727663034
+    },
+    "vs_baseline": {
+      "extra_build_s": {
+        "median": 5.2367783439999975,
+        "min": 3.5833706680000006,
+        "max": 6.185954611999996
+      },
+      "runtime_change_s": {
+        "median": -0.017343635999999996,
+        "min": -0.1269283830000001,
+        "max": 0.07615582700000001
+      },
+      "runtime_change_pct": -1.4425938592231635,
+      "size_change_pct": 1.0081554534261405,
+      "peak_change_pct": -4.740568737429074
+    },
+    "release_threshold": {
+      "runtime_cut_pct": 1.4425938592231635,
+      "fits_memory": true,
+      "adopt": false
+    }
+  },
+  "simdjson/O2": {
+    "build_s": {
+      "median": 11.727613491,
+      "min": 11.397735898999999,
+      "max": 12.370298290000001
+    },
+    "cpu_s": {
+      "median": 11.611307,
+      "min": 11.320181,
+      "max": 12.309534999999999
+    },
+    "peak_build_mib": 299.171875,
+    "runtime_s": {
+      "median": 0.713395491,
+      "min": 0.693062656,
+      "max": 0.765736337
+    },
+    "stripped_bytes": 544120,
+    "steps_s": {
+      "compile simdjson.cpp": 10.300930944,
+      "compile simdjson_bench.cpp": 1.386129132,
+      "link": 0.035628608
+    },
+    "phases_s": {
+      "frontend": 2.279193614215984,
+      "optimize_and_codegen": 9.407866461784014,
+      "link": 0.035628608
+    }
+  },
+  "simdjson/O3": {
+    "build_s": {
+      "median": 12.264662744999999,
+      "min": 11.978755802,
+      "max": 12.560061891
+    },
+    "cpu_s": {
+      "median": 12.130865,
+      "min": 11.899986,
+      "max": 12.467917
+    },
+    "peak_build_mib": 299.00390625,
+    "runtime_s": {
+      "median": 0.707409118,
+      "min": 0.692838047,
+      "max": 0.814496278
+    },
+    "stripped_bytes": 547400,
+    "steps_s": {
+      "compile simdjson.cpp": 10.809643194,
+      "compile simdjson_bench.cpp": 1.440056843,
+      "link": 0.037172556
+    },
+    "phases_s": {
+      "frontend": 2.3386044948499425,
+      "optimize_and_codegen": 9.911095542150058,
+      "link": 0.037172556
+    },
+    "vs_baseline": {
+      "extra_build_s": {
+        "median": 0.4082594369999999,
+        "min": -0.3307113060000013,
+        "max": 1.1623259920000013
+      },
+      "runtime_change_s": {
+        "median": -0.004198426999999949,
+        "min": -0.058794396000000027,
+        "max": 0.09860308500000003
+      },
+      "runtime_change_pct": -0.5885132514805801,
+      "size_change_pct": 0.6028082040726357,
+      "peak_change_pct": -0.05614456572831106
+    },
+    "release_threshold": {
+      "runtime_cut_pct": 0.5885132514805801,
+      "fits_memory": true,
+      "adopt": false
+    }
+  },
+  "simdjson/thinlto": {
+    "build_s": {
+      "median": 13.154209134,
+      "min": 13.015414091,
+      "max": 13.464841228000001
+    },
+    "cpu_s": {
+      "median": 13.176826,
+      "min": 12.986004999999999,
+      "max": 13.407029999999999
+    },
+    "peak_build_mib": 298.53515625,
+    "runtime_s": {
+      "median": 0.7002445835,
+      "min": 0.683684485,
+      "max": 0.729649223
+    },
+    "stripped_bytes": 513552,
+    "steps_s": {
+      "compile simdjson.cpp": 5.75550876,
+      "compile simdjson_bench.cpp": 1.358818529,
+      "link": 6.057898642
+    },
+    "phases_s": {
+      "frontend": 2.300939285595783,
+      "optimize_and_codegen": 4.813388003404216,
+      "link": 6.057898642
+    },
+    "vs_baseline": {
+      "extra_build_s": {
+        "median": 1.444917726,
+        "min": 0.7839108439999993,
+        "max": 1.7525806779999993
+      },
+      "runtime_change_s": {
+        "median": -0.010356890499999993,
+        "min": -0.06069853699999994,
+        "max": 0.027391870999999957
+      },
+      "runtime_change_pct": -1.4517740342712642,
+      "size_change_pct": -5.617878409174448,
+      "peak_change_pct": -0.2128270747375538
+    },
+    "release_threshold": {
+      "runtime_cut_pct": 1.4517740342712642,
+      "fits_memory": true,
+      "adopt": false
+    }
+  },
+  "simdjson/fulllto": {
+    "build_s": {
+      "median": 13.697963844,
+      "min": 12.908289689,
+      "max": 15.218413356
+    },
+    "cpu_s": {
+      "median": 13.611327,
+      "min": 12.824864999999999,
+      "max": 15.168219999999998
+    },
+    "peak_build_mib": 299.4453125,
+    "runtime_s": {
+      "median": 0.703757634,
+      "min": 0.690520003,
+      "max": 0.831238739
+    },
+    "stripped_bytes": 514288,
+    "steps_s": {
+      "compile simdjson.cpp": 6.735700671,
+      "compile simdjson_bench.cpp": 1.356735032,
+      "link": 5.52671195
+    },
+    "phases_s": {
+      "frontend": 2.2366981121054215,
+      "optimize_and_codegen": 5.855737590894579,
+      "link": 5.52671195
+    },
+    "vs_baseline": {
+      "extra_build_s": {
+        "median": 1.8099154679999998,
+        "min": 0.8235443930000006,
+        "max": 3.4907998649999996
+      },
+      "runtime_change_s": {
+        "median": -0.008964192500000023,
+        "min": -0.050970607,
+        "max": 0.13223864799999996
+      },
+      "runtime_change_pct": -1.25655300784625,
+      "size_change_pct": -5.482614129236197,
+      "peak_change_pct": 0.09139813025538235
+    },
+    "release_threshold": {
+      "runtime_cut_pct": 1.25655300784625,
+      "fits_memory": true,
+      "adopt": false
+    }
+  }
+}

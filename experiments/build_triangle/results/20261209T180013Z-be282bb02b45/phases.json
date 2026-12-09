@@ -1,0 +1,34 @@
+{
+  "sqlite/O2": {
+    "compile sqlite3.c": 0.03982975092727432,
+    "compile speedtest1.c": 0.09779547681963105
+  },
+  "sqlite/O3": {
+    "compile sqlite3.c": 0.04125247529858632,
+    "compile speedtest1.c": 0.0964585442412407
+  },
+  "sqlite/thinlto": {
+    "compile sqlite3.c": 0.08523541735582754,
+    "compile speedtest1.c": 0.23326635914019403
+  },
+  "sqlite/fulllto": {
+    "compile sqlite3.c": 0.07525328897390973,
+    "compile speedtest1.c": 0.17465304352945585
+  },
+  "simdjson/O2": {
+    "compile simdjson.cpp": 0.11227946492381233,
+    "compile simdjson_bench.cpp": 0.8098889011781646
+  },
+  "simdjson/O3": {
+    "compile simdjson.cpp": 0.10894237780972388,
+    "compile simdjson_bench.cpp": 0.806201691040389
+  },
+  "simdjson/thinlto": {
+    "compile simdjson.cpp": 0.20261755990666094,
+    "compile simdjson_bench.cpp": 0.8351167726998012
+  },
+  "simdjson/fulllto": {
+    "compile simdjson.cpp": 0.1633469086260731,
+    "compile simdjson_bench.cpp": 0.837630195478733
+  }
+}

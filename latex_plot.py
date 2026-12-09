@@ -222,6 +222,8 @@ def brand_document(chart):
     label = dict(chart["labels"])
     medians = {n: statistics.median(v) for n, v in groups.items()}
     names = sorted(groups, key=medians.get, reverse=higher)
+    if figure.get("order"):  # a fixed row order, e.g. baseline first; tags then compare with the first row
+        names = [n for n in figure["order"] if n in groups]
     fields = _fields(chart, names, medians, higher, unit)
     # Named groups of variants: {min_group_<name>} and {max_group_<name>} span all their runs.
     for group, members in figure.get("groups", {}).items():
@@ -271,7 +273,7 @@ def brand_document(chart):
         colours, extra = _code(add, chart, figure, t, names, medians, unit, higher, label,
                                H - header_height, code_bottom)
     else:
-        body = {"bars": _bars, "dots": _dots, "tail": _tail, "waterfall": _waterfall}[kind]
+        body = {"bars": _bars, "dots": _dots, "tail": _tail, "waterfall": _waterfall, "stacked": _stacked}[kind]
         colours = body(add, chart, figure, t, names, medians, unit, higher, label)
 
     add(rf"\fill[footer] (0,0) rectangle ({CANVAS_W},{FOOTER_H});")
@@ -376,6 +378,45 @@ def _bars(add, chart, figure, t, names, medians, unit, higher, label):
         add(rf"\node[anchor=west, text=l{i}, font=\fontsize{{{value_size}}}{{{value_size + 2}}}\selectfont\bfseries] (val{i}) at ({end + 0.16:.4f},\rowy) {{{escape(values[m])}}};")
         _chip(add, f"val{i}", chips[m], i == 0)
     return _row_colours(names, t)
+
+
+def _stacked(add, chart, figure, t, names, medians, unit, higher, label):
+    """One horizontal bar per row, split into parts (figure["parts"][row] = [values],
+    figure["part_labels"] = names of the parts), with the total at the end and a legend."""
+    parts, part_labels = figure["parts"], figure["part_labels"]
+    n = len(names)
+    size, value_size = _sizes(n)
+    x0 = _label_column([label[m] for m in names], size)
+    x1 = CANVAS_W - MARGIN
+    totals = {m: sum(parts[m]) for m in names}
+    values = {m: f"{number(totals[m])} {unit}" for m in names}
+    room = {m: 0.16 + _em(value_size) * len(values[m]) + 0.3 for m in names}
+    peak = max(totals.values()) or 1
+    width = min([(x1 - x0) * 0.8] + [(x1 - x0 - room[m]) * peak / totals[m] for m in names if totals[m] > 0])
+    scale = _Scale(x0, x0 + width, 0, peak, log=False)
+    _rows(add, n)
+    extended = _ExtendedScale(scale, x1)
+    for value, text in extended.ticks():
+        x = extended(value)
+        add(rf"\draw[grid, line width=0.6pt] ({x:.4f},{PLOT_BOTTOM}) -- ({x:.4f},\plottop);")
+        add(rf"\node[anchor=north, text=muted, font=\fontsize{{10}}{{12}}\selectfont] at ({x:.4f},{PLOT_BOTTOM - 0.08}) {{{escape(text)}}};")
+    colours = figure.get("part_colours") or [t["cats"][k % len(t["cats"])] for k in range(len(part_labels))]
+    for i, m in enumerate(names):
+        _row_label(add, i, x0, label[m], size)
+        start = 0.0
+        for k, v in enumerate(parts[m]):
+            if v <= 0:
+                continue
+            a, b = scale(start), scale(start + v)
+            add(rf"\fill[l{k}] ({a:.4f},\rowy-\barh/2) rectangle ({max(b, a + 0.03):.4f},\rowy+\barh/2);")
+            start += v
+        add(rf"\node[anchor=west, text=fg, font=\fontsize{{{value_size}}}{{{value_size + 2}}}\selectfont\bfseries] at ({scale(start) + 0.16:.4f},\rowy) {{{escape(values[m])}}};")
+    # legend in the caption line: a coloured square before each part's name
+    entries = r"\hspace{0.9em}".join(rf"\textcolor{{l{k}}}{{\rule{{0.7em}}{{0.7em}}}}\,{escape(name)}"
+                                     for k, name in enumerate(part_labels))
+    caption = figure.get("caption", _caption(chart, unit, higher))
+    add(rf"\node[anchor=north west, inner sep=0, text=muted, font=\fontsize{{10}}{{12}}\selectfont] at ({MARGIN},{PLOT_BOTTOM - 0.6}) {{{entries}\hspace{{1.4em}}{escape(caption)}}};")
+    return colours
 
 
 class _ExtendedScale(_Scale):
