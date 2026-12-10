@@ -1,0 +1,1 @@
+Bar chart: time per iteration of malloc, fill and free of one buffer, glibc 2.39 defaults. 31.99 MiB: 1.51 ms. 32 MiB: 13.9 ms, 9.2× slower, with 8,193 page faults per iteration versus 0. Medians of 336 iterations per size (7 fresh processes × 48 steady-state iterations).

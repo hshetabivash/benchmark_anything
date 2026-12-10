@@ -1,0 +1,56 @@
+{
+  "experiment": "malloc_threshold",
+  "run_id": "20261210T152537Z-b3eb71c49831",
+  "utc": "2026-12-10T15:25:37.695387+00:00",
+  "seed": 42,
+  "iters": 50,
+  "rounds": 7,
+  "sizes_kib": [
+    256,
+    1024,
+    4096,
+    16384,
+    30720,
+    32760,
+    32768,
+    33792,
+    49152,
+    65536
+  ],
+  "variants": {
+    "default": {
+      "glibc_tunables": "",
+      "label": "glibc default (moving threshold)"
+    },
+    "pinned_128k": {
+      "glibc_tunables": "glibc.malloc.mmap_threshold=131072",
+      "label": "threshold pinned at 128 KiB"
+    },
+    "mmap_off": {
+      "glibc_tunables": "glibc.malloc.mmap_max=0",
+      "label": "heap only, trimmed on free"
+    },
+    "keep": {
+      "glibc_tunables": "glibc.malloc.mmap_max=0:glibc.malloc.trim_threshold=4294967296",
+      "label": "heap only, never trimmed"
+    }
+  },
+  "workload": "malloc(n); memset(p, x, n); free(p); per iteration, timed with CLOCK_MONOTONIC around all three; single thread (main arena)",
+  "steady_state": "iterations 2 and later; iteration 0 always faults its pages in",
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cflags": [
+    "-O2"
+  ],
+  "glibc": "glibc 2.39",
+  "kernel": "6.18.44-fc-v1478",
+  "thp": "always [madvise] never",
+  "page_size": 4096,
+  "malloc_env_cleared": {
+    "MALLOC_TRIM_THRESHOLD_": "268435456",
+    "MALLOC_MMAP_THRESHOLD_": "67108864"
+  },
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "logical_cpus": 2,
+  "commit": "dee17df67bc9d4481950e3926e0e6dc368c94efd",
+  "git_status": ""
+}
