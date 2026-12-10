@@ -1,6 +1,6 @@
 {
   "project": "playwright",
-  "status": "full check done",
+  "status": "core scaling done",
   "spec": {
     "size": "medium",
     "repo": "https://github.com/microsoft/playwright",
@@ -74,5 +74,5 @@
   },
   "check_complete": true,
   "same_errors": true,
-  "utc": "2026-12-10T01:08:48.680733+00:00"
+  "utc": "2026-12-10T01:11:40.858041+00:00"
 }
