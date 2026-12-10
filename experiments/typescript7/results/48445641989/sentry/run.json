@@ -1,6 +1,6 @@
 {
   "project": "sentry",
-  "status": "core scaling done",
+  "status": "complete",
   "spec": {
     "size": "very large",
     "repo": "https://github.com/getsentry/sentry",
@@ -77,5 +77,5 @@
   },
   "check_complete": false,
   "same_errors": false,
-  "utc": "2026-12-10T01:53:54.628498+00:00"
+  "utc": "2026-12-10T02:08:45.485232+00:00"
 }
