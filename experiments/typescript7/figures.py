@@ -166,7 +166,7 @@ def claim_vs_measured(s):
     info = dict(
         kicker="TYPESCRIPT 7",
         headline=head,
-        subtitle=r"Type-checking real projects \textperiodcentered{} 4-core machine \textperiodcentered{} median of 5 runs",
+        subtitle=r"Type-checking real projects \textperiodcentered{} 4-core machine",
         note="",
     )
     alt = ("Two-panel chart. Left: type-check speed-up of TypeScript 7.0.2 over TypeScript 6.0.3 on a 4-core machine, "
@@ -222,7 +222,7 @@ def rewrite_vs_threads(s, cores=4):
     info = dict(
         kicker="TYPESCRIPT 7",
         headline=r"Most of the gain comes from the rewrite",
-        subtitle=rf"Speed-up over TS6 \textperiodcentered{{}} 4-core machine \textperiodcentered{{}} log scale: the parts multiply \textperiodcentered{{}} {reps} runs each",
+        subtitle=rf"Speed-up over TS6 \textperiodcentered{{}} 4-core machine \textperiodcentered{{}} log scale: the parts multiply",
         note="",
     )
     alt = ("Bar chart on a log scale: TypeScript 7.0.2's type-check speed-up over TypeScript 6.0.3 on a 4-core machine, "
