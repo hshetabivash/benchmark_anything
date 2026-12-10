@@ -1,6 +1,6 @@
 {
   "project": "bluesky",
-  "status": "full check done",
+  "status": "core scaling done",
   "spec": {
     "size": "medium",
     "repo": "https://github.com/bluesky-social/social-app",
@@ -83,5 +83,5 @@
   },
   "check_complete": true,
   "same_errors": true,
-  "utc": "2026-12-10T01:11:26.563155+00:00"
+  "utc": "2026-12-10T01:19:46.868286+00:00"
 }
