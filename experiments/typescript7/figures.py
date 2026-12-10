@@ -74,8 +74,8 @@ FRAME_TOP = r"""\begin{document}
 \fill[bg] (0,0) rectangle (16,9);
 \fill[accent] (0.8,8.21) rectangle (0.94,8.55);
 \node[anchor=west, text=accent, font=\fontsize{11}{13}\selectfont\bfseries] at (1.1,8.38) {%(kicker)s};
-\node[anchor=north west, inner sep=0, text=fg, font=\fontsize{22}{26}\selectfont\bfseries] at (0.8,7.96) {%(headline)s};
-\node[anchor=north west, inner sep=0, text=muted, font=\fontsize{10.5}{13}\selectfont] at (0.8,7.12) {%(subtitle)s};
+\node[anchor=north west, inner sep=0, text=fg, font=\fontsize{19}{23}\selectfont\bfseries] at (0.8,7.9) {%(headline)s};
+\node[anchor=north west, inner sep=0, text=muted, font=\fontsize{10.5}{13}\selectfont] at (0.8,7.2) {%(subtitle)s};
 """
 
 FRAME_BOTTOM = r"""\node[anchor=west, inner sep=0, text=muted, font=\fontsize{8.5}{10}\selectfont] at (0.8,1.12) {%(note)s};
@@ -160,7 +160,9 @@ def claim_vs_measured(s):
     b.append(r"\node[rowname, font=\fontsize{9.5}{11}\selectfont\bfseries, text=claimtext] at (6.97,1.2) {Microsoft's own table};")
     b.append(rf"\node[rowname, anchor=east, font=\fontsize{{9.5}}{{11}}\selectfont\bfseries, text=good] at ({mx - 0.15:.3f},1.2) {{less memory}};")
     b.append(rf"\node[rowname, font=\fontsize{{9.5}}{{11}}\selectfont\bfseries, text=bad] at ({mx + 0.15:.3f},1.2) {{more memory}};")
-    head = f"TypeScript 7 promised 10\\texttimes . CI gets {round(sorted(ms_measured)[len(ms_measured) // 2])}\\texttimes ."
+    ms_table = [p[n]["microsoft"]["speedup"] for n in ms_rows]
+    head = (f"TypeScript 7 speed-up: Microsoft {round(statistics.median(ms_table))}\\texttimes , "
+            f"mine {round(statistics.median(ms_measured))}\\texttimes ")
     info = dict(
         kicker="TYPESCRIPT 7",
         headline=head,
@@ -219,7 +221,7 @@ def rewrite_vs_threads(s, cores=4):
     thr = [p[n]["cores"][str(cores)]["threads"] for n in rows]
     info = dict(
         kicker="TYPESCRIPT 7",
-        headline=rf"Rewrite: {statistics.median(rewrites):.0f}\texttimes . Threads: only {statistics.median(thr):.1f}\texttimes .",
+        headline=r"Most of the gain comes from the rewrite",
         subtitle=rf"Speed-up over TS6 \textperiodcentered{{}} 4-core machine \textperiodcentered{{}} log scale: the parts multiply \textperiodcentered{{}} {reps} runs each",
         note="",
     )
