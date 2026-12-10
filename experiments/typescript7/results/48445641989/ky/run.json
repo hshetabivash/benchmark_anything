@@ -1,6 +1,6 @@
 {
   "project": "ky",
-  "status": "full check done",
+  "status": "core scaling done",
   "spec": {
     "size": "small",
     "repo": "https://github.com/sindresorhus/ky",
@@ -62,5 +62,5 @@
   },
   "check_complete": true,
   "same_errors": true,
-  "utc": "2026-12-10T01:07:32.211332+00:00"
+  "utc": "2026-12-10T01:07:43.706693+00:00"
 }
