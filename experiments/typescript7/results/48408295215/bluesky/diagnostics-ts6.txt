@@ -1,0 +1,1016 @@
+src/ageAssurance/const.ts(9,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/ageAssurance/data.tsx(35,30): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/ageAssurance/debug.ts(7,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/ageAssurance/state.ts(31,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/ageAssurance/useBeginAgeAssurance.ts(18,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/ageAssurance/util.ts(27,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/AccountList.tsx(21,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/AccountList.tsx(57,46): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/components/Autocomplete/useAutocomplete/index.ts(16,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/Autocomplete/useAutocomplete/index.ts(61,41): error TS7006: Parameter 'profile' implicitly has an 'any' type.
+src/components/AvatarStack.tsx(73,27): error TS18047: 'item.moderation' is possibly 'null'.
+src/components/BotBadge.tsx(10,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/FeedCard.tsx(34,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/FeedInterstitials.tsx(43,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/Gallery/Storybook.tsx(16,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/KnownFollowers.tsx(12,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/KnownFollowers.tsx(97,64): error TS7006: Parameter 'f' implicitly has an 'any' type.
+src/components/KnownFollowers.tsx(146,35): error TS7031: Binding element 'prof' implicitly has an 'any' type.
+src/components/KnownFollowers.tsx(146,41): error TS7031: Binding element 'moderation' implicitly has an 'any' type.
+src/components/KnownFollowers.tsx(146,54): error TS7006: Parameter 'i' implicitly has an 'any' type.
+src/components/LabelingServiceCard/index.tsx(15,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/LikedByList.tsx(13,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/ListCard.tsx(25,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/MediaPreview.tsx(15,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/MediaPreview.tsx(37,28): error TS7006: Parameter 'image' implicitly has an 'any' type.
+src/components/PolicyUpdateOverlay/usePolicyUpdateState.ts(74,14): error TS2345: Argument of type '{ id: Nux.PolicyUpdate202508; completed: boolean; data: undefined; }' is not assignable to parameter of type 'AppNux'.
+  Type '{ id: Nux.PolicyUpdate202508; completed: boolean; data: undefined; }' is not assignable to type 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt" | "completed"> & { id: Nux.EditPostsAnnouncement; data: undefined; }'.
+    Property 'expiresAt' is missing in type '{ id: Nux.PolicyUpdate202508; completed: boolean; data: undefined; }' but required in type 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt" | "completed">'.
+src/components/PolicyUpdateOverlay/usePolicyUpdateState.ts(143,10): error TS2345: Argument of type '{ id: Nux.PolicyUpdate202508; completed: boolean; data: undefined; }' is not assignable to parameter of type 'AppNux'.
+  Type '{ id: Nux.PolicyUpdate202508; completed: boolean; data: undefined; }' is not assignable to type 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt" | "completed"> & { id: Nux.EditPostsAnnouncement; data: undefined; }'.
+    Property 'expiresAt' is missing in type '{ id: Nux.PolicyUpdate202508; completed: boolean; data: undefined; }' but required in type 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt" | "completed">'.
+src/components/Post/Embed/AtCard/index.tsx(14,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/Post/Embed/AtmosphereEmbed.tsx(21,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/Post/Embed/ChatInviteEmbed.tsx(7,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/Post/Embed/ExternalEmbed/ExternalGif.tsx(19,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/Post/Embed/ExternalEmbed/ExternalPlayer.tsx(38,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/Post/Embed/ExternalEmbed/index.tsx(22,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/Post/Embed/ImageEmbed.tsx(19,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/Post/Embed/ImageEmbed.tsx(37,19): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/components/Post/Embed/ImageEmbed.tsx(38,16): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/components/Post/Embed/StandardSiteEmbed/StandardSiteMetaRow.tsx(35,12): error TS7006: Parameter 'ref' implicitly has an 'any' type.
+src/components/Post/Embed/StandardSiteEmbed/StandardSiteMetaRow.tsx(39,37): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/components/Post/Embed/StandardSiteEmbed/StandardSiteThemeProvider.tsx(2,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/Post/Embed/StandardSiteEmbed/index.tsx(51,48): error TS7006: Parameter 'ref' implicitly has an 'any' type.
+src/components/Post/Embed/StandardSiteEmbed/publishers.ts(4,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/Post/Embed/StandardSiteEmbed/types.ts(1,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/Post/Embed/StandardSiteEmbed/utils.ts(3,34): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/Post/Embed/StandardSiteEmbed/utils.ts(24,36): error TS7006: Parameter 'ref' implicitly has an 'any' type.
+src/components/Post/Embed/StandardSiteEmbed/utils.ts(32,7): error TS7006: Parameter 'ref' implicitly has an 'any' type.
+src/components/Post/Embed/StandardSiteEmbed/utils.ts(35,7): error TS7006: Parameter 'ref' implicitly has an 'any' type.
+src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerWeb.shared.ts(1,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/Post/Embed/VideoEmbed/index.web.tsx(27,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/Post/Embed/index.tsx(42,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/Post/Embed/index.tsx(508,18): error TS2339: Property 'record' does not exist on type 'never'.
+src/components/Post/Embed/types.ts(4,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/Post/KnownLikers.tsx(15,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/Post/KnownLikers.tsx(38,14): error TS7006: Parameter 'actor' implicitly has an 'any' type.
+src/components/Post/KnownLikers.tsx(42,19): error TS7031: Binding element 'moderation' implicitly has an 'any' type.
+src/components/Post/KnownLikers.tsx(53,12): error TS7031: Binding element 'actor' implicitly has an 'any' type.
+src/components/Post/KnownLikers.tsx(56,12): error TS7031: Binding element 'actor' implicitly has an 'any' type.
+src/components/Post/KnownLikers.tsx(56,19): error TS7031: Binding element 'moderation' implicitly has an 'any' type.
+src/components/Post/Translated/index.tsx(30,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/PostControls/BookmarkButton.tsx(19,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/PostControls/PostMenu/PostMenuControlItems.tsx(26,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/PostControls/PostMenu/PostMenuItems.tsx(105,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/PostControls/PostMenu/PostMenuItems.tsx(306,5): error TS7006: Parameter 'label' implicitly has an 'any' type.
+src/components/PostControls/PostMenu/index.tsx(11,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/PostControls/ShareMenu/ShareMenuItems.types.tsx(6,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/PostControls/ShareMenu/index.tsx(20,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/PostControls/index.tsx(28,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/PostControls/util.ts(5,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/PostControls/util.ts(13,38): error TS7006: Parameter 'l' implicitly has an 'any' type.
+src/components/ProfileHoverCard/index.web.tsx(49,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/RichText.tsx(14,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/ShareDialog/RecentChats.tsx(22,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/ShareDialog/RecentChats.tsx(80,15): error TS7006: Parameter 'c' implicitly has an 'any' type.
+src/components/ShareDialog/RecentChats.tsx(128,22): error TS7031: Binding element 'convo' implicitly has an 'any' type.
+src/components/ShareDialog/RecentChats.tsx(128,29): error TS7031: Binding element 'primaryMember' implicitly has an 'any' type.
+src/components/ShareDialog/RecentChats.tsx(128,45): error TS7006: Parameter 'position' implicitly has an 'any' type.
+src/components/ShareDialog/detect.ts(5,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/StarterPack/Main/FeedsList.tsx(10,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/StarterPack/Main/ProfilesList.tsx(26,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/StarterPack/ProfileStarterPacks.tsx(37,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/StarterPack/QrCode.tsx(14,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/StarterPack/QrCodeDialog.tsx(23,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/StarterPack/ShareDialog.tsx(21,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/StarterPack/StarterPackCard.tsx(20,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/StarterPack/Wizard/WizardEditListDialog.tsx(24,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/StarterPack/Wizard/WizardListCard.tsx(25,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/TrendingTopics.tsx(15,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/VideoPostCard.tsx(23,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/WhoCanReply.tsx(28,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/activity-notifications/SubscribeProfileDialog.tsx(36,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/activity-notifications/SubscribeProfileDialog.tsx(91,14): error TS7006: Parameter 'oldValues' implicitly has an 'any' type.
+src/components/activity-notifications/SubscribeProfileDialog.tsx(156,21): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/components/ageAssurance/AgeAssuranceAppealDialog.tsx(19,21): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/ageAssurance/AgeAssuranceDismissibleFeedBanner.tsx(33,10): error TS2345: Argument of type '{ id: Nux.AgeAssuranceDismissibleFeedBanner; completed: boolean; data: undefined; }' is not assignable to parameter of type 'AppNux'.
+  Type '{ id: Nux.AgeAssuranceDismissibleFeedBanner; completed: boolean; data: undefined; }' is not assignable to type 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt" | "completed"> & { id: Nux.EditPostsAnnouncement; data: undefined; }'.
+    Property 'expiresAt' is missing in type '{ id: Nux.AgeAssuranceDismissibleFeedBanner; completed: boolean; data: undefined; }' but required in type 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt" | "completed">'.
+src/components/ageAssurance/AgeAssuranceDismissibleNotice.tsx(44,20): error TS2345: Argument of type '{ id: Nux.AgeAssuranceDismissibleNotice; completed: boolean; data: undefined; }' is not assignable to parameter of type 'AppNux'.
+  Type '{ id: Nux.AgeAssuranceDismissibleNotice; completed: boolean; data: undefined; }' is not assignable to type 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt" | "completed"> & { id: Nux.EditPostsAnnouncement; data: undefined; }'.
+    Property 'expiresAt' is missing in type '{ id: Nux.AgeAssuranceDismissibleNotice; completed: boolean; data: undefined; }' but required in type 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt" | "completed">'.
+src/components/ageAssurance/AgeAssuranceInitDialog.tsx(37,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/atmosphere/AtmosphereCardMenu.tsx(39,45): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/atmosphere/AtmosphereCardMenu.tsx(210,45): error TS7031: Binding element 'uri' implicitly has an 'any' type.
+src/components/atmosphere/AtmosphereCardMenu.tsx(385,37): error TS7031: Binding element 'uri' implicitly has an 'any' type.
+src/components/atmosphere/AtmosphereCardMenu.tsx(385,42): error TS7031: Binding element 'collection' implicitly has an 'any' type.
+src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx(21,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx(65,15): error TS2345: Argument of type '{ id: Nux.AtmosphereFirstActionWelcomeDialog; completed: boolean; data: undefined; }' is not assignable to parameter of type 'AppNux'.
+  Type '{ id: Nux.AtmosphereFirstActionWelcomeDialog; completed: boolean; data: undefined; }' is not assignable to type 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt" | "completed"> & { id: Nux.EditPostsAnnouncement; data: undefined; }'.
+    Property 'expiresAt' is missing in type '{ id: Nux.AtmosphereFirstActionWelcomeDialog; completed: boolean; data: undefined; }' but required in type 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt" | "completed">'.
+src/components/atmosphere/Likes/KnownLikers.tsx(7,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/atmosphere/Likes/useAtmosphereLike.ts(24,48): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx(25,32): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/atmosphere/PhotoCard/Storybook.tsx(7,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/atmosphere/PhotoCard/fixtures.ts(4,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/atmosphere/PhotoCard/index.tsx(32,32): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/atmosphere/StandardSite/Document.tsx(36,30): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/atmosphere/StandardSite/DocumentListItem.tsx(26,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/atmosphere/StandardSite/PublicationCard.tsx(38,30): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/atmosphere/StandardSite/PublicationCard.tsx(194,37): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/components/atmosphere/StandardSite/PublicationCard.tsx(282,7): error TS7006: Parameter 'profile' implicitly has an 'any' type.
+src/components/atmosphere/StandardSite/PublicationCardListItem.tsx(26,30): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/atmosphere/StandardSite/PublicationIcon.tsx(8,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/atmosphere/StandardSite/Storybook.tsx(8,30): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/atmosphere/StandardSite/utils.ts(4,40): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/atmosphere/StandardSite/utils.ts(27,36): error TS7006: Parameter 'ref' implicitly has an 'any' type.
+src/components/atmosphere/content.ts(3,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/atmosphere/content.ts(39,8): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/components/contacts/FindContactsBannerNUX.tsx(105,10): error TS2345: Argument of type '{ id: Nux.FindContactsDismissibleBanner; completed: boolean; data: undefined; }' is not assignable to parameter of type 'AppNux'.
+  Type '{ id: Nux.FindContactsDismissibleBanner; completed: boolean; data: undefined; }' is not assignable to type 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt" | "completed"> & { id: Nux.EditPostsAnnouncement; data: undefined; }'.
+    Property 'expiresAt' is missing in type '{ id: Nux.FindContactsDismissibleBanner; completed: boolean; data: undefined; }' but required in type 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt" | "completed">'.
+src/components/dialogs/EmailDialog/data/useConfirmEmail.ts(5,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dialogs/EmailDialog/data/useManageEmail2FA.ts(5,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dialogs/EmailDialog/data/useRequestEmailUpdate.ts(4,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dialogs/EmailDialog/data/useRequestEmailVerification.ts(4,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dialogs/EmailDialog/data/useUpdateEmail.ts(7,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dialogs/Embed.tsx(23,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dialogs/MutedWords.tsx(39,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dialogs/MutedWords.tsx(485,34): error TS7006: Parameter 't' implicitly has an 'any' type.
+src/components/dialogs/NewskieDialog/index.tsx(21,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dialogs/PostInteractionSettingsDialog.tsx(52,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dialogs/PostInteractionSettingsDialog.tsx(89,9): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/components/dialogs/PostInteractionSettingsDialog.tsx(354,9): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/components/dialogs/StarterPackDialog.tsx(30,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dialogs/StarterPackDialog.tsx(340,26): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/components/dialogs/lists/CreateListFromStarterPackDialog.tsx(25,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dialogs/lists/CreateOrEditListDialog.tsx(30,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dialogs/lists/ListAddRemoveUsersDialog.tsx(25,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dialogs/nuxs/index.tsx(36,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dialogs/nuxs/index.tsx(172,15): error TS2345: Argument of type '{ id: Nux; completed: boolean; data: undefined; }' is not assignable to parameter of type 'AppNux'.
+  Type '{ id: Nux; completed: boolean; data: undefined; }' is not assignable to type 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt" | "completed"> & { id: Nux.EditPostsAnnouncement; data: undefined; }'.
+    Property 'expiresAt' is missing in type '{ id: Nux; completed: boolean; data: undefined; }' but required in type 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt" | "completed">'.
+src/components/dialogs/nuxs/utils.ts(5,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/ActionsWrapper.web.tsx(16,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/ActionsWrapper.web.tsx(71,11): error TS7006: Parameter 'reaction' implicitly has an 'any' type.
+src/components/dms/AfterReportConversationDialog.tsx(21,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/AfterReportDialog.tsx(21,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/ChatInvite/Card.tsx(12,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/ChatInvite/Root.tsx(20,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/EmojiReactionPicker.web.tsx(12,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/LeaveConvoPrompt.tsx(12,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/MessageContextMenu.tsx(31,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/MessageContextMenu.tsx(117,11): error TS7006: Parameter 'reaction' implicitly has an 'any' type.
+src/components/dms/MessageItem.tsx(55,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/MessageItem.tsx(167,17): error TS2339: Property 'id' does not exist on type 'never'.
+src/components/dms/MessageItem.tsx(312,40): error TS18047: 'highlightedMessage' is possibly 'null'.
+src/components/dms/MessageItemEmbed.tsx(12,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/MessageItemInviteEmbed.tsx(14,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/MessageOverlays.tsx(22,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/MessageProfileButton.tsx(18,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/MessageReplies.tsx(11,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/ReactionsDialog.tsx(25,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/SystemMessageGroup.tsx(19,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/SystemMessageItem.tsx(12,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/dialogs/NewChatDialog.tsx(19,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/dialogs/ShareViaChatDialog.tsx(14,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/getAddGroupMembersErrorMessage.ts(4,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/getMessageInfo.ts(11,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/getMessageInfo.ts(63,37): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/components/dms/getReactionInfo.ts(6,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/getReactionInfo.ts(38,37): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/components/dms/getSystemMessageInfo.ts(17,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/replyPreview.ts(4,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/util.ts(11,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/dms/util.ts(90,5): error TS7006: Parameter 'reaction' implicitly has an 'any' type.
+src/components/dms/util.ts(121,5): error TS7006: Parameter 'reaction' implicitly has an 'any' type.
+src/components/dms/util.ts(234,46): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/components/feeds/PostFeedVideoGridRow.tsx(12,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/images/AutoSizedImage.tsx(20,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/images/Gallery/index.tsx(30,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/images/Gallery/maybeApplyGalleryOffsetStyles.ts(6,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/images/ImageLayoutGrid.tsx(8,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/images/ImageLayoutGridItem.tsx(16,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/intents/GroupChatJoinDialog.tsx(48,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/intents/VerifyEmailIntentDialog.tsx(19,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/interstitials/FeedTrendingTopics.tsx(36,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/interstitials/FeedTrendingTopics.tsx(310,15): error TS7006: Parameter 'actor' implicitly has an 'any' type.
+src/components/interstitials/TrendingVideos.tsx(24,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/moderation/AppealForm.tsx(25,31): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/moderation/BlockDialog.tsx(28,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/moderation/LabelsOnMe.tsx(20,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/moderation/LabelsOnMeDialog.tsx(19,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/moderation/PostAlerts.tsx(18,34): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/moderation/PostHider.tsx(27,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/moderation/ReportDialog/action.ts(9,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/moderation/ReportDialog/const.ts(5,26): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/moderation/ReportDialog/index.tsx(42,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/moderation/ReportDialog/state.ts(6,31): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/moderation/ReportDialog/types.ts(4,45): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/moderation/ReportDialog/utils/parseReportSubject.ts(8,45): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/moderation/ReportDialog/utils/parseReportSubject.ts(41,18): error TS2339: Property 'uri' does not exist on type 'never'.
+src/components/moderation/ReportDialog/utils/parseReportSubject.ts(41,34): error TS2339: Property 'cid' does not exist on type 'never'.
+src/components/moderation/ReportDialog/utils/parseReportSubject.ts(44,20): error TS2339: Property 'uri' does not exist on type 'never'.
+src/components/moderation/ReportDialog/utils/parseReportSubject.ts(45,20): error TS2339: Property 'cid' does not exist on type 'never'.
+src/components/moderation/ReportDialog/utils/parseReportSubject.ts(51,20): error TS2339: Property 'uri' does not exist on type 'never'.
+src/components/moderation/ReportDialog/utils/parseReportSubject.ts(52,20): error TS2339: Property 'cid' does not exist on type 'never'.
+src/components/moderation/ReportDialog/utils/parseReportSubject.ts(58,20): error TS2339: Property 'uri' does not exist on type 'never'.
+src/components/moderation/ReportDialog/utils/parseReportSubject.ts(59,20): error TS2339: Property 'cid' does not exist on type 'never'.
+src/components/moderation/ReportDialog/utils/parseReportSubject.ts(65,20): error TS2339: Property 'uri' does not exist on type 'never'.
+src/components/moderation/ReportDialog/utils/parseReportSubject.ts(66,20): error TS2339: Property 'cid' does not exist on type 'never'.
+src/components/moderation/ReportDialog/utils/parseReportSubject.ts(72,20): error TS2339: Property 'uri' does not exist on type 'never'.
+src/components/moderation/ReportDialog/utils/parseReportSubject.ts(73,20): error TS2339: Property 'cid' does not exist on type 'never'.
+src/components/moderation/ReportDialog/utils/parseReportSubject.ts(86,48): error TS2339: Property 'associatedRefs' does not exist on type 'never'.
+src/components/moderation/ReportDialog/utils/parseReportSubject.ts(88,28): error TS2339: Property 'record' does not exist on type 'never'.
+src/components/moderation/ReportDialog/utils/parseReportSubject.ts(89,48): error TS2339: Property 'embed' does not exist on type 'never'.
+src/components/moderation/ReportDialog/utils/parseReportSubject.ts(93,22): error TS2339: Property 'uri' does not exist on type 'never'.
+src/components/moderation/ReportDialog/utils/parseReportSubject.ts(94,22): error TS2339: Property 'cid' does not exist on type 'never'.
+src/components/moderation/ReportDialog/utils/useReportOptions.ts(4,21): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/verification/VerificationRemovePrompt.tsx(10,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/verification/VerificationsDialog.tsx(23,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/components/verification/VerificationsDialog.tsx(110,53): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/components/verification/VerificationsDialog.tsx(120,52): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/components/verification/index.ts(50,26): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/features/editPost/EditInteractionSettingsBtn.tsx(14,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/editPost/EditPostComposer.tsx(48,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/editPost/useEditPostMutation.ts(11,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/editPost/useEditPostState.ts(7,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/editPost/util.ts(5,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/editPost/util.ts(112,18): error TS2339: Property 'items' does not exist on type 'never'.
+src/features/editPost/util.ts(123,18): error TS2339: Property 'items' does not exist on type 'never'.
+src/features/editPost/util.ts(123,32): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/features/editPost/util.ts(163,13): error TS2698: Spread types may only be created from object types.
+src/features/editPost/util.ts(163,44): error TS2339: Property 'items' does not exist on type 'never'.
+src/features/editPost/util.ts(181,13): error TS2698: Spread types may only be created from object types.
+src/features/editPost/util.ts(181,44): error TS2339: Property 'items' does not exist on type 'never'.
+src/features/editPost/util.ts(219,10): error TS7006: Parameter 'label' implicitly has an 'any' type.
+src/features/editPost/util.ts(220,14): error TS7006: Parameter 'val' implicitly has an 'any' type.
+src/features/editPost/util.ts(239,37): error TS7006: Parameter 'label' implicitly has an 'any' type.
+src/features/feedFeedback/index.tsx(22,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/feedFeedback/postSource.ts(7,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/followingV2/home/FeedPage.tsx(40,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/followingV2/home/PostFeed.tsx(78,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/followingV2/home/PostFeed.tsx(1364,39): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/features/followingV2/home/api/custom.ts(18,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/followingV2/home/api/following.ts(3,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/followingV2/home/api/home.ts(5,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/followingV2/home/api/list.ts(3,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/followingV2/home/api/types.ts(1,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/followingV2/home/queries/followingSnapshot.ts(6,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/followingV2/home/queries/postFeed.ts(53,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/followingV2/home/queries/savedFeedSamples.ts(23,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/liveEvents/preferences.ts(17,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/liveNow/components/EditLiveDialog.tsx(29,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/liveNow/components/GoLiveDisabledDialog.tsx(17,31): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/liveNow/components/LiveStatusDialog.tsx(29,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/liveNow/index.tsx(30,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/liveNow/utils.ts(5,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/postImage/PostImageScreen.tsx(36,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/postImage/components/StoryImage.tsx(52,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/postImage/components/StoryImage.tsx(716,39): error TS2339: Property 'external' does not exist on type 'never'.
+src/features/postImage/components/StoryImage.tsx(744,20): error TS2339: Property 'items' does not exist on type 'never'.
+src/features/postImage/components/StoryImage.tsx(745,15): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/features/postImage/components/StoryImage.tsx(746,12): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/features/postImage/components/StoryImage.tsx(1085,17): error TS2339: Property 'external' does not exist on type 'never'.
+src/features/postImage/components/StoryImage.tsx(1085,49): error TS2339: Property 'external' does not exist on type 'never'.
+src/features/postImage/components/StoryImage.tsx(1157,15): error TS2339: Property 'record' does not exist on type 'never'.
+src/features/postImage/storybookPermutations.ts(16,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/postImage/useCanSharePostImage.ts(10,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/postImage/useCanSharePostImage.ts(44,5): error TS7006: Parameter 'label' implicitly has an 'any' type.
+src/features/postImage/useCanSharePostImage.ts(110,15): error TS2339: Property 'record' does not exist on type 'never'.
+src/features/profileLinks/components/ProfileLinks.tsx(25,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/profileLinks/components/ReportLinkDialog.tsx(15,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/profileLinks/record.ts(5,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/features/profileLinks/state.ts(21,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/api/computeCid.ts(5,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/api/feed-manip.ts(1,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/api/feed/author.ts(3,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/api/feed/custom.ts(13,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/api/feed/demo.ts(4,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/api/feed/following.ts(3,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/api/feed/home.ts(5,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/api/feed/likes.ts(3,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/api/feed/list.ts(3,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/api/feed/merge.ts(10,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/api/feed/merge.ts(352,9): error TS2578: Unused '@ts-expect-error' directive.
+src/lib/api/feed/posts.ts(4,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/api/feed/posts.ts(58,28): error TS7006: Parameter 'post' implicitly has an 'any' type.
+src/lib/api/feed/types.ts(1,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/api/index.ts(32,30): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/api/resolve.ts(28,30): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/at-card.ts(3,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/constants.ts(6,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/demo.ts(4,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/generate-starterpack.ts(13,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/generate-starterpack.ts(80,27): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/lib/hooks/usePostViewTracking.ts(4,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/link-meta/link-meta.ts(4,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/media/video/multipart/types.ts(1,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/media/video/multipart/upload.ts(7,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/media/video/upload.shared.ts(9,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/moderation.ts(15,34): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/moderation/moderateExternalView.ts(8,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/moderation/moderateExternalView.ts(34,14): error TS2339: Property 'alt' does not exist on type 'Unknown$TypedObject | { $type: "app.bsky.embed.external#viewGalleryImage"; thumbnail: `${string}:${string}`; fullsize: `${string}:${string}`; alt?: string | undefined; aspectRatio?: AspectRatio | undefined; }'.
+  Property 'alt' does not exist on type 'Unknown$TypedObject'.
+src/lib/moderation/moderateExternalView.ts(36,25): error TS2339: Property 'alt' does not exist on type 'Unknown$TypedObject | { $type: "app.bsky.embed.external#viewGalleryImage"; thumbnail: `${string}:${string}`; fullsize: `${string}:${string}`; alt?: string | undefined; aspectRatio?: AspectRatio | undefined; }'.
+  Property 'alt' does not exist on type 'Unknown$TypedObject'.
+src/lib/moderation/useLabelInfo.ts(14,34): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/notifications/notifications.ts(20,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/routes/links.ts(4,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/strings/rich-text-helpers.ts(3,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/strings/rich-text-manip.ts(3,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/lib/strings/rich-text-manip.ts(50,31): error TS2339: Property 'did' does not exist on type 'Unknown$TypedObject | { $type: "app.bsky.richtext.facet#mention"; did: `did:${string}:${string}`; } | { $type: "app.bsky.richtext.facet#link"; uri: `${string}:${string}`; } | { ...; }'.
+  Property 'did' does not exist on type 'Unknown$TypedObject'.
+src/lib/xrpc-error.ts(12,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/locale/helpers.ts(5,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/locale/i18n.web.ts(20,16): error TS2307: Cannot find module './locales/an/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(27,16): error TS2307: Cannot find module './locales/ast/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(34,16): error TS2307: Cannot find module './locales/ca/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(41,16): error TS2307: Cannot find module './locales/cs/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(48,16): error TS2307: Cannot find module './locales/cy/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(55,16): error TS2307: Cannot find module './locales/da/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(62,16): error TS2307: Cannot find module './locales/de/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(69,16): error TS2307: Cannot find module './locales/el/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(76,16): error TS2307: Cannot find module './locales/en-GB/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(83,16): error TS2307: Cannot find module './locales/eo/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(90,16): error TS2307: Cannot find module './locales/es/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(97,16): error TS2307: Cannot find module './locales/eu/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(104,16): error TS2307: Cannot find module './locales/fi/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(111,16): error TS2307: Cannot find module './locales/fr/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(118,16): error TS2307: Cannot find module './locales/fy/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(124,31): error TS2307: Cannot find module './locales/ga/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(129,16): error TS2307: Cannot find module './locales/gd/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(136,16): error TS2307: Cannot find module './locales/gl/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(143,16): error TS2307: Cannot find module './locales/hi/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(150,16): error TS2307: Cannot find module './locales/hu/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(156,31): error TS2307: Cannot find module './locales/ia/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(161,16): error TS2307: Cannot find module './locales/id/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(168,16): error TS2307: Cannot find module './locales/it/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(175,16): error TS2307: Cannot find module './locales/ja/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(182,16): error TS2307: Cannot find module './locales/km/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(189,16): error TS2307: Cannot find module './locales/ko/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(195,31): error TS2307: Cannot find module './locales/ne/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(200,16): error TS2307: Cannot find module './locales/nl/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(207,16): error TS2307: Cannot find module './locales/pl/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(214,16): error TS2307: Cannot find module './locales/pt-BR/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(221,16): error TS2307: Cannot find module './locales/pt-PT/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(228,16): error TS2307: Cannot find module './locales/ro/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(235,16): error TS2307: Cannot find module './locales/ru/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(242,16): error TS2307: Cannot find module './locales/sv/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(249,16): error TS2307: Cannot find module './locales/th/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(256,16): error TS2307: Cannot find module './locales/tr/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(263,16): error TS2307: Cannot find module './locales/uk/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(270,16): error TS2307: Cannot find module './locales/vi/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(277,16): error TS2307: Cannot find module './locales/zh-CN/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(284,16): error TS2307: Cannot find module './locales/zh-HK/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(291,16): error TS2307: Cannot find module './locales/zh-TW/messages' or its corresponding type declarations.
+src/locale/i18n.web.ts(297,31): error TS2307: Cannot find module './locales/en/messages' or its corresponding type declarations.
+src/screens/Atmosphere/ActivityList/useActivityListQuery.ts(26,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/ActivityTab/interstitials/RecommendedPublicationsInterstitial.tsx(18,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/ActivityTab/interstitials/useRecommendedPublicationsQuery.ts(23,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/ActivityTab/useActivityFeedQuery.ts(40,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/ActivityTab/useActivityFeedQuery.ts(224,7): error TS7031: Binding element 'view' implicitly has an 'any' type.
+src/screens/Atmosphere/ActivityTab/useActivityFeedQuery.ts(224,13): error TS7031: Binding element 'feedContext' implicitly has an 'any' type.
+src/screens/Atmosphere/activity/components/ActivityHeader.tsx(22,35): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/activity/components/ActivityRow.tsx(19,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/activity/components/ActivitySentence.tsx(10,35): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/activity/components/LivestreamCard.tsx(18,31): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/activity/moderation.ts(12,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/activity/rows.ts(14,40): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/activity/rows.ts(131,24): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/screens/Atmosphere/activity/rows.ts(131,31): error TS7006: Parameter 'index' implicitly has an 'any' type.
+src/screens/Atmosphere/activity/rows.ts(168,37): error TS7006: Parameter 'subject' implicitly has an 'any' type.
+src/screens/Atmosphere/activity/rows.ts(176,52): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/screens/Atmosphere/activity/rows.ts(182,33): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/screens/Atmosphere/activity/rows.ts(182,38): error TS7006: Parameter 'index' implicitly has an 'any' type.
+src/screens/Atmosphere/activity/rows.ts(192,35): error TS7031: Binding element 'row' implicitly has an 'any' type.
+src/screens/Atmosphere/activity/rows.ts(192,40): error TS7031: Binding element 'uri' implicitly has an 'any' type.
+src/screens/Atmosphere/activity/rows.ts(201,53): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/screens/Atmosphere/activity/rows.ts(203,34): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+src/screens/Atmosphere/activity/rows.ts(211,51): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+src/screens/Atmosphere/activity/rows.ts(284,46): error TS7031: Binding element 'uri' implicitly has an 'any' type.
+src/screens/Atmosphere/activity/rows.ts(325,33): error TS2339: Property 'associatedProfiles' does not exist on type 'never'.
+src/screens/Atmosphere/components/AppCard/AppCardCompact.tsx(12,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/components/AppCard/AppCardParts.tsx(11,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/components/AppCard/AppDialog.tsx(21,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/components/AppCard/AppKnownFollowers.tsx(8,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/components/AppCard/Storybook.tsx(17,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/components/AppCard/index.tsx(14,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/data/exploreData.ts(9,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/data/exploreData.ts(43,14): error TS7031: Binding element 'view' implicitly has an 'any' type.
+src/screens/Atmosphere/data/exploreData.ts(44,15): error TS7006: Parameter 'publication' implicitly has an 'any' type.
+src/screens/Atmosphere/data/exploreData.ts(47,20): error TS18046: 'publication' is of type 'unknown'.
+src/screens/Atmosphere/data/exploreData.ts(49,21): error TS18046: 'b' is of type 'unknown'.
+src/screens/Atmosphere/data/exploreData.ts(49,51): error TS18046: 'a' is of type 'unknown'.
+src/screens/Atmosphere/data/exploreData.ts(63,7): error TS7006: Parameter 'app' implicitly has an 'any' type.
+src/screens/Atmosphere/data/exploreData.ts(90,8): error TS7006: Parameter 'app' implicitly has an 'any' type.
+src/screens/Atmosphere/data/mapProfiles.ts(5,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/data/mapProfiles.ts(38,25): error TS7006: Parameter 'entry' implicitly has an 'any' type.
+src/screens/Atmosphere/data/mapProfiles.ts(39,41): error TS7006: Parameter 'view' implicitly has an 'any' type.
+src/screens/Atmosphere/data/mapProfiles.ts(140,36): error TS7006: Parameter 'subject' implicitly has an 'any' type.
+src/screens/Atmosphere/data/useAtmosphereAppsQuery.ts(6,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/data/useAtmosphereExploreQuery.ts(13,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/feedback.tsx(6,45): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/metrics/apps.ts(2,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Atmosphere/metrics/content.ts(3,35): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Bookmarks.tsx(41,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/CustomFeed/index.tsx(41,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Deactivated.tsx(29,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Hashtag.tsx(30,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/List/ListHiddenScreen.tsx(29,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Login/ForgotPasswordForm.tsx(18,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Login/LoginForm.tsx(34,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Login/SetNewPasswordForm.tsx(19,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Messages/ChatList.tsx(59,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Messages/Conversation.tsx(49,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Messages/ConversationSettings/index.tsx(59,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Messages/Inbox.tsx(43,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Messages/JoinRequest.tsx(23,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Messages/JoinRequests.tsx(43,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Messages/JoinRequests.tsx(174,25): error TS7006: Parameter 'request' implicitly has an 'any' type.
+src/screens/Messages/components/ChatDisabled.tsx(16,21): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Messages/components/ChatListItem.tsx(55,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Messages/components/ChatListItem.tsx(379,40): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/screens/Messages/components/ChatLocked.tsx(19,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Messages/components/IncomingRequestListItem.tsx(10,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Messages/components/InviteLinkDialog.tsx(37,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Messages/components/MessageComposer.tsx(46,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Messages/components/MessageInputEmbed.tsx(35,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Messages/components/MessageInputEmbed.tsx(128,32): error TS2339: Property 'uri' does not exist on type 'Unknown$TypedObject | { $type: "app.bsky.richtext.facet#mention"; did: `did:${string}:${string}`; } | { $type: "app.bsky.richtext.facet#link"; uri: `${string}:${string}`; } | { ...; }'.
+  Property 'uri' does not exist on type 'Unknown$TypedObject'.
+src/screens/Messages/components/MessageInputEmbed.tsx(128,68): error TS2339: Property 'uri' does not exist on type 'Unknown$TypedObject | { $type: "app.bsky.richtext.facet#mention"; did: `did:${string}:${string}`; } | { $type: "app.bsky.richtext.facet#link"; uri: `${string}:${string}`; } | { ...; }'.
+  Property 'uri' does not exist on type 'Unknown$TypedObject'.
+src/screens/Messages/components/MessageInputEmbed.tsx(130,32): error TS2339: Property 'uri' does not exist on type 'Unknown$TypedObject | { $type: "app.bsky.richtext.facet#mention"; did: `did:${string}:${string}`; } | { $type: "app.bsky.richtext.facet#link"; uri: `${string}:${string}`; } | { ...; }'.
+  Property 'uri' does not exist on type 'Unknown$TypedObject'.
+src/screens/Messages/components/MessageInputReply.tsx(13,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Messages/components/MessagesList.tsx(67,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Messages/components/MessagesList.tsx(560,33): error TS2339: Property 'uri' does not exist on type 'Unknown$TypedObject | { $type: "app.bsky.richtext.facet#mention"; did: `did:${string}:${string}`; } | { $type: "app.bsky.richtext.facet#link"; uri: `${string}:${string}`; } | { ...; }'.
+  Property 'uri' does not exist on type 'Unknown$TypedObject'.
+src/screens/Messages/components/OutgoingRequestListItem.tsx(14,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Messages/components/RequestButtons.tsx(43,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/Notice.tsx(39,21): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/Notice.tsx(268,29): error TS7006: Parameter 'policy' implicitly has an 'any' type.
+src/screens/ModerationInbox/Report.tsx(31,26): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/Settings.tsx(15,26): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/AccountActionTimeline.tsx(7,26): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/AccountActionTimeline.tsx(98,31): error TS7006: Parameter 'policy' implicitly has an 'any' type.
+src/screens/ModerationInbox/components/ReportActionSummary.tsx(7,26): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/ReportSubjectPreview/AccountSubjectPreview.tsx(9,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/ReportSubjectPreview/AtmosphereSubjectPreview.tsx(8,31): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/ReportSubjectPreview/AtmosphereSubjectPreview.tsx(42,42): error TS7031: Binding element 'val' implicitly has an 'any' type.
+src/screens/ModerationInbox/components/ReportSubjectPreview/BskyRecordSnapshotPreview.tsx(13,31): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/ReportSubjectPreview/BskyRecordSnapshotPreview.tsx(86,40): error TS7031: Binding element 'val' implicitly has an 'any' type.
+src/screens/ModerationInbox/components/ReportSubjectPreview/ChatSubjectPreview.tsx(4,26): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/ReportSubjectPreview/FeedSubjectPreview.tsx(10,31): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx(11,31): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/ReportSubjectPreview/PostSubjectPreview.tsx(18,31): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx(11,31): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/ReportSubjectPreview/StatusSubjectPreview.tsx(8,31): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/ReportSubjectPreview/atmosphereRecord.ts(1,40): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/ReportSubjectPreview/bskyRecordSnapshot.ts(3,36): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/ReportSubjectPreview/index.tsx(11,47): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/ReportSubjectPreview/postCidMatch.ts(3,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/ReportSubjectPreview/postCidMatch.ts(23,27): error TS7031: Binding element 'image' implicitly has an 'any' type.
+src/screens/ModerationInbox/components/ReportSubjectPreview/postCidMatch.ts(29,30): error TS2339: Property 'video' does not exist on type 'never'.
+src/screens/ModerationInbox/components/ReportSubjectPreview/postCidMatch.ts(30,13): error TS2339: Property 'captions' does not exist on type 'never'.
+src/screens/ModerationInbox/components/ReportSubjectPreview/postCidMatch.ts(30,30): error TS7031: Binding element 'file' implicitly has an 'any' type.
+src/screens/ModerationInbox/components/ReportSubjectPreview/postCidMatch.ts(36,13): error TS2339: Property 'items' does not exist on type 'never'.
+src/screens/ModerationInbox/components/ReportSubjectPreview/postCidMatch.ts(37,9): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/screens/ModerationInbox/components/ReportSubjectPreview/postCidMatch.ts(45,32): error TS2339: Property 'external' does not exist on type 'never'.
+src/screens/ModerationInbox/components/ReportedSubjectStatus.tsx(6,26): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/YourReportRow.tsx(4,26): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/hooks/useActionedSubjectLabels.ts(8,26): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/hooks/useReportSubjectLabel.ts(10,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/util/accountActions.ts(1,26): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/util/noticeLabels.ts(4,26): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/util/noticeLabels.ts(23,7): error TS7006: Parameter 'action' implicitly has an 'any' type.
+src/screens/ModerationInbox/components/util/reportActionLabel.ts(4,26): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/util/reportSubjectLabel.ts(5,47): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/components/util/reportedSubjectStatus.ts(4,26): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ModerationInbox/index.tsx(39,26): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Notifications/components/NotificationItem/Item/aggregate.tsx(11,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Notifications/components/NotificationItem/Item/group.tsx(38,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Notifications/components/NotificationItem/Item/media.tsx(15,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Notifications/components/NotificationItem/Item/media.tsx(61,29): error TS7006: Parameter 'image' implicitly has an 'any' type.
+src/screens/Notifications/components/NotificationItem/Item/media.tsx(68,18): error TS2339: Property 'items' does not exist on type 'never'.
+src/screens/Notifications/components/NotificationItem/Item/media.tsx(68,32): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/screens/Notifications/components/NotificationItem/Item/media.tsx(75,25): error TS2339: Property 'thumbnail' does not exist on type 'never'.
+src/screens/Notifications/components/NotificationItem/Item/media.tsx(75,47): error TS2339: Property 'alt' does not exist on type 'never'.
+src/screens/Notifications/components/NotificationItem/Item/media.tsx(79,35): error TS2339: Property 'external' does not exist on type 'never'.
+src/screens/Notifications/components/NotificationItem/Item/media.tsx(83,20): error TS2339: Property 'external' does not exist on type 'never'.
+src/screens/Notifications/components/NotificationItem/Item/media.tsx(84,47): error TS2339: Property 'external' does not exist on type 'never'.
+src/screens/Notifications/components/NotificationItem/Item/post.tsx(35,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Notifications/components/NotificationItem/Item/profile.tsx(41,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Onboarding/StepFinished/index.tsx(47,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Onboarding/StepFinished/index.tsx(138,40): error TS7006: Parameter 'f' implicitly has an 'any' type.
+src/screens/Onboarding/StepSuggestedAccounts/index.tsx(89,9): error TS7006: Parameter 'user' implicitly has an 'any' type.
+src/screens/Onboarding/StepSuggestedAccounts/index.tsx(96,12): error TS7006: Parameter 'user' implicitly has an 'any' type.
+src/screens/Onboarding/StepSuggestedAccounts/index.tsx(249,42): error TS7006: Parameter 'user' implicitly has an 'any' type.
+src/screens/Onboarding/StepSuggestedAccounts/index.tsx(249,48): error TS7006: Parameter 'index' implicitly has an 'any' type.
+src/screens/Onboarding/StepSuggestedStarterpacks/StarterPackCard.tsx(22,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Onboarding/StepSuggestedStarterpacks/StarterPackCard.tsx(134,10): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/screens/Onboarding/StepSuggestedStarterpacks/index.tsx(77,16): error TS7006: Parameter 'starterPack' implicitly has an 'any' type.
+src/screens/Onboarding/StepSuggestedStarterpacks/index.tsx(77,29): error TS7006: Parameter 'position' implicitly has an 'any' type.
+src/screens/Onboarding/util.ts(11,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Post/PostEditHistory.tsx(39,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Post/PostEditHistory.tsx(89,26): error TS7006: Parameter 'version' implicitly has an 'any' type.
+src/screens/Post/PostEditHistory.tsx(89,35): error TS7006: Parameter 'index' implicitly has an 'any' type.
+src/screens/Post/PostEditHistory.tsx(337,36): error TS7006: Parameter 'image' implicitly has an 'any' type.
+src/screens/Post/PostEditHistory.tsx(339,35): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/screens/PostThread/components/LikesStat.tsx(10,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/PostThread/components/PostViewCount.tsx(23,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/PostThread/components/ThreadItemAnchor.tsx(65,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/PostThread/components/ThreadItemAnchor.tsx(198,53): error TS2345: Argument of type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is not assignable to parameter of type 'ThreadItemPostNumbering | undefined'.
+  Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is missing the following properties from type 'ThreadItemPostNumbering': opThreadPostIndex, opThreadPostCount
+src/screens/PostThread/components/ThreadItemAnchor.tsx(242,5): error TS7006: Parameter 'rule' implicitly has an 'any' type.
+src/screens/PostThread/components/ThreadItemAnchor.tsx(386,45): error TS2322: Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is not assignable to type 'ThreadItemPostNumbering | undefined'.
+  Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is missing the following properties from type 'ThreadItemPostNumbering': opThreadPostIndex, opThreadPostCount
+src/screens/PostThread/components/ThreadItemAnchor.tsx(391,54): error TS2322: Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is not assignable to type 'ThreadItemPostNumbering | undefined'.
+  Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is missing the following properties from type 'ThreadItemPostNumbering': opThreadPostIndex, opThreadPostCount
+src/screens/PostThread/components/ThreadItemAnchor.tsx(509,17): error TS2322: Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is not assignable to type 'ThreadItemPostNumbering | undefined'.
+  Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is missing the following properties from type 'ThreadItemPostNumbering': opThreadPostIndex, opThreadPostCount
+src/screens/PostThread/components/ThreadItemAnchor.tsx(577,37): error TS2739: Type 'Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }' is missing the following properties from type 'EditedPost': author, uri
+src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx(21,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/PostThread/components/ThreadItemPost.tsx(54,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/PostThread/components/ThreadItemPost.tsx(206,53): error TS2345: Argument of type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is not assignable to parameter of type 'ThreadItemPostNumbering | undefined'.
+  Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is missing the following properties from type 'ThreadItemPostNumbering': opThreadPostIndex, opThreadPostCount
+src/screens/PostThread/components/ThreadItemPost.tsx(340,47): error TS2322: Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is not assignable to type 'ThreadItemPostNumbering | undefined'.
+  Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is missing the following properties from type 'ThreadItemPostNumbering': opThreadPostIndex, opThreadPostCount
+src/screens/PostThread/components/ThreadItemPost.tsx(352,25): error TS2322: Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is not assignable to type 'ThreadItemPostNumbering | undefined'.
+  Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is missing the following properties from type 'ThreadItemPostNumbering': opThreadPostIndex, opThreadPostCount
+src/screens/PostThread/components/ThreadItemPost.tsx(358,54): error TS2322: Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is not assignable to type 'ThreadItemPostNumbering | undefined'.
+  Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is missing the following properties from type 'ThreadItemPostNumbering': opThreadPostIndex, opThreadPostCount
+src/screens/PostThread/components/ThreadItemPost.tsx(386,17): error TS2322: Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is not assignable to type 'ThreadItemPostNumbering | undefined'.
+  Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is missing the following properties from type 'ThreadItemPostNumbering': opThreadPostIndex, opThreadPostCount
+src/screens/PostThread/components/ThreadItemPost.tsx(388,34): error TS2559: Type 'Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }' has no properties in common with type '{ debug?: { [x: string]: unknown; } | undefined; }'.
+src/screens/PostThread/components/ThreadItemPostNumber.tsx(6,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/PostThread/components/ThreadItemTreePost.tsx(50,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/PostThread/components/ThreadItemTreePost.tsx(273,53): error TS2345: Argument of type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is not assignable to parameter of type 'ThreadItemPostNumbering | undefined'.
+  Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is missing the following properties from type 'ThreadItemPostNumbering': opThreadPostIndex, opThreadPostCount
+src/screens/PostThread/components/ThreadItemTreePost.tsx(375,51): error TS2322: Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is not assignable to type 'ThreadItemPostNumbering | undefined'.
+  Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is missing the following properties from type 'ThreadItemPostNumbering': opThreadPostIndex, opThreadPostCount
+src/screens/PostThread/components/ThreadItemTreePost.tsx(387,29): error TS2322: Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is not assignable to type 'ThreadItemPostNumbering | undefined'.
+  Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is missing the following properties from type 'ThreadItemPostNumbering': opThreadPostIndex, opThreadPostCount
+src/screens/PostThread/components/ThreadItemTreePost.tsx(395,23): error TS2322: Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is not assignable to type 'ThreadItemPostNumbering | undefined'.
+  Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is missing the following properties from type 'ThreadItemPostNumbering': opThreadPostIndex, opThreadPostCount
+src/screens/PostThread/components/ThreadItemTreePost.tsx(417,21): error TS2322: Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is not assignable to type 'ThreadItemPostNumbering | undefined'.
+  Type 'Omit<app.bsky.unspecced.defs.ThreadItemPost, "post"> & { post: Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }; }' is missing the following properties from type 'ThreadItemPostNumbering': opThreadPostIndex, opThreadPostCount
+src/screens/PostThread/components/ThreadItemTreePost.tsx(419,38): error TS2559: Type 'Omit<app.bsky.feed.defs.PostView, "record"> & { record: app.bsky.feed.post.Main; }' has no properties in common with type '{ debug?: { [x: string]: unknown; } | undefined; }'.
+src/screens/Profile/Header/DisplayName.tsx(10,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Profile/Header/EditProfileDialog.tsx(48,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Profile/Header/Handle.tsx(13,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Profile/Header/Metrics.tsx(11,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Profile/Header/ProfileHeaderLabeler.tsx(38,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Profile/Header/ProfileHeaderLabeler.tsx(91,22): error TS7006: Parameter 'c' implicitly has an 'any' type.
+src/screens/Profile/Header/ProfileHeaderLabeler.tsx(95,22): error TS7006: Parameter 'c' implicitly has an 'any' type.
+src/screens/Profile/Header/ProfileHeaderStandard.tsx(43,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Profile/Header/Shell.tsx(35,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Profile/Header/index.tsx(26,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Profile/KnownFollowers.tsx(19,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Profile/Sections/Labels.tsx(23,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Profile/Sections/Labels.tsx(78,16): error TS7006: Parameter 'val' implicitly has an 'any' type.
+src/screens/Profile/Sections/Labels.tsx(78,21): error TS7006: Parameter 'i' implicitly has an 'any' type.
+src/screens/Profile/Sections/Labels.tsx(78,24): error TS7006: Parameter 'arr' implicitly has an 'any' type.
+src/screens/Profile/Sections/Labels.tsx(79,12): error TS7006: Parameter 'val' implicitly has an 'any' type.
+src/screens/Profile/Sections/Labels.tsx(81,9): error TS7006: Parameter 'def' implicitly has an 'any' type.
+src/screens/Profile/components/GermButton.tsx(30,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Profile/components/GermButton.tsx(51,33): error TS18048: 'currentAccount' is possibly 'undefined'.
+src/screens/ProfileList/AboutSection.tsx(17,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ProfileList/components/Header.tsx(26,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ProfileList/components/MoreOptionsMenu.tsx(41,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ProfileList/components/SubscribeMenu.tsx(15,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ProfileList/index.tsx(41,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/ProfileList/index.tsx(160,43): error TS7006: Parameter 'l' implicitly has an 'any' type.
+src/screens/SavedFeeds.tsx(48,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Search/Explore.tsx(67,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Search/Explore.tsx(307,33): error TS7031: Binding element 'feed' implicitly has an 'any' type.
+src/screens/Search/Explore.tsx(679,38): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/screens/Search/Explore.tsx(679,41): error TS7006: Parameter 'position' implicitly has an 'any' type.
+src/screens/Search/SearchResults.tsx(39,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Search/Shell.tsx(708,59): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/screens/Search/components/DetectedLanguagesAdmonition.tsx(49,22): error TS7006: Parameter 'code' implicitly has an 'any' type.
+src/screens/Search/components/ModuleHeader.tsx(17,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Search/components/StarterPackCard.tsx(21,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Search/components/StarterPackCard.tsx(55,10): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/screens/Search/components/StarterPackCard.tsx(211,31): error TS18047: 'item.moderation' is possibly 'null'.
+src/screens/Search/modules/ExploreInterestsCard.tsx(31,13): error TS2345: Argument of type '{ id: Nux.ExploreInterestsCard; completed: boolean; data: undefined; }' is not assignable to parameter of type 'AppNux'.
+  Type '{ id: Nux.ExploreInterestsCard; completed: boolean; data: undefined; }' is not assignable to type 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt" | "completed"> & { id: Nux.EditPostsAnnouncement; data: undefined; }'.
+    Property 'expiresAt' is missing in type '{ id: Nux.ExploreInterestsCard; completed: boolean; data: undefined; }' but required in type 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt" | "completed">'.
+src/screens/Search/modules/ExploreSuggestedAccounts.tsx(17,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Search/modules/ExploreSuggestedAccounts.tsx(37,26): error TS7006: Parameter 'actor' implicitly has an 'any' type.
+src/screens/Search/modules/ExploreTrendingTopics.tsx(42,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Search/modules/ExploreTrendingTopics.tsx(332,15): error TS7006: Parameter 'actor' implicitly has an 'any' type.
+src/screens/Search/modules/ExploreTrendingVideos.tsx(24,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Settings/ActivityPrivacySettings.tsx(20,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Settings/AppPasswords.tsx(36,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Settings/AppPasswords.tsx(93,39): error TS7006: Parameter 'appPassword' implicitly has an 'any' type.
+src/screens/Settings/AppPasswords.tsx(130,38): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/screens/Settings/AutomationLabelSettings.tsx(25,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Settings/AutomationLabelSettings.tsx(43,27): error TS7006: Parameter 'l' implicitly has an 'any' type.
+src/screens/Settings/AutomationLabelSettings.tsx(56,18): error TS7006: Parameter 'existing' implicitly has an 'any' type.
+src/screens/Settings/AutomationLabelSettings.tsx(65,47): error TS7006: Parameter 'l' implicitly has an 'any' type.
+src/screens/Settings/AutomationLabelSettings.tsx(68,50): error TS7006: Parameter 'l' implicitly has an 'any' type.
+src/screens/Settings/AutomationLabelSettings.tsx(84,49): error TS7006: Parameter 'l' implicitly has an 'any' type.
+src/screens/Settings/FindContactsSettings.tsx(52,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Settings/NotificationSettings/components/PreferenceControls.tsx(80,7): error TS2322: Type 'NotificationSettingsPreferenceName' is not assignable to type 'string'.
+  Type 'number' is not assignable to type 'string'.
+src/screens/Settings/NotificationSettings/components/PreferenceControls.tsx(103,51): error TS2322: Type 'NotificationSettingsPreferenceName' is not assignable to type 'string'.
+  Type 'number' is not assignable to type 'string'.
+src/screens/Settings/PrivacyAndSecuritySettings.tsx(20,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Settings/Settings.tsx(78,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Settings/Settings.tsx(170,27): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/screens/Settings/components/AddAppPasswordDialog.tsx(27,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Settings/components/ChangeHandleDialog.tsx(48,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Settings/components/ChangePasswordDialog.tsx(22,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Settings/components/DeactivateAccountDialog.tsx(17,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Settings/components/DeleteAccountDialog.tsx(32,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Settings/components/DisableEmail2FADialog.tsx(21,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Settings/components/ExportCarDialog.tsx(16,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Settings/components/PwiOptOut.tsx(16,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Settings/components/PwiOptOut.tsx(27,27): error TS7006: Parameter 'l' implicitly has an 'any' type.
+src/screens/Settings/components/PwiOptOut.tsx(37,16): error TS7006: Parameter 'existing' implicitly has an 'any' type.
+src/screens/Settings/components/PwiOptOut.tsx(51,11): error TS7006: Parameter 'l' implicitly has an 'any' type.
+src/screens/Settings/components/PwiOptOut.tsx(56,13): error TS7006: Parameter 'l' implicitly has an 'any' type.
+src/screens/Settings/components/PwiOptOut.tsx(75,11): error TS7006: Parameter 'l' implicitly has an 'any' type.
+src/screens/Signup/StepHandle/HandleSuggestions/index.tsx(7,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Signup/StepHandle/HandleSuggestions/shared.ts(3,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Signup/StepInfo/Policies.tsx(11,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Signup/index.tsx(34,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Signup/state.ts(14,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/SignupQueued.tsx(17,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/StarterPack/StarterPackLandingScreen.tsx(37,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/StarterPack/StarterPackLandingScreen.tsx(249,30): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/screens/StarterPack/StarterPackLandingScreen.tsx(251,27): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/screens/StarterPack/StarterPackLandingScreen.tsx(251,33): error TS7006: Parameter 'i' implicitly has an 'any' type.
+src/screens/StarterPack/StarterPackLandingScreen.tsx(285,32): error TS7006: Parameter 'feed' implicitly has an 'any' type.
+src/screens/StarterPack/StarterPackLandingScreen.tsx(285,38): error TS7006: Parameter 'i' implicitly has an 'any' type.
+src/screens/StarterPack/StarterPackScreen.tsx(77,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/StarterPack/Wizard/State.tsx(7,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/StarterPack/Wizard/StepFeeds.tsx(24,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/StarterPack/Wizard/index.tsx(53,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Takendown.tsx(26,21): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/screens/Topic.tsx(23,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/cache/post-shadow.ts(14,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/cache/profile-shadow.ts(40,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/cache/thread-mutes.tsx(11,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/messages/convo/agent.ts(43,30): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/messages/convo/agent.ts(1514,18): error TS2339: Property 'id' does not exist on type 'never'.
+src/state/messages/convo/agent.ts(1520,18): error TS2339: Property 'id' does not exist on type 'never'.
+src/state/messages/convo/agent.ts(1547,18): error TS2339: Property 'id' does not exist on type 'never'.
+src/state/messages/convo/agent.ts(1553,18): error TS2339: Property 'id' does not exist on type 'never'.
+src/state/messages/convo/agent.ts(1628,11): error TS7006: Parameter 'reaction' implicitly has an 'any' type.
+src/state/messages/convo/agent.ts(1636,15): error TS7006: Parameter 'reaction' implicitly has an 'any' type.
+src/state/messages/convo/agent.ts(1656,38): error TS7006: Parameter 'reaction' implicitly has an 'any' type.
+src/state/messages/convo/agent.ts(1708,13): error TS7006: Parameter 'reaction' implicitly has an 'any' type.
+src/state/messages/convo/agent.ts(1725,13): error TS7006: Parameter 'reaction' implicitly has an 'any' type.
+src/state/messages/convo/index.tsx(32,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/messages/convo/index.tsx(42,31): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/state/messages/convo/index.tsx(43,17): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/state/messages/convo/types.ts(5,35): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/messages/events/agent.ts(25,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/messages/events/agent.ts(82,48): error TS7006: Parameter 'log' implicitly has an 'any' type.
+src/state/messages/events/types.ts(3,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/preferences/label-defs.tsx(4,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/activity-subscriptions.ts(14,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/actor-autocomplete.ts(9,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/actor-search.ts(11,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/actor-search.ts(63,34): error TS7006: Parameter 'actor' implicitly has an 'any' type.
+src/state/queries/actor-starter-packs.ts(5,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/app-passwords.ts(4,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/bookmarks/useBookmarkMutation.ts(12,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/bookmarks/useBookmarksQuery.ts(16,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/bookmarks/useBookmarksQuery.ts(109,46): error TS7006: Parameter 'b' implicitly has an 'any' type.
+src/state/queries/content-visibility.ts(9,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/explore-feed-previews.tsx(34,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/feed.ts(24,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/feed.ts(256,5): error TS2769: No overload matches this call.
+  Overload 1 of 3, '(options: DefinedInitialDataInfiniteOptions<app.bsky.unspecced.getPopularFeedGenerators.$OutputBody, Error, { pages: any[]; pageParams: unknown[]; }, (string | number | undefined)[], unknown>, queryClient?: QueryClient | undefined): DefinedUseInfiniteQueryResult<...>', gave the following error.
+    Type '({ pageParam }: { client: QueryClient; queryKey: (string | number | undefined)[]; signal: AbortSignal; pageParam: string | undefined; direction: FetchDirection; meta: Record<...> | undefined; }) => Promise<...>' is not assignable to type 'unique symbol | QueryFunction<app.bsky.unspecced.getPopularFeedGenerators.$OutputBody, (string | number | undefined)[], unknown> | undefined'.
+      Type '({ pageParam }: { client: QueryClient; queryKey: (string | number | undefined)[]; signal: AbortSignal; pageParam: string | undefined; direction: FetchDirection; meta: Record<...> | undefined; }) => Promise<...>' is not assignable to type 'QueryFunction<app.bsky.unspecced.getPopularFeedGenerators.$OutputBody, (string | number | undefined)[], unknown>'.
+        Types of parameters '__0' and 'context' are incompatible.
+          Type '{ client: QueryClient; queryKey: (string | number | undefined)[]; signal: AbortSignal; pageParam: unknown; direction: FetchDirection; meta: Record<string, unknown> | undefined; }' is not assignable to type '{ client: QueryClient; queryKey: (string | number | undefined)[]; signal: AbortSignal; pageParam: string | undefined; direction: FetchDirection; meta: Record<...> | undefined; }'.
+            Types of property 'pageParam' are incompatible.
+              Type 'unknown' is not assignable to type 'string | undefined'.
+  Overload 2 of 3, '(options: UndefinedInitialDataInfiniteOptions<app.bsky.unspecced.getPopularFeedGenerators.$OutputBody, Error, { pages: any[]; pageParams: unknown[]; }, (string | number | undefined)[], unknown>, queryClient?: QueryClient | undefined): UseInfiniteQueryResult<...>', gave the following error.
+    Type '({ pageParam }: { client: QueryClient; queryKey: (string | number | undefined)[]; signal: AbortSignal; pageParam: string | undefined; direction: FetchDirection; meta: Record<...> | undefined; }) => Promise<...>' is not assignable to type 'unique symbol | QueryFunction<app.bsky.unspecced.getPopularFeedGenerators.$OutputBody, (string | number | undefined)[], unknown> | undefined'.
+      Type '({ pageParam }: { client: QueryClient; queryKey: (string | number | undefined)[]; signal: AbortSignal; pageParam: string | undefined; direction: FetchDirection; meta: Record<...> | undefined; }) => Promise<...>' is not assignable to type 'QueryFunction<app.bsky.unspecced.getPopularFeedGenerators.$OutputBody, (string | number | undefined)[], unknown>'.
+        Types of parameters '__0' and 'context' are incompatible.
+          Type '{ client: QueryClient; queryKey: (string | number | undefined)[]; signal: AbortSignal; pageParam: unknown; direction: FetchDirection; meta: Record<string, unknown> | undefined; }' is not assignable to type '{ client: QueryClient; queryKey: (string | number | undefined)[]; signal: AbortSignal; pageParam: string | undefined; direction: FetchDirection; meta: Record<...> | undefined; }'.
+            Types of property 'pageParam' are incompatible.
+              Type 'unknown' is not assignable to type 'string | undefined'.
+  Overload 3 of 3, '(options: UseInfiniteQueryOptions<app.bsky.unspecced.getPopularFeedGenerators.$OutputBody, Error, { pages: any[]; pageParams: unknown[]; }, (string | number | undefined)[], unknown>, queryClient?: QueryClient | undefined): UseInfiniteQueryResult<...>', gave the following error.
+    Type '({ pageParam }: { client: QueryClient; queryKey: (string | number | undefined)[]; signal: AbortSignal; pageParam: string | undefined; direction: FetchDirection; meta: Record<...> | undefined; }) => Promise<...>' is not assignable to type 'unique symbol | QueryFunction<app.bsky.unspecced.getPopularFeedGenerators.$OutputBody, (string | number | undefined)[], unknown> | undefined'.
+      Type '({ pageParam }: { client: QueryClient; queryKey: (string | number | undefined)[]; signal: AbortSignal; pageParam: string | undefined; direction: FetchDirection; meta: Record<...> | undefined; }) => Promise<...>' is not assignable to type 'QueryFunction<app.bsky.unspecced.getPopularFeedGenerators.$OutputBody, (string | number | undefined)[], unknown>'.
+        Types of parameters '__0' and 'context' are incompatible.
+          Type '{ client: QueryClient; queryKey: (string | number | undefined)[]; signal: AbortSignal; pageParam: unknown; direction: FetchDirection; meta: Record<string, unknown> | undefined; }' is not assignable to type '{ client: QueryClient; queryKey: (string | number | undefined)[]; signal: AbortSignal; pageParam: string | undefined; direction: FetchDirection; meta: Record<...> | undefined; }'.
+            Types of property 'pageParam' are incompatible.
+              Type 'unknown' is not assignable to type 'string | undefined'.
+src/state/queries/feed.ts(289,40): error TS7006: Parameter 'feed' implicitly has an 'any' type.
+src/state/queries/feed.ts(355,34): error TS7006: Parameter 'feed' implicitly has an 'any' type.
+src/state/queries/feed.ts(406,36): error TS7006: Parameter 'feed' implicitly has an 'any' type.
+src/state/queries/feed.ts(607,32): error TS7006: Parameter 'f' implicitly has an 'any' type.
+src/state/queries/find-contacts.ts(10,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/find-contacts.ts(57,38): error TS7006: Parameter 'match' implicitly has an 'any' type.
+src/state/queries/handle-availability.ts(13,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/handle.ts(7,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/join-links.ts(12,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/join-links.ts(103,5): error TS7006: Parameter 'old' implicitly has an 'any' type.
+src/state/queries/join-links.ts(107,52): error TS7006: Parameter 'preview' implicitly has an 'any' type.
+src/state/queries/join-links.ts(148,11): error TS7006: Parameter 'preview' implicitly has an 'any' type.
+src/state/queries/known-followers.ts(10,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/labeler.ts(14,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/labeler.ts(134,51): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/state/queries/list-members.ts(14,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/list-memberships.ts(18,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/list-memberships.ts(81,17): error TS7006: Parameter 'spWithMembership' implicitly has an 'any' type.
+src/state/queries/list-memberships.ts(96,29): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/state/queries/list-memberships.ts(175,15): error TS7006: Parameter 'spWithMembership' implicitly has an 'any' type.
+src/state/queries/list-memberships.ts(186,27): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/state/queries/list.ts(17,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/list.ts(113,9): error TS7006: Parameter 'current' implicitly has an 'any' type.
+src/state/queries/list.ts(131,9): error TS7006: Parameter 'current' implicitly has an 'any' type.
+src/state/queries/lists-with-membership.ts(11,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/lists-with-membership.ts(73,59): error TS7006: Parameter 'lwm' implicitly has an 'any' type.
+src/state/queries/lists-with-membership.ts(109,59): error TS7006: Parameter 'lwm' implicitly has an 'any' type.
+src/state/queries/messages/accept-conversation.ts(5,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/accept-conversation.ts(73,51): error TS7006: Parameter 'c' implicitly has an 'any' type.
+src/state/queries/messages/actor-declaration.ts(8,35): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/add-group-members.ts(11,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/add-group-members.ts(81,9): error TS7006: Parameter 'prev' implicitly has an 'any' type.
+src/state/queries/messages/add-group-members.ts(104,37): error TS7006: Parameter 'convo' implicitly has an 'any' type.
+src/state/queries/messages/add-group-members.ts(147,39): error TS7006: Parameter 'convo' implicitly has an 'any' type.
+src/state/queries/messages/conversation.ts(11,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/conversation.ts(101,11): error TS7006: Parameter 'old' implicitly has an 'any' type.
+src/state/queries/messages/conversation.ts(158,43): error TS7006: Parameter 'convo' implicitly has an 'any' type.
+src/state/queries/messages/create-group-chat.ts(6,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/create-join-link.ts(6,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/disable-join-link.ts(6,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/edit-group-chat-name.ts(5,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/edit-join-link.ts(5,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/enable-join-link.ts(6,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/get-convo-availability.ts(5,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/get-convo-for-members.ts(6,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/get-status.ts(4,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/get-unread-counts.ts(5,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/join-requests.ts(10,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/join-requests.ts(78,15): error TS7006: Parameter 'request' implicitly has an 'any' type.
+src/state/queries/messages/leave-conversation.ts(6,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/leave-conversation.ts(59,42): error TS7006: Parameter 'convo' implicitly has an 'any' type.
+src/state/queries/messages/list-conversation-requests.tsx(8,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/list-conversation-requests.tsx(62,36): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/state/queries/messages/list-conversation-requests.tsx(89,9): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/state/queries/messages/list-conversation-requests.tsx(106,36): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/state/queries/messages/list-conversation-requests.tsx(131,9): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/state/queries/messages/list-conversation-requests.tsx(162,20): error TS2339: Property 'owner' does not exist on type 'never'.
+src/state/queries/messages/list-conversation-requests.tsx(163,24): error TS2339: Property 'owner' does not exist on type 'never'.
+src/state/queries/messages/list-conversations.tsx(19,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/list-conversations.tsx(251,13): error TS7006: Parameter 'old' implicitly has an 'any' type.
+src/state/queries/messages/list-conversations.tsx(401,15): error TS7006: Parameter 'profile' implicitly has an 'any' type.
+src/state/queries/messages/list-conversations.tsx(402,42): error TS7006: Parameter 'member' implicitly has an 'any' type.
+src/state/queries/messages/list-conversations.tsx(580,49): error TS7006: Parameter 'c' implicitly has an 'any' type.
+src/state/queries/messages/list-conversations.tsx(586,50): error TS7006: Parameter 'c' implicitly has an 'any' type.
+src/state/queries/messages/list-conversations.tsx(760,19): error TS7006: Parameter 'profile' implicitly has an 'any' type.
+src/state/queries/messages/list-conversations.tsx(761,41): error TS7006: Parameter 'member' implicitly has an 'any' type.
+src/state/queries/messages/list-conversations.tsx(1002,31): error TS7006: Parameter 'convo' implicitly has an 'any' type.
+src/state/queries/messages/list-conversations.tsx(1049,9): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/state/queries/messages/list-conversations.tsx(1072,44): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/state/queries/messages/list-conversations.tsx(1094,51): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/state/queries/messages/list-conversations.tsx(1118,34): error TS7006: Parameter 'convo' implicitly has an 'any' type.
+src/state/queries/messages/list-convo-members.ts(6,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/list-join-requests.ts(7,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/list-mutual-groups.ts(6,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/lock-conversation.ts(4,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/mark-join-request-read.ts(5,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/mark-join-request-read.ts(31,9): error TS7006: Parameter 'old' implicitly has an 'any' type.
+src/state/queries/messages/mark-join-request-read.ts(52,39): error TS7006: Parameter 'convo' implicitly has an 'any' type.
+src/state/queries/messages/mute-conversation.ts(4,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/remove-from-group.ts(10,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/remove-from-group.ts(54,9): error TS7006: Parameter 'prev' implicitly has an 'any' type.
+src/state/queries/messages/remove-from-group.ts(56,51): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/state/queries/messages/remove-from-group.ts(80,37): error TS7006: Parameter 'convo' implicitly has an 'any' type.
+src/state/queries/messages/remove-from-group.ts(83,17): error TS7006: Parameter 'm' implicitly has an 'any' type.
+src/state/queries/messages/request-join-group-chat.ts(5,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/restrictChatSettings.ts(9,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/update-all-read.ts(5,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/update-all-read.ts(56,41): error TS7006: Parameter 'convo' implicitly has an 'any' type.
+src/state/queries/messages/update-all-read.ts(77,44): error TS7006: Parameter 'convo' implicitly has an 'any' type.
+src/state/queries/messages/update-all-read.ts(103,9): error TS7006: Parameter 'old' implicitly has an 'any' type.
+src/state/queries/messages/utils/convo-cache.ts(7,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/messages/utils/convo-cache.ts(43,5): error TS7006: Parameter 'prev' implicitly has an 'any' type.
+src/state/queries/messages/utils/convo-cache.ts(58,33): error TS7006: Parameter 'convo' implicitly has an 'any' type.
+src/state/queries/messages/withdraw-join-group-chat.ts(5,20): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/moderation-inbox.ts(19,21): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/my-blocked-accounts.ts(9,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/my-lists.ts(6,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/my-lists.ts(69,13): error TS18046: 'list' is of type 'unknown'.
+src/state/queries/my-lists.ts(75,13): error TS18046: 'list' is of type 'unknown'.
+src/state/queries/my-lists.ts(79,42): error TS18046: 'list' is of type 'unknown'.
+src/state/queries/my-muted-accounts.ts(9,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/notifications/grouped/__fixtures__/index.ts(15,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/notifications/grouped/group-actors.ts(10,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/notifications/grouped/hydrate.ts(12,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/notifications/grouped/hydrate.ts(98,26): error TS2339: Property 'uri' does not exist on type 'never'.
+src/state/queries/notifications/grouped/hydrate.ts(100,26): error TS2339: Property 'uri' does not exist on type 'never'.
+src/state/queries/notifications/grouped/hydrate.ts(102,26): error TS2339: Property 'uri' does not exist on type 'never'.
+src/state/queries/notifications/grouped/hydrate.ts(104,31): error TS2339: Property 'uri' does not exist on type 'never'.
+src/state/queries/notifications/grouped/hydrate.ts(106,33): error TS2339: Property 'uri' does not exist on type 'never'.
+src/state/queries/notifications/grouped/hydrate.ts(193,35): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/state/queries/notifications/grouped/hydrate.ts(203,26): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/state/queries/notifications/grouped/hydrate.ts(218,7): error TS2322: Type 'NonEmptyArray<unknown>' is not assignable to type 'NonEmptyArray<{ actor: app.bsky.actor.defs.ProfileViewBasic; post: app.bsky.feed.defs.PostView; parent?: ParentPost | undefined; }>'.
+  Type at position 0 in source is not compatible with type at position 0 in target.
+    Type 'unknown' is not assignable to type '{ actor: app.bsky.actor.defs.ProfileViewBasic; post: app.bsky.feed.defs.PostView; parent?: ParentPost | undefined; }'.
+src/state/queries/notifications/grouped/index.ts(42,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/notifications/grouped/membership.ts(2,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/notifications/grouped/moderate.ts(13,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/notifications/grouped/types.ts(3,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/notifications/settings.ts(12,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/notifications/types.ts(2,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/notifications/unread.tsx(21,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/notifications/util.ts(11,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/notifications/util.ts(33,7): error TS7006: Parameter 'notif' implicitly has an 'any' type.
+src/state/queries/nuxs/definitions.ts(33,3): error TS2344: Type '{ id: Nux.NeueTypography; data: undefined; } | { id: Nux.ExploreInterestsCard; data: undefined; } | { id: Nux.InitialVerificationAnnouncement; data: undefined; } | { id: Nux.ActivitySubscriptions; data: undefined; } | { id: Nux.AtmosphereNux; data: undefined; } | { id: Nux.AtmosphereFirstActionWelcomeDialog; data: u...' does not satisfy the constraint 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt"> & { data: Data; }'.
+  Type '{ id: Nux.NeueTypography; data: undefined; }' is not assignable to type 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt"> & { data: Data; }'.
+    Property 'expiresAt' is missing in type '{ id: Nux.NeueTypography; data: undefined; }' but required in type 'Pick<app.bsky.actor.defs.Nux, "id" | "expiresAt">'.
+src/state/queries/nuxs/types.ts(1,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/nuxs/util.ts(9,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/nuxs/util.ts(38,18): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type 'Record<Nux, ZodObject<any, UnknownKeysParam, ZodTypeAny, { [x: string]: any; }, { [x: string]: any; }> | undefined>'.
+src/state/queries/pds-detection.ts(12,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/pinned-post.ts(8,29): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/pinned-post.ts(72,20): error TS7006: Parameter 'existing' implicitly has an 'any' type.
+src/state/queries/post-feed.ts(42,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/post-interaction-settings.ts(6,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/post-liked-by.ts(10,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/post-quotes.ts(10,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/post-quotes.ts(86,32): error TS7006: Parameter 'post' implicitly has an 'any' type.
+src/state/queries/post-reposted-by.ts(10,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/post-versions.ts(7,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/post.ts(19,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/postgate/index.ts(19,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/postgate/index.ts(207,52): error TS7006: Parameter 'uri' implicitly has an 'any' type.
+src/state/queries/postgate/util.ts(4,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/preferences/index.ts(47,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/preferences/useThreadPreferences.ts(12,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/preferences/useThreadPreferences.ts(148,7): error TS2322: Type '"oldest"' is not assignable to type 'never'.
+src/state/queries/preferences/useThreadPreferences.ts(150,7): error TS2322: Type '"newest"' is not assignable to type 'never'.
+src/state/queries/preferences/useThreadPreferences.ts(152,7): error TS2322: Type '"top"' is not assignable to type 'never'.
+src/state/queries/profile-feedgens.ts(10,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/profile-feedgens.ts(41,24): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/state/queries/profile-feedgens.ts(41,27): error TS7006: Parameter 'b' implicitly has an 'any' type.
+src/state/queries/profile-feedgens.ts(57,23): error TS7006: Parameter 'list' implicitly has an 'any' type.
+src/state/queries/profile-followers.ts(10,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/profile-follows.ts(11,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/profile-lists.ts(10,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/profile-lists.ts(47,38): error TS7006: Parameter 'list' implicitly has an 'any' type.
+src/state/queries/profile.ts(44,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/profile.ts(243,39): error TS7006: Parameter 'link' implicitly has an 'any' type.
+src/state/queries/profile.ts(244,43): error TS7006: Parameter 'ref' implicitly has an 'any' type.
+src/state/queries/profile.ts(331,17): error TS7006: Parameter 'f' implicitly has an 'any' type.
+src/state/queries/profile.ts(353,48): error TS7006: Parameter 'f' implicitly has an 'any' type.
+src/state/queries/profile.ts(368,23): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/state/queries/profile.ts(369,20): error TS7006: Parameter 'a' implicitly has an 'any' type.
+src/state/queries/resolve-uri.ts(7,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/search-posts-params.ts(10,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/search-posts-v2.ts(14,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/search-posts-v2.ts(162,42): error TS7006: Parameter 'post' implicitly has an 'any' type.
+src/state/queries/service-config.ts(5,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/service.ts(4,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/starter-pack-search.ts(10,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/starter-pack-search.ts(65,46): error TS7006: Parameter 'starterPack' implicitly has an 'any' type.
+src/state/queries/starter-packs.ts(23,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/starter-packs.ts(159,9): error TS7006: Parameter 'current' implicitly has an 'any' type.
+src/state/queries/starter-packs.ts(180,9): error TS7006: Parameter 'current' implicitly has an 'any' type.
+src/state/queries/starter-packs.ts(534,58): error TS2339: Property 'record' does not exist on type 'never'.
+src/state/queries/starter-packs.ts(537,21): error TS2339: Property 'record' does not exist on type 'never'.
+src/state/queries/starter-packs.ts(539,38): error TS2339: Property 'record' does not exist on type 'never'.
+src/state/queries/starter-packs.ts(549,24): error TS2339: Property 'record' does not exist on type 'never'.
+src/state/queries/starter-packs.ts(552,25): error TS2339: Property 'record' does not exist on type 'never'.
+src/state/queries/starter-packs.ts(556,7): error TS2698: Spread types may only be created from object types.
+src/state/queries/suggested-follows.ts(12,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/suggested-follows.ts(44,9): error TS7006: Parameter 'profile' implicitly has an 'any' type.
+src/state/queries/suggested-follows.ts(77,15): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/state/queries/suggested-follows.ts(87,42): error TS7006: Parameter 'profile' implicitly has an 'any' type.
+src/state/queries/threadgate/index.ts(19,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/threadgate/index.ts(317,44): error TS7006: Parameter 'uri' implicitly has an 'any' type.
+src/state/queries/threadgate/util.ts(4,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/threadgate/util.ts(46,10): error TS7006: Parameter 'allow' implicitly has an 'any' type.
+src/state/queries/threadgate/util.ts(59,13): error TS7006: Parameter 'n' implicitly has an 'any' type.
+src/state/queries/trending/useGetSuggestedFeedsQuery.ts(11,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/trending/useGetSuggestedFeedsQuery.ts(46,36): error TS7006: Parameter 'feed' implicitly has an 'any' type.
+src/state/queries/trending/useGetSuggestedFeedsQuery.ts(46,42): error TS7006: Parameter 'position' implicitly has an 'any' type.
+src/state/queries/trending/useGetSuggestedOnboardingUsersQuery.ts(9,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/trending/useGetSuggestedUsersForDiscoverQuery.ts(12,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/trending/useGetSuggestedUsersForExploreQuery.ts(12,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/trending/useGetSuggestedUsersForSeeMoreQuery.ts(12,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/trending/useGetTrendsQuery.ts(14,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/trending/useGetTrendsQuery.ts(40,19): error TS7006: Parameter 'trend' implicitly has an 'any' type.
+src/state/queries/useOnboardingSuggestedStarterPacksQuery.ts(11,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/usePostThread/index.ts(35,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/usePostThread/index.ts(91,46): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/state/queries/usePostThread/queryCache.ts(39,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/usePostThread/queryCache.ts(63,9): error TS7006: Parameter 'data' implicitly has an 'any' type.
+src/state/queries/usePostThread/queryCache.ts(79,9): error TS7006: Parameter 'data' implicitly has an 'any' type.
+src/state/queries/usePostThread/queryCache.ts(184,9): error TS7006: Parameter 'queryData' implicitly has an 'any' type.
+src/state/queries/usePostThread/queryCache.ts(392,9): error TS7006: Parameter 'data' implicitly has an 'any' type.
+src/state/queries/usePostThread/traversal.ts(17,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/usePostThread/types.ts(3,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/usePostThread/utils.ts(8,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/usePostThread/views.ts(12,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/useSuggestedStarterPacksQuery.ts(11,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/util.ts(9,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/verification/useUpdateProfileVerificationCache.ts(7,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/verification/useVerificationCreateMutation.tsx(8,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/verification/useVerificationCreateMutation.tsx(38,53): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/state/queries/verification/useVerificationsRemoveMutation.tsx(8,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/queries/verification/useVerificationsRemoveMutation.tsx(46,55): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/state/session/create-account.ts(24,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/session/index.tsx(20,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/session/moderation.ts(6,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/shell/composer/index.tsx(24,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/state/threadgate-hidden-replies.tsx(3,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/types/bsky/post.ts(3,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/types/bsky/profile.ts(1,35): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/types/bsky/starterPack.ts(1,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/auth/LoggedOut.tsx(26,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/composer/Composer.tsx(147,25): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/composer/Composer.tsx(1160,35): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/view/com/composer/ComposerReplyTo.tsx(16,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/composer/ComposerReplyTo.tsx(66,44): error TS2339: Property 'items' does not exist on type 'never'.
+src/view/com/composer/ComposerReplyTo.tsx(67,28): error TS2339: Property 'items' does not exist on type 'never'.
+src/view/com/composer/ComposerReplyTo.tsx(70,57): error TS2339: Property 'media' does not exist on type 'never'.
+src/view/com/composer/ComposerReplyTo.tsx(72,25): error TS2339: Property 'media' does not exist on type 'never'.
+src/view/com/composer/ComposerReplyTo.tsx(73,30): error TS2339: Property 'media' does not exist on type 'never'.
+src/view/com/composer/ComposerReplyTo.tsx(75,65): error TS2339: Property 'media' does not exist on type 'never'.
+src/view/com/composer/ComposerReplyTo.tsx(77,46): error TS2339: Property 'media' does not exist on type 'never'.
+src/view/com/composer/ComposerReplyTo.tsx(78,30): error TS2339: Property 'media' does not exist on type 'never'.
+src/view/com/composer/ComposerReplyTo.tsx(169,13): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/view/com/composer/ComposerReplyTo.tsx(171,10): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/view/com/composer/drafts/state/api.ts(26,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/composer/drafts/state/api.ts(359,59): error TS7006: Parameter 'post' implicitly has an 'any' type.
+src/view/com/composer/drafts/state/api.ts(359,65): error TS7006: Parameter 'index' implicitly has an 'any' type.
+src/view/com/composer/drafts/state/api.ts(506,28): error TS7006: Parameter 'post' implicitly has an 'any' type.
+src/view/com/composer/drafts/state/api.ts(506,34): error TS7006: Parameter 'index' implicitly has an 'any' type.
+src/view/com/composer/drafts/state/api.ts(529,62): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/view/com/composer/drafts/state/api.ts(600,33): error TS7006: Parameter 'c' implicitly has an 'any' type.
+src/view/com/composer/drafts/state/api.ts(657,10): error TS7006: Parameter 'rule' implicitly has an 'any' type.
+src/view/com/composer/drafts/state/api.ts(677,14): error TS7006: Parameter 's' implicitly has an 'any' type.
+src/view/com/composer/drafts/state/queries.ts(15,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/composer/drafts/state/queries.ts(40,33): error TS7006: Parameter 'view' implicitly has an 'any' type.
+src/view/com/composer/drafts/state/queries.ts(228,13): error TS7006: Parameter 'view' implicitly has an 'any' type.
+src/view/com/composer/drafts/state/schema.ts(1,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/composer/state/composer.ts(27,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/composer/state/composer.ts(684,39): error TS2339: Property 'uri' does not exist on type 'Unknown$TypedObject | { $type: "app.bsky.richtext.facet#mention"; did: `did:${string}:${string}`; } | { $type: "app.bsky.richtext.facet#link"; uri: `${string}:${string}`; } | { ...; }'.
+  Property 'uri' does not exist on type 'Unknown$TypedObject'.
+src/view/com/composer/state/composer.ts(685,44): error TS2339: Property 'uri' does not exist on type 'Unknown$TypedObject | { $type: "app.bsky.richtext.facet#mention"; did: `did:${string}:${string}`; } | { $type: "app.bsky.richtext.facet#link"; uri: `${string}:${string}`; } | { ...; }'.
+  Property 'uri' does not exist on type 'Unknown$TypedObject'.
+src/view/com/composer/state/composer.ts(687,43): error TS2339: Property 'uri' does not exist on type 'Unknown$TypedObject | { $type: "app.bsky.richtext.facet#mention"; did: `did:${string}:${string}`; } | { $type: "app.bsky.richtext.facet#link"; uri: `${string}:${string}`; } | { ...; }'.
+  Property 'uri' does not exist on type 'Unknown$TypedObject'.
+src/view/com/composer/state/video.ts(17,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/composer/text-input/TextInput.web.tsx(43,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/composer/text-input/TextInput.web.tsx(281,46): error TS2339: Property 'uri' does not exist on type 'Unknown$TypedObject | { $type: "app.bsky.richtext.facet#mention"; did: `did:${string}:${string}`; } | { $type: "app.bsky.richtext.facet#link"; uri: `${string}:${string}`; } | { ...; }'.
+  Property 'uri' does not exist on type 'Unknown$TypedObject'.
+src/view/com/composer/text-input/text-input-util.ts(3,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/composer/text-input/web/Autocomplete.tsx(18,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/composer/threadgate/ThreadgateBtn.tsx(27,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/feeds/FeedPage.tsx(44,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/feeds/FeedSourceCard.tsx(21,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/lists/ListMembers.tsx(28,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/lists/ListMembers.tsx(108,31): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/view/com/lists/MyLists.tsx(23,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/post-thread/PostLikedBy.tsx(13,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/post-thread/PostQuotes.tsx(19,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/post-thread/PostQuotes.tsx(89,24): error TS7006: Parameter 'post' implicitly has an 'any' type.
+src/view/com/post-thread/PostRepostedBy.tsx(13,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/post/Post.tsx(38,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/posts/PostFeed.tsx(78,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/posts/PostFeed.tsx(1073,39): error TS7006: Parameter 'item' implicitly has an 'any' type.
+src/view/com/posts/PostFeedErrorMessage.tsx(18,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/posts/PostFeedItem.tsx(60,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/posts/PostFeedReason.tsx(17,19): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/profile/ProfileFollowers.tsx(21,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/profile/ProfileFollows.tsx(18,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/profile/ProfileMenu.tsx(69,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/profile/ProfileMenu.tsx(115,30): error TS7006: Parameter 'label' implicitly has an 'any' type.
+src/view/com/profile/ProfileMenu.tsx(281,49): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/view/com/profile/ProfileSubpageHeader.tsx(20,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/util/PostMeta.tsx(24,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/com/util/UserInfoText.tsx(11,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/screens/DebugMod/GroupedNotifications.tsx(16,34): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/screens/DebugMod/index.tsx(49,34): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/screens/DebugMod/index.tsx(137,5): error TS2578: Unused '@ts-expect-error' directive.
+src/view/screens/DebugMod/index.tsx(608,40): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/view/screens/DebugMod/index.tsx(644,40): error TS7006: Parameter 'v' implicitly has an 'any' type.
+src/view/screens/DebugMod/index.tsx(876,11): error TS2578: Unused '@ts-expect-error' directive.
+src/view/screens/DebugMod/index.tsx(879,11): error TS2578: Unused '@ts-expect-error' directive.
+src/view/screens/DebugMod/mock.ts(3,34): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/screens/Feeds.tsx(48,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/screens/Feeds.tsx(314,35): error TS7006: Parameter 'feed' implicitly has an 'any' type.
+src/view/screens/Feeds.tsx(338,34): error TS7006: Parameter 'feed' implicitly has an 'any' type.
+src/view/screens/ModerationBlockedAccounts.tsx(18,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/screens/ModerationMutedAccounts.tsx(18,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/screens/Profile.tsx(55,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/shell/desktop/LeftNav.tsx(113,24): error TS2307: Cannot find module '#/lexicons' or its corresponding type declarations.
+src/view/shell/desktop/LeftNav.tsx(149,34): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/view/shell/desktop/LeftNav.tsx(154,31): error TS7006: Parameter 'p' implicitly has an 'any' type.
+src/view/shell/desktop/SidebarTrendingTopics.tsx(162,34): error TS2339: Property 'displayName' does not exist on type '{ link: string; }'.
+src/view/shell/desktop/SidebarTrendingTopics.tsx(162,55): error TS2339: Property 'topic' does not exist on type '{ link: string; }'.

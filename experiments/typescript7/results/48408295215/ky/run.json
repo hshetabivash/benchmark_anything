@@ -1,0 +1,59 @@
+{
+  "project": "ky",
+  "spec": {
+    "size": "small",
+    "repo": "https://github.com/sindresorhus/ky",
+    "commit": "253f2974a1c8e61f885a62206471e4e3972518b5",
+    "check": [
+      "-p",
+      "tsconfig.json",
+      "--noEmit"
+    ],
+    "note": "no lockfile: dependencies resolve at install time and are recorded"
+  },
+  "versions": {
+    "ts7": "Version 6.0.3",
+    "ts6": "Version 6.0.3",
+    "node": "v22.23.5"
+  },
+  "install_command": [
+    "npm",
+    "install",
+    "--ignore-scripts",
+    "--no-audit",
+    "--no-fund"
+  ],
+  "install_s": 19.1,
+  "program_files": 129,
+  "project_files": 31,
+  "edit_file": "/tmp/ts7bench/ky/repo/source/errors/TimeoutError.ts",
+  "diagnostics": {
+    "ts6": {
+      "exit_code": 0,
+      "errors": 0
+    },
+    "ts7": {
+      "exit_code": 0,
+      "errors": 0
+    }
+  },
+  "dependencies_installed": true,
+  "reps": 5,
+  "scenario_reps": 3,
+  "cores": [
+    1,
+    2,
+    4
+  ],
+  "machine": {
+    "cpus": 4,
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "mem_kib": 16366596,
+    "runner": "GitHub Actions 1000000427",
+    "runner_os": "ubuntu26"
+  },
+  "utc": "2026-12-09T21:23:55.301791+00:00",
+  "seed": 42,
+  "benchmark_commit": "67c3d91bcb7f76e183bf8f43095aea6504519d83"
+}

@@ -1,0 +1,13 @@
+packages/playwright-core/src/server/bidi/bidiBrowser.ts(26,42): error TS2307: Cannot find module '../../generated/bidiInsertTextSource' or its corresponding type declarations.
+packages/playwright-core/src/server/browserContext.ts(35,35): error TS2307: Cannot find module '../generated/storageScriptSource' or its corresponding type declarations.
+packages/playwright-core/src/server/clock.ts(17,33): error TS2307: Cannot find module '../generated/clockSource' or its corresponding type declarations.
+packages/playwright-core/src/server/coverageRecorder.ts(18,36): error TS2307: Cannot find module '../generated/coverageScriptSource' or its corresponding type declarations.
+packages/playwright-core/src/server/credentials.ts(19,36): error TS2307: Cannot find module '../generated/webAuthnSource' or its corresponding type declarations.
+packages/playwright-core/src/server/dispatchers/webSocketRouteDispatcher.ts(22,41): error TS2307: Cannot find module '../../generated/webSocketMockSource' or its corresponding type declarations.
+packages/playwright-core/src/server/dom.ts(25,42): error TS2307: Cannot find module '../generated/injectedScriptSource' or its corresponding type declarations.
+packages/playwright-core/src/server/javascript.ts(21,41): error TS2307: Cannot find module '../generated/utilityScriptSource' or its corresponding type declarations.
+packages/playwright-core/src/server/page.ts(40,46): error TS2307: Cannot find module '../generated/bindingsControllerSource' or its corresponding type declarations.
+packages/playwright-core/src/server/recorder.ts(30,36): error TS2307: Cannot find module './../generated/pollingRecorderSource' or its corresponding type declarations.
+packages/playwright-core/src/server/webkit/webview/wvPage.ts(32,40): error TS2307: Cannot find module '../../../generated/webViewInputSource' or its corresponding type declarations.
+packages/playwright-core/src/server/webkit/webview/wvPage.ts(33,41): error TS2307: Cannot find module '../../../generated/webViewDialogSource' or its corresponding type declarations.
+packages/playwright-core/src/server/webmcp.ts(17,34): error TS2307: Cannot find module '../generated/webMCPSource' or its corresponding type declarations.

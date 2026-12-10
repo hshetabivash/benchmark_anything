@@ -1,0 +1,59 @@
+{
+  "project": "playwright",
+  "spec": {
+    "size": "medium",
+    "repo": "https://github.com/microsoft/playwright",
+    "commit": "ed3aadffe09393dc4b8d271429f0e2628d508721",
+    "check": [
+      "-p",
+      "tsconfig.json",
+      "--noEmit"
+    ],
+    "in_microsoft_table": true
+  },
+  "versions": {
+    "ts7": "Version 6.0.3",
+    "ts6": "Version 6.0.3",
+    "node": "v22.23.5"
+  },
+  "install_command": [
+    "npm",
+    "ci",
+    "--ignore-scripts",
+    "--no-audit",
+    "--no-fund"
+  ],
+  "install_s": 8.2,
+  "program_files": 1535,
+  "project_files": 715,
+  "edit_file": "/tmp/ts7bench/playwright/repo/packages/playwright-core/src/server/clock.ts",
+  "diagnostics": {
+    "ts6": {
+      "exit_code": 2,
+      "errors": 13
+    },
+    "ts7": {
+      "exit_code": 2,
+      "errors": 13
+    }
+  },
+  "dependencies_installed": true,
+  "reps": 5,
+  "scenario_reps": 3,
+  "cores": [
+    1,
+    2,
+    4
+  ],
+  "machine": {
+    "cpus": 4,
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "mem_kib": 16365616,
+    "runner": "GitHub Actions 1000000428",
+    "runner_os": "ubuntu26"
+  },
+  "utc": "2026-12-09T21:35:33.197567+00:00",
+  "seed": 42,
+  "benchmark_commit": "67c3d91bcb7f76e183bf8f43095aea6504519d83"
+}
