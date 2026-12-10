@@ -1,0 +1,87 @@
+{
+  "project": "bluesky",
+  "status": "complete",
+  "spec": {
+    "size": "medium",
+    "repo": "https://github.com/bluesky-social/social-app",
+    "commit": "3bbd509d9d98e0982c41f23ddd0e786272c002c6",
+    "check": [
+      "-p",
+      "tsconfig.check.web.json",
+      "--noEmit"
+    ],
+    "in_microsoft_table": true,
+    "prep": [
+      [
+        "pnpm",
+        "lexicons:generate"
+      ],
+      [
+        "pnpm",
+        "intl:compile"
+      ]
+    ],
+    "note": "postinstall generates lexicons and compiled translations; prep runs those two steps",
+    "allowed_errors": 0
+  },
+  "versions": {
+    "ts7": "Version 7.0.2",
+    "ts6": "Version 6.0.3",
+    "node": "v24.22.3"
+  },
+  "install_command": [
+    "pnpm",
+    "install",
+    "--frozen-lockfile",
+    "--ignore-scripts"
+  ],
+  "install_s": 15.9,
+  "prep": [
+    {
+      "command": "pnpm lexicons:generate",
+      "exit_code": 0,
+      "seconds": 9.6
+    },
+    {
+      "command": "pnpm intl:compile",
+      "exit_code": 0,
+      "seconds": 3.2
+    }
+  ],
+  "program_files": 5575,
+  "project_files": 2611,
+  "edit_file": "/tmp/ts7bench/bluesky/repo/src/components/Gallery/useKeyboardHandlers.web.ts",
+  "dependencies_installed": true,
+  "reps": 5,
+  "scenario_reps": 3,
+  "cores": [
+    1,
+    2,
+    4
+  ],
+  "machine": {
+    "cpus": 4,
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "mem_kib": 16366632,
+    "runner": "GitHub Actions 1000000434",
+    "runner_os": "ubuntu26"
+  },
+  "seed": 42,
+  "benchmark_commit": "74512a13423594b7c48652ca1175b17963523b95",
+  "diagnostics": {
+    "ts6": {
+      "exit_code": 0,
+      "errors": 0,
+      "wall_s": 25.72
+    },
+    "ts7": {
+      "exit_code": 0,
+      "errors": 0,
+      "wall_s": 7.88
+    }
+  },
+  "check_complete": true,
+  "same_errors": true,
+  "utc": "2026-12-10T01:23:42.352287+00:00"
+}

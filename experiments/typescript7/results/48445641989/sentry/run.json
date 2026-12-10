@@ -1,0 +1,81 @@
+{
+  "project": "sentry",
+  "status": "complete",
+  "spec": {
+    "size": "very large",
+    "repo": "https://github.com/getsentry/sentry",
+    "commit": "20ee36faea1c4c52536e879fe26817d111c69079",
+    "check": [
+      "-p",
+      "tsconfig.json",
+      "--noEmit"
+    ],
+    "in_microsoft_table": true,
+    "prep": [
+      [
+        "{ts6}",
+        "-b",
+        "static/packages/icons",
+        "static/packages/scraps/tsconfig.test.json",
+        "static/packages/search-syntax"
+      ]
+    ],
+    "note": "the app consumes its referenced packages as declarations; prep builds them once, then both compilers check the app",
+    "allowed_errors": 0
+  },
+  "versions": {
+    "ts7": "Version 7.0.2",
+    "ts6": "Version 6.0.3",
+    "node": "v24.22.3"
+  },
+  "install_command": [
+    "pnpm",
+    "install",
+    "--frozen-lockfile",
+    "--ignore-scripts"
+  ],
+  "install_s": 7.0,
+  "prep": [
+    {
+      "command": "{ts6} -b static/packages/icons static/packages/scraps/tsconfig.test.json static/packages/search-syntax",
+      "exit_code": 2,
+      "seconds": 11.9
+    }
+  ],
+  "program_files": 14276,
+  "project_files": 10136,
+  "edit_file": "/tmp/ts7bench/sentry/repo/static/app/components/profiling/flamegraph/flamegraphLayout.tsx",
+  "dependencies_installed": true,
+  "reps": 5,
+  "scenario_reps": 3,
+  "cores": [
+    1,
+    2,
+    4
+  ],
+  "machine": {
+    "cpus": 4,
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "mem_kib": 16366632,
+    "runner": "GitHub Actions 1000000436",
+    "runner_os": "ubuntu26"
+  },
+  "seed": 42,
+  "benchmark_commit": "74512a13423594b7c48652ca1175b17963523b95",
+  "diagnostics": {
+    "ts6": {
+      "exit_code": 2,
+      "errors": 3,
+      "wall_s": 108.88
+    },
+    "ts7": {
+      "exit_code": 1,
+      "errors": 2,
+      "wall_s": 27.39
+    }
+  },
+  "check_complete": false,
+  "same_errors": false,
+  "utc": "2026-12-10T02:08:45.485232+00:00"
+}

@@ -1,0 +1,343 @@
+{
+  "microsoft_claim": [
+    8,
+    12
+  ],
+  "microsoft_memory_change": [
+    -0.26,
+    -0.06
+  ],
+  "projects": {
+    "bluesky": {
+      "status": "complete",
+      "files": 5575,
+      "project_files": 2611,
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "cpus": 4,
+      "versions": {
+        "ts7": "Version 7.0.2",
+        "ts6": "Version 6.0.3",
+        "node": "v24.22.3"
+      },
+      "errors": {
+        "ts6": 0,
+        "ts7": 0
+      },
+      "full": {
+        "runs": 5,
+        "ts6": 25.7717,
+        "ts7": 7.3906,
+        "ts6_mib": 1978.8,
+        "ts7_mib": 2123.4,
+        "ts6_cpu": 40.714,
+        "ts7_cpu": 27.864,
+        "speedup": 3.487091711092469,
+        "memory_change": 0.07307459066100663
+      },
+      "cores": {
+        "1": {
+          "ts6": 35.0123,
+          "ts7": 17.0634,
+          "ts7_single": 12.4141,
+          "speedup": 2.051894698594653,
+          "speedup_single": 2.8203655520738518,
+          "rewrite": 2.8203655520738518,
+          "threads": 0.7275279252669455
+        },
+        "2": {
+          "ts6": 30.7903,
+          "ts7": 14.9668,
+          "ts7_single": 10.692,
+          "speedup": 2.0572400245877542,
+          "speedup_single": 2.879751215862327,
+          "rewrite": 2.879751215862327,
+          "threads": 0.7143811636421947
+        },
+        "4": {
+          "ts6": 26.1987,
+          "ts7": 7.3858,
+          "ts7_single": 9.6763,
+          "speedup": 3.5471715995559046,
+          "speedup_single": 2.707512168907537,
+          "rewrite": 2.707512168907537,
+          "threads": 1.3101221262422487
+        }
+      },
+      "incremental": {
+        "incr_first": {
+          "ts6": 26.4301,
+          "ts7": 8.4058,
+          "speedup": 3.1442694330105407,
+          "ts6_mib": 2027.4,
+          "ts7_mib": 2103.7
+        },
+        "incr_nochange": {
+          "ts6": 4.7935,
+          "ts7": 1.3476,
+          "speedup": 3.557064410804393,
+          "ts6_mib": 950.0,
+          "ts7_mib": 592.4
+        },
+        "incr_edit": {
+          "ts6": 26.2218,
+          "ts7": 7.9409,
+          "speedup": 3.3021194071201,
+          "ts6_mib": 2195.8,
+          "ts7_mib": 2137.5
+        }
+      },
+      "microsoft": {
+        "ts6": 24.3,
+        "ts7": 2.8,
+        "speedup": 8.678571428571429
+      }
+    },
+    "ky": {
+      "status": "complete",
+      "files": 129,
+      "project_files": 31,
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cpus": 4,
+      "versions": {
+        "ts7": "Version 7.0.2",
+        "ts6": "Version 6.0.3",
+        "node": "v24.22.3"
+      },
+      "errors": {
+        "ts6": 0,
+        "ts7": 0
+      },
+      "full": {
+        "runs": 5,
+        "ts6": 0.6304,
+        "ts7": 0.0952,
+        "ts6_mib": 220.9,
+        "ts7_mib": 65.0,
+        "ts6_cpu": 1.329,
+        "ts7_cpu": 0.176,
+        "speedup": 6.621848739495797,
+        "memory_change": -0.7057492077863287
+      },
+      "cores": {
+        "1": {
+          "ts6": 1.0966,
+          "ts7": 0.1359,
+          "ts7_single": 0.126,
+          "speedup": 8.0691685062546,
+          "speedup_single": 8.703174603174602,
+          "rewrite": 8.703174603174602,
+          "threads": 0.9271523178807948
+        },
+        "2": {
+          "ts6": 0.8442,
+          "ts7": 0.1241,
+          "ts7_single": 0.1201,
+          "speedup": 6.802578565672844,
+          "speedup_single": 7.029142381348875,
+          "rewrite": 7.029142381348875,
+          "threads": 0.967767929089444
+        },
+        "4": {
+          "ts6": 0.6226,
+          "ts7": 0.1197,
+          "ts7_single": 0.1232,
+          "speedup": 5.201336675020886,
+          "speedup_single": 5.053571428571429,
+          "rewrite": 5.053571428571429,
+          "threads": 1.0292397660818713
+        }
+      },
+      "incremental": {
+        "incr_first": {
+          "ts6": 0.6275,
+          "ts7": 0.0957,
+          "speedup": 6.556948798328109,
+          "ts6_mib": 226.5,
+          "ts7_mib": 63.5
+        },
+        "incr_nochange": {
+          "ts6": 0.3082,
+          "ts7": 0.0671,
+          "speedup": 4.593144560357675,
+          "ts6_mib": 155.9,
+          "ts7_mib": 50.1
+        },
+        "incr_edit": {
+          "ts6": 0.6248,
+          "ts7": 0.1004,
+          "speedup": 6.223107569721115,
+          "ts6_mib": 226.0,
+          "ts7_mib": 62.8
+        }
+      }
+    },
+    "playwright": {
+      "status": "complete",
+      "files": 1548,
+      "project_files": 728,
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "cpus": 4,
+      "versions": {
+        "ts7": "Version 7.0.2",
+        "ts6": "Version 6.0.3",
+        "node": "v24.22.3"
+      },
+      "errors": {
+        "ts6": 0,
+        "ts7": 0
+      },
+      "full": {
+        "runs": 5,
+        "ts6": 9.7533,
+        "ts7": 2.3249,
+        "ts6_mib": 1308.4,
+        "ts7_mib": 1126.5,
+        "ts6_cpu": 18.792,
+        "ts7_cpu": 8.471,
+        "speedup": 4.195148178416276,
+        "memory_change": -0.13902476306939782
+      },
+      "cores": {
+        "1": {
+          "ts6": 16.0166,
+          "ts7": 5.1328,
+          "ts7_single": 3.5596,
+          "speedup": 3.1204410847880304,
+          "speedup_single": 4.499550511293403,
+          "rewrite": 4.499550511293403,
+          "threads": 0.6935006234413966
+        },
+        "2": {
+          "ts6": 10.1948,
+          "ts7": 2.9315,
+          "ts7_single": 3.002,
+          "speedup": 3.477673545966229,
+          "speedup_single": 3.396002664890074,
+          "rewrite": 3.396002664890074,
+          "threads": 1.024049121610097
+        },
+        "4": {
+          "ts6": 9.7656,
+          "ts7": 2.2581,
+          "ts7_single": 2.7966,
+          "speedup": 4.324697754749567,
+          "speedup_single": 3.4919545161982404,
+          "rewrite": 3.4919545161982404,
+          "threads": 1.238474823967052
+        }
+      },
+      "incremental": {
+        "incr_first": {
+          "ts6": 9.872,
+          "ts7": 2.3434,
+          "speedup": 4.212682427242468,
+          "ts6_mib": 1301.6,
+          "ts7_mib": 1162.4
+        },
+        "incr_nochange": {
+          "ts6": 2.2142,
+          "ts7": 0.4853,
+          "speedup": 4.562538635895322,
+          "ts6_mib": 728.3,
+          "ts7_mib": 391.8
+        },
+        "incr_edit": {
+          "ts6": 9.9218,
+          "ts7": 2.3934,
+          "speedup": 4.145483412718308,
+          "ts6_mib": 1304.1,
+          "ts7_mib": 1187.9
+        }
+      },
+      "microsoft": {
+        "ts6": 12.8,
+        "ts7": 1.47,
+        "speedup": 8.70748299319728
+      }
+    },
+    "sentry": {
+      "status": "complete",
+      "files": 14276,
+      "project_files": 10136,
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "cpus": 4,
+      "versions": {
+        "ts7": "Version 7.0.2",
+        "ts6": "Version 6.0.3",
+        "node": "v24.22.3"
+      },
+      "errors": {
+        "ts6": 3,
+        "ts7": 2
+      },
+      "full": {
+        "runs": 5,
+        "ts6": 114.5743,
+        "ts7": 27.7397,
+        "ts6_mib": 6318.6,
+        "ts7_mib": 8551.1,
+        "ts6_cpu": 145.23,
+        "ts7_cpu": 101.87,
+        "speedup": 4.130336665501069,
+        "memory_change": 0.3533219384040769
+      },
+      "cores": {
+        "1": {
+          "ts6": 135.5531,
+          "ts7": 69.7811,
+          "ts7_single": 46.0085,
+          "speedup": 1.9425474806215437,
+          "speedup_single": 2.9462621037417,
+          "rewrite": 2.9462621037417,
+          "threads": 0.659326092595273
+        },
+        "2": {
+          "ts6": 122.125,
+          "ts7": 49.6851,
+          "ts7_single": 39.4401,
+          "speedup": 2.4579803603092274,
+          "speedup_single": 3.0964678081445025,
+          "rewrite": 3.0964678081445025,
+          "threads": 0.7938013609713979
+        },
+        "4": {
+          "ts6": 113.0671,
+          "ts7": 25.6561,
+          "ts7_single": 35.9247,
+          "speedup": 4.407026009409068,
+          "speedup_single": 3.1473359554846665,
+          "rewrite": 3.1473359554846665,
+          "threads": 1.4002400988458887
+        }
+      },
+      "incremental": {
+        "incr_first": {
+          "ts6": 110.8044,
+          "ts7": 27.3543,
+          "speedup": 4.050712319452518,
+          "ts6_mib": 6603.5,
+          "ts7_mib": 8347.2
+        },
+        "incr_nochange": {
+          "ts6": 11.286,
+          "ts7": 3.8137,
+          "speedup": 2.959330833573695,
+          "ts6_mib": 2747.7,
+          "ts7_mib": 2036.8
+        },
+        "incr_edit": {
+          "ts6": 111.9433,
+          "ts7": 29.7304,
+          "speedup": 3.765280655490676,
+          "ts6_mib": 7040.9,
+          "ts7_mib": 8797.6
+        }
+      },
+      "microsoft": {
+        "ts6": 139.8,
+        "ts7": 15.7,
+        "speedup": 8.904458598726116
+      }
+    }
+  }
+}
