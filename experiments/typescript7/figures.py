@@ -58,10 +58,10 @@ PREAMBLE = r"""\documentclass[border=0pt]{standalone}
   \draw[muted, line width=0.6pt, fill=bg] (0,0) -- (0,0.22) -- (0.11,0.22) -- (0.16,0.17) -- (0.16,0) -- cycle;
 \end{scope}}
 \newcommand\cpuchip[2]{\begin{scope}[shift={(#1,#2)}]
-  \draw[accent, line width=1.1pt, rounded corners=1pt] (-0.14,-0.14) rectangle (0.14,0.14);
-  \fill[accent] (-0.06,-0.06) rectangle (0.06,0.06);
-  \foreach \i in {-0.07,0,0.07} {\draw[accent, line width=0.8pt] (\i,0.14) -- (\i,0.21); \draw[accent, line width=0.8pt] (\i,-0.14) -- (\i,-0.21);
-    \draw[accent, line width=0.8pt] (0.14,\i) -- (0.21,\i); \draw[accent, line width=0.8pt] (-0.14,\i) -- (-0.21,\i);}
+  \draw[ts, line width=1.1pt, rounded corners=1pt] (-0.14,-0.14) rectangle (0.14,0.14);
+  \fill[ts] (-0.06,-0.06) rectangle (0.06,0.06);
+  \foreach \i in {-0.07,0,0.07} {\draw[ts, line width=0.8pt] (\i,0.14) -- (\i,0.21); \draw[ts, line width=0.8pt] (\i,-0.14) -- (\i,-0.21);
+    \draw[ts, line width=0.8pt] (0.14,\i) -- (0.21,\i); \draw[ts, line width=0.8pt] (-0.14,\i) -- (-0.21,\i);}
 \end{scope}}
 \newcommand\threads[2]{\begin{scope}[shift={(#1,#2)}]
   \foreach \y in {-0.12,0,0.12} \draw[thr, line width=1.3pt, line cap=round, -{Latex[length=1.1mm]}] (-0.2,\y) -- (0.2,\y);
@@ -73,7 +73,7 @@ FRAME_TOP = r"""\begin{document}
 \useasboundingbox (0,0) rectangle (16,9);
 \fill[bg] (0,0) rectangle (16,9);
 \fill[accent] (0.8,8.21) rectangle (0.94,8.55);
-\node[anchor=west, text=accent, font=\fontsize{11}{13}\selectfont\bfseries] at (1.1,8.38) {BENCHMARK ANYTHING \textperiodcentered{} %(kicker)s};
+\node[anchor=west, text=accent, font=\fontsize{11}{13}\selectfont\bfseries] at (1.1,8.38) {%(kicker)s};
 \node[anchor=north west, inner sep=0, text=fg, font=\fontsize{22}{26}\selectfont\bfseries] at (0.8,7.96) {%(headline)s};
 \node[anchor=north west, inner sep=0, text=muted, font=\fontsize{10.5}{13}\selectfont] at (0.8,7.12) {%(subtitle)s};
 """
@@ -153,14 +153,19 @@ def claim_vs_measured(s):
         sign = "+" if c > 0 else "\\textminus{}"
         anchor, dx = ("west", 0.12) if c > 0 else ("east", -0.12)
         b.append(rf"\node[inner sep=0, anchor={anchor}, text={colour}, font=\fontsize{{11}}{{13}}\selectfont\bfseries] at ({mx + c * scale + dx:.3f},{y:.2f}) {{{sign}{abs(round(c * 100))}\%}};")
-    errors = p["sentry"]["errors"] if "sentry" in p else None
+    # legend: what each colour means
+    b.append(r"\fill[ts] (0.95,1.2) circle (0.12);")
+    b.append(r"\node[rowname, font=\fontsize{9.5}{11}\selectfont\bfseries, text=ts] at (1.17,1.2) {TypeScript 7, measured here};")
+    b.append(r"\draw[claimtext, line width=1.4pt, fill=bg] (6.75,1.2) circle (0.11);")
+    b.append(r"\node[rowname, font=\fontsize{9.5}{11}\selectfont\bfseries, text=claimtext] at (6.97,1.2) {Microsoft's own table};")
+    b.append(rf"\node[rowname, anchor=east, font=\fontsize{{9.5}}{{11}}\selectfont\bfseries, text=good] at ({mx - 0.15:.3f},1.2) {{less memory}};")
+    b.append(rf"\node[rowname, font=\fontsize{{9.5}}{{11}}\selectfont\bfseries, text=bad] at ({mx + 0.15:.3f},1.2) {{more memory}};")
     head = f"TypeScript 7 promised 10\\texttimes . CI gets {round(sorted(ms_measured)[len(ms_measured) // 2])}\\texttimes ."
     info = dict(
         kicker="TYPESCRIPT 7",
         headline=head,
         subtitle=r"\texttt{tsc -{}-noEmit} on real projects \textperiodcentered{} 4-core machine \textperiodcentered{} median of 5 paired runs",
-        note=(r"Filled: this run \textperiodcentered{} open: Microsoft's table, machine not stated \textperiodcentered{} same errors from both compilers"
-              + (f" (Sentry {errors['ts6']} vs {errors['ts7']})" if errors else "")),
+        note="",
     )
     alt = ("Two-panel chart. Left: type-check speed-up of TypeScript 7.0.2 over TypeScript 6.0.3 on a 4-core machine, "
            "median of 5 paired runs, against Microsoft's claimed 8 to 12 times. "
@@ -188,10 +193,10 @@ def rewrite_vs_threads(s, cores=4):
         b.append(rf"\node[tick, anchor=north] at ({X(v):.3f},1.9) {{{v}\texttimes }};")
     # legend: title on top, what it is underneath
     b.append(r"\cpuchip{1.02}{6.22}")
-    b.append(r"\node[rowname, font=\fontsize{10}{12}\selectfont\bfseries] at (1.38,6.25) {the rewrite alone};")
+    b.append(r"\node[rowname, font=\fontsize{10}{12}\selectfont\bfseries, text=ts] at (1.38,6.25) {the rewrite alone};")
     b.append(r"\node[small] at (1.38,5.88) {TS7 with \texttt{-{}-singleThreaded}};")
     b.append(r"\threads{6.62}{6.25}")
-    b.append(r"\node[rowname, font=\fontsize{10}{12}\selectfont\bfseries] at (6.98,6.25) {its threads on top};")
+    b.append(r"\node[rowname, font=\fontsize{10}{12}\selectfont\bfseries, text=thr] at (6.98,6.25) {its threads on top};")
     b.append(r"\node[small] at (6.98,5.88) {TS7 default: 4 checkers};")
     for n, y in zip(rows, ys):
         c = p[n]["cores"][str(cores)] if str(cores) in p[n]["cores"] else p[n]["cores"][cores]
@@ -208,13 +213,15 @@ def rewrite_vs_threads(s, cores=4):
         b.append(rf"\draw[claimtext, line width=1.4pt, fill=bg] ({X(ms):.3f},{y:.2f}) circle (0.12);")
         b.append(rf"\node[inner sep=0, anchor=south, text=claimtext, font=\fontsize{{8.5}}{{10}}\selectfont\bfseries] at ({X(ms):.3f},{y + 0.2:.2f}) {{{fmt(ms)}}};")
     reps = 3
+    b.append(r"\draw[claimtext, line width=1.4pt, fill=bg] (0.95,1.2) circle (0.11);")
+    b.append(r"\node[rowname, font=\fontsize{9.5}{11}\selectfont\bfseries, text=claimtext] at (1.17,1.2) {Microsoft's own table};")
     rewrites = [p[n]["cores"][str(cores)]["rewrite"] for n in rows]
     thr = [p[n]["cores"][str(cores)]["threads"] for n in rows]
     info = dict(
         kicker="TYPESCRIPT 7",
         headline=rf"Rewrite: {statistics.median(rewrites):.0f}\texttimes . Threads: only {statistics.median(thr):.1f}\texttimes .",
-        subtitle=rf"Speed-up over TypeScript 6, split in two \textperiodcentered{{}} log scale, so the parts multiply \textperiodcentered{{}} 4-core machine",
-        note=rf"Open circles: Microsoft's table \textperiodcentered{{}} TypeScript 6 also ran on all 4 vCPUs \textperiodcentered{{}} median of {reps} runs per bar",
+        subtitle=rf"Speed-up over TS6 \textperiodcentered{{}} 4-core machine \textperiodcentered{{}} log scale: the parts multiply \textperiodcentered{{}} {reps} runs each",
+        note="",
     )
     alt = ("Bar chart on a log scale: TypeScript 7.0.2's type-check speed-up over TypeScript 6.0.3 on a 4-core machine, "
            "median of 3 runs, split into the rewrite running single-threaded and the gain from its default threads. "
