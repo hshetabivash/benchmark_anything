@@ -158,11 +158,11 @@ def claim_vs_measured(s):
     info = dict(
         kicker="TYPESCRIPT 7",
         headline=head,
-        subtitle=r"\texttt{tsc -{}-noEmit} on real projects \textperiodcentered{} 4-vCPU GitHub runner \textperiodcentered{} median of 5 paired runs",
+        subtitle=r"\texttt{tsc -{}-noEmit} on real projects \textperiodcentered{} 4-core machine \textperiodcentered{} median of 5 paired runs",
         note=(r"Filled: this run \textperiodcentered{} open: Microsoft's table, machine not stated \textperiodcentered{} same errors from both compilers"
               + (f" (Sentry {errors['ts6']} vs {errors['ts7']})" if errors else "")),
     )
-    alt = ("Two-panel chart. Left: type-check speed-up of TypeScript 7.0.2 over TypeScript 6.0.3 on a 4-vCPU GitHub runner, "
+    alt = ("Two-panel chart. Left: type-check speed-up of TypeScript 7.0.2 over TypeScript 6.0.3 on a 4-core machine, "
            "median of 5 paired runs, against Microsoft's claimed 8 to 12 times. "
            + "; ".join(f"{LABEL[n]} ({p[n]['files']} files): {p[n]['full']['speedup']:.1f}x measured"
                        + (f", {p[n]['microsoft']['speedup']:.1f}x in Microsoft's table" if 'microsoft' in p[n] else "")
@@ -213,10 +213,10 @@ def rewrite_vs_threads(s, cores=4):
     info = dict(
         kicker="TYPESCRIPT 7",
         headline=rf"Rewrite: {statistics.median(rewrites):.0f}\texttimes . Threads: only {statistics.median(thr):.1f}\texttimes .",
-        subtitle=rf"Speed-up over TypeScript 6, split in two \textperiodcentered{{}} log scale, so the parts multiply \textperiodcentered{{}} 4-vCPU runner",
+        subtitle=rf"Speed-up over TypeScript 6, split in two \textperiodcentered{{}} log scale, so the parts multiply \textperiodcentered{{}} 4-core machine",
         note=rf"Open circles: Microsoft's table \textperiodcentered{{}} TypeScript 6 also ran on all 4 vCPUs \textperiodcentered{{}} median of {reps} runs per bar",
     )
-    alt = ("Bar chart on a log scale: TypeScript 7.0.2's type-check speed-up over TypeScript 6.0.3 on a 4-vCPU GitHub runner, "
+    alt = ("Bar chart on a log scale: TypeScript 7.0.2's type-check speed-up over TypeScript 6.0.3 on a 4-core machine, "
            "median of 3 runs, split into the rewrite running single-threaded and the gain from its default threads. "
            + "; ".join(f"{LABEL[n]}: {p[n]['cores'][str(cores)]['rewrite']:.1f}x from the rewrite times "
                        f"{p[n]['cores'][str(cores)]['threads']:.1f}x from threads = {p[n]['cores'][str(cores)]['speedup']:.1f}x, "
