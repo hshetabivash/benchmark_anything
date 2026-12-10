@@ -21,7 +21,9 @@ Pinned commits are in `projects.json`. Sizes run from small (ky) to very large (
 
 ## Run it
 
-GitHub-hosted runners (4 vCPU, 16 GB), one fresh runner per project: Actions tab → **TypeScript 7 benchmark** → Run workflow. Results arrive as artifacts and on the branch `ts7-results/run-<run id>`.
+GitHub-hosted runners (4 vCPU, 16 GB), one fresh runner per project: Actions tab → **TypeScript 7 benchmark** → Run workflow. Each project pushes what it has measured so far to the branch `ts7-results/run-<run id>` after every scenario (warm-up, full check, core scaling, incremental); `status` in its `run.json` says how far it got. vscode is left out by default: TypeScript 6 ran out of memory on it at a 12 GB heap.
+
+Before any timing, the harness checks that the two compilers really are TypeScript 6 and 7, runs each project's own code generation (`prep` in `projects.json`), and records whether TypeScript 6 checked the project cleanly (`check_complete`) and whether both compilers report the same errors (`same_errors`). A check full of missing-module errors skips code, so its time isn't the project's real check time.
 
 On your own machine (more cores make the scaling curve longer):
 

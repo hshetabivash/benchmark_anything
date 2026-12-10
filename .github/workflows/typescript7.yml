@@ -1,14 +1,15 @@
 name: TypeScript 7 benchmark
 
 # Manual only: Actions tab → "TypeScript 7 benchmark" → Run workflow.
-# Each project runs on its own fresh GitHub-hosted runner; results are
-# uploaded as artifacts and pushed to the branch ts7-results/run-<run id>.
+# Each project runs on its own fresh GitHub-hosted runner and pushes its results
+# to the branch ts7-results/run-<run id> after every scenario (warm-up, full check,
+# core scaling, incremental), so finished parts can be read while the rest runs.
 on:
   workflow_dispatch:
     inputs:
       projects:
-        description: "comma-separated projects from experiments/typescript7/projects.json"
-        default: "ky,playwright"
+        description: "comma-separated projects from experiments/typescript7/projects.json (vscode needs more than 16 GB)"
+        default: "ky,playwright,bluesky,sentry"
       ts7:
         description: "npm version or range of typescript (TypeScript 7)"
         default: "7"
@@ -25,34 +26,40 @@ on:
 permissions:
   contents: write
 
+env:
+  RESULTS_BRANCH: ts7-results/run-${{ github.run_id }}
+
 jobs:
-  matrix:
+  setup:
     runs-on: ubuntu-latest
     outputs:
       projects: ${{ steps.list.outputs.projects }}
     steps:
+      - uses: actions/checkout@v4
+      - name: Create the results branch
+        run: git push origin "HEAD:refs/heads/$RESULTS_BRANCH"
       - id: list
         run: |
           python3 -c "import json,sys; print('projects=' + json.dumps([p.strip() for p in sys.argv[1].split(',') if p.strip()]))" \
             "${{ inputs.projects }}" >> "$GITHUB_OUTPUT"
 
   bench:
-    needs: matrix
+    needs: setup
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
       fail-fast: false
       max-parallel: 5
       matrix:
-        project: ${{ fromJson(needs.matrix.outputs.projects) }}
+        project: ${{ fromJson(needs.setup.outputs.projects) }}
     env:
-      # TypeScript 6 runs on Node; give it most of the runner's 16 GB so large projects don't run out of heap
+      # TypeScript 6 runs on Node; give it most of the runner's 16 GB
       NODE_OPTIONS: --max-old-space-size=12288
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
       - run: corepack enable
       - name: Machine
         run: nproc; free -m; lscpu | head -20
@@ -62,33 +69,11 @@ jobs:
             --project "${{ matrix.project }}" \
             --ts7 "${{ inputs.ts7 }}" --ts6 "${{ inputs.ts6 }}" \
             --reps "${{ inputs.reps }}" --scenario-reps "${{ inputs.scenario_reps }}" \
-            --out results
+            --out results \
+            --checkpoint-cmd "bash experiments/typescript7/publish.sh ${{ matrix.project }} $PWD/results/${{ matrix.project }} $RESULTS_BRANCH ${{ github.run_id }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ts7-${{ matrix.project }}
           path: results/
           if-no-files-found: warn
-
-  collect:
-    needs: bench
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: ts7-*
-          merge-multiple: true
-          path: downloaded
-      - name: Push results branch
-        run: |
-          dest="experiments/typescript7/results/${{ github.run_id }}"
-          mkdir -p "$dest"
-          cp -r downloaded/. "$dest/"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "ts7-results/run-${{ github.run_id }}"
-          git add "$dest"
-          git commit -m "TypeScript 7 benchmark results, run ${{ github.run_id }}"
-          git push origin "ts7-results/run-${{ github.run_id }}"

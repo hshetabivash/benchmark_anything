@@ -97,6 +97,7 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--ts6-bin", help="use this tsc6/tsc (TypeScript 6) instead of installing one")
     parser.add_argument("--ts7-bin", help="use this tsc (TypeScript 7) instead of installing one")
+    parser.add_argument("--checkpoint-cmd", help="shell command run after each scenario, once its results are written to --out")
     parser.add_argument("--skip-install", action="store_true",
                         help="don't install the project's dependencies (harness smoke test only: the check will report missing modules)")
     args = parser.parse_args()
@@ -148,42 +149,84 @@ def main():
     launcher = build_launcher(work)
     check = spec["check"]
 
+    # the project's own code generation (its install scripts were skipped)
+    prep_log = []
+    for step in spec.get("prep", []):
+        cmd = [part.replace("{ts6}", str(ts6)) for part in step]
+        t0 = datetime.now()
+        result = sh(cmd, cwd=repo, check=False)
+        prep_log.append(dict(command=" ".join(step), exit_code=result.returncode,
+                             seconds=round((datetime.now() - t0).total_seconds(), 1)))
+        if result.returncode:
+            print(result.stdout[-3000:], result.stderr[-3000:])
+
     # the files in the program, and one of the project's own files to edit
     listing = subprocess.run([str(ts6), *[a for a in check if a != "--noEmit"], "--listFilesOnly"], cwd=repo,
                              capture_output=True, text=True).stdout.split()
     own = [f for f in listing if "node_modules" not in f and f.endswith((".ts", ".tsx")) and not f.endswith(".d.ts")]
     edit_file = Path(own[len(own) // 2]) if own else None
 
+    n = os.cpu_count()
+    cores = [int(c) for c in args.cores.split(",")] if args.cores else \
+        sorted({c for c in (1, 2, 4, 8, 16, 32) if c <= n} | {n})
     rows = []
+    meta = dict(
+        project=args.project, status="started", spec=spec, versions=versions, install_command=install,
+        install_s=round(install_s, 1), prep=prep_log, program_files=len(listing), project_files=len(own),
+        edit_file=str(edit_file) if edit_file else None, dependencies_installed=not args.skip_install,
+        reps=args.reps, scenario_reps=args.scenario_reps, cores=cores,
+        machine=dict(cpus=n, platform=platform.platform(), cpu=_cpu_name(), mem_kib=_mem_kib(),
+                     runner=os.environ.get("RUNNER_NAME"), runner_os=os.environ.get("ImageOS")),
+        seed=args.seed,
+        benchmark_commit=subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
+    )
+
+    def checkpoint(status):
+        """Write everything measured so far, then hand it to --checkpoint-cmd (the workflow pushes it)."""
+        meta.update(status=status, utc=datetime.now(timezone.utc).isoformat())
+        (out / "run.json").write_text(json.dumps(meta, indent=2) + "\n")
+        if rows:
+            with (out / "runs.csv").open("w", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=list(rows[0]))
+                writer.writeheader()
+                writer.writerows(rows)
+        print(f"== checkpoint: {status}", flush=True)
+        if args.checkpoint_cmd:
+            subprocess.run(args.checkpoint_cmd, shell=True, cwd=ROOT, check=False)
+
     def record(scenario, block, compiler, cpus, result):
         wall, peak, cpu, code, errors, _ = result
-        rows.append(dict(scenario=scenario, block=block, compiler=compiler, cpus=cpus or os.cpu_count(),
+        rows.append(dict(scenario=scenario, block=block, compiler=compiler, cpus=cpus or n,
                          wall_s=round(wall, 4), peak_mib=round(peak, 1), cpu_s=round(cpu, 3),
                          exit_code=code, errors=errors))
-        print(f"{scenario:12} b{block} {compiler:10} cpus={cpus or os.cpu_count()} {wall:8.2f}s {peak:8.0f} MiB "
+        print(f"{scenario:12} b{block} {compiler:10} cpus={cpus or n} {wall:8.2f}s {peak:8.0f} MiB "
               f"errors={errors}", flush=True)
 
     # warm-up: fills the file cache and checks both compilers see the same program
-    warm = {name: timed(launcher, [*cmd, *check], repo) for name, cmd in compilers.items() if name != "ts7_single"}
-    diagnostics = {name: dict(exit_code=r[3], errors=r[4]) for name, r in warm.items()}
+    warm = {name: timed(launcher, [*compilers[name], *check], repo) for name in ("ts6", "ts7")}
+    meta["diagnostics"] = {name: dict(exit_code=r[3], errors=r[4], wall_s=round(r[0], 2)) for name, r in warm.items()}
     (out / "diagnostics-ts6.txt").write_bytes(warm["ts6"][5][-200000:])
     (out / "diagnostics-ts7.txt").write_bytes(warm["ts7"][5][-200000:])
+    # A check full of "cannot find module" errors skips the code that depends on those
+    # modules, so its time isn't the project's real check time. Flag it; don't hide it.
+    meta["check_complete"] = warm["ts6"][4] <= spec.get("allowed_errors", 0)
+    meta["same_errors"] = warm["ts6"][4] == warm["ts7"][4]
+    checkpoint("warm-up done")
 
     for block in range(1, args.reps + 1):
         names = ["ts6", "ts7"]
         order.shuffle(names)
         for name in names:
             record("full", block, name, None, timed(launcher, [*compilers[name], *check], repo))
+    checkpoint("full check done")
 
-    n = os.cpu_count()
-    cores = [int(c) for c in args.cores.split(",")] if args.cores else \
-        sorted({c for c in (1, 2, 4, 8, 16, 32) if c <= n} | {n})
     for block in range(1, args.scenario_reps + 1):
         for c in cores:
             names = list(compilers)
             order.shuffle(names)
             for name in names:
                 record("cores", block, name, c, timed(launcher, [*compilers[name], *check], repo, cpus=c))
+    checkpoint("core scaling done")
 
     if edit_file:
         path = edit_file if edit_file.is_absolute() else repo / edit_file
@@ -201,22 +244,7 @@ def main():
                     record("incr_edit", block, name, None, timed(launcher, incr, repo))
                 finally:
                     path.write_bytes(original)
-
-    with (out / "runs.csv").open("w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0]))
-        writer.writeheader()
-        writer.writerows(rows)
-    meta = dict(
-        project=args.project, spec=spec, versions=versions, install_command=install, install_s=round(install_s, 1),
-        program_files=len(listing), project_files=len(own), edit_file=str(edit_file) if edit_file else None,
-        diagnostics=diagnostics, dependencies_installed=not args.skip_install, reps=args.reps, scenario_reps=args.scenario_reps, cores=cores,
-        machine=dict(cpus=os.cpu_count(), platform=platform.platform(), cpu=_cpu_name(), mem_kib=_mem_kib(),
-                     runner=os.environ.get("RUNNER_NAME"), runner_os=os.environ.get("ImageOS")),
-        utc=datetime.now(timezone.utc).isoformat(), seed=args.seed,
-        benchmark_commit=subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
-    )
-    (out / "run.json").write_text(json.dumps(meta, indent=2) + "\n")
-    print(json.dumps(meta, indent=2))
+    checkpoint("complete")
 
 
 def _cpu_name():
