@@ -1,0 +1,14 @@
+{
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "libc": [
+    "glibc",
+    "2.39"
+  ],
+  "flags": "-std=c++20 -O2 (reading also -O0 and -O3)",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cpus": "2",
+  "mem_kib": 8216284,
+  "kernel": "6.18.44-fc-v1478",
+  "rounds": 21,
+  "commit": "55043194c53d2e21fdae2a532a4735dc1ef5289b"
+}

@@ -1,0 +1,1 @@
+Table of bars: time to fill a new vector with n ints, relative to filling a raw new int[n]. push_back: 4 KB 4.3x, 256 KB 4.4x, 4 MB 4.9x; reserve + push_back: 4 KB 3.3x, 256 KB 3.6x, 4 MB 3.4x; resize + v[i]: 4 KB 1.1x, 256 KB 1.4x, 4 MB 1.8x.

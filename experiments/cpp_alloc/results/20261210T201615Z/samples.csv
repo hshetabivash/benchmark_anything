@@ -1,0 +1,1492 @@
+build,comparison,variant,param,round,ns
+O2,reading,vector range-for,65536,1,17843.138
+O2,zeroed_buffer,malloc + memset,1048576,1,618490.550
+O2,reading,std::array,65536,1,8640.214
+O2,new_vs_malloc,malloc,1048576,1,25.793
+O2,new_vs_malloc,malloc,4096,1,31.819
+O2,zeroed_buffer,new int[n],1048576,1,333768.526
+O2,new_vs_malloc,operator new,16,1,10.556
+O2,new_vs_malloc,malloc,1024,1,7.105
+O2,new_vs_malloc,operator new,262144,1,24.868
+O2,zeroed_buffer,new int[n],1024,1,301.606
+O2,reading,raw pointer,65536,1,17404.013
+O2,small_objects,read: pointers in order,1000000,1,6988518.000
+O2,zeroed_buffer,new int[n](),1024,1,336.989
+O2,zeroed_buffer,vector<int>(n),1024,1,324.231
+O2,new_vs_malloc,new char[],64,1,15.891
+O2,zeroed_buffer,malloc + memset,65536,1,26187.848
+O2,new_vs_malloc,malloc,65536,1,38.553
+O2,new_vs_malloc,new char[],16,1,12.164
+O2,new_vs_malloc,new char[],1024,1,11.719
+O2,new_vs_malloc,new char[],262144,1,29.722
+O2,zeroed_buffer,new int[n](),65536,1,21619.011
+O2,growth,resize + v[i],1024,1,232.120
+O2,zeroed_buffer,vector<int>(n),65536,1,21811.926
+O2,small_objects,read: pointers shuffled,1000000,1,13986092.000
+O2,zeroed_buffer,malloc + memset,1024,1,328.502
+O2,reading,vector v[i],65536,1,17266.236
+O2,zeroed_buffer,new int[n](),1048576,1,502180.667
+O2,new_vs_malloc,new char[],256,1,11.467
+O2,growth,push_back,65536,1,42397.624
+O2,new_vs_malloc,operator new,256,1,9.663
+O2,zeroed_buffer,new int[n],65536,1,17449.786
+O2,growth,push_back,1048576,1,1108912.083
+O2,small_objects,read: vector<Particle>,1000000,1,1816317.909
+O2,new_vs_malloc,operator new,4096,1,33.674
+O2,growth,reserve + push_back,65536,1,41871.282
+O2,zeroed_buffer,vector<int>(n),1048576,1,498658.103
+O2,zeroed_buffer,calloc,65536,1,22104.552
+O2,growth,push_back,1024,1,945.336
+O2,new_vs_malloc,new char[],4096,1,34.492
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,1,344749.825
+O2,zeroed_buffer,make_unique_for_overwrite,1024,1,356.725
+O2,growth,new int[n] + p[i],65536,1,9997.126
+O2,growth,resize + v[i],1048576,1,352787.441
+O2,new_vs_malloc,new char[],1048576,1,28.033
+O2,growth,new int[n] + p[i],1024,1,180.746
+O2,new_vs_malloc,operator new,1024,1,9.891
+O2,new_vs_malloc,operator new,1048576,1,26.088
+O2,new_vs_malloc,malloc,262144,1,24.249
+O2,growth,reserve + push_back,1048576,1,708244.421
+O2,new_vs_malloc,operator new,64,1,10.049
+O2,new_vs_malloc,malloc,64,1,7.598
+O2,new_vs_malloc,operator new,65536,1,30.560
+O2,new_vs_malloc,malloc,256,1,7.231
+O2,new_vs_malloc,malloc,16,1,7.164
+O2,zeroed_buffer,calloc,1024,1,361.028
+O2,zeroed_buffer,calloc,1048576,1,462256.220
+O2,growth,reserve + push_back,1024,1,832.555
+O2,zeroed_buffer,make_unique_for_overwrite,65536,1,22662.147
+O2,growth,resize + v[i],65536,1,14331.340
+O2,small_objects,build: vector<unique_ptr>,1000000,1,42314215.000
+O2,small_objects,build: vector<Particle>,1000000,1,6164182.000
+O2,growth,new int[n] + p[i],1048576,1,223307.036
+O2,new_vs_malloc,new char[],65536,1,28.002
+O2,new_vs_malloc,operator new,4096,2,35.136
+O2,zeroed_buffer,make_unique_for_overwrite,1024,2,321.672
+O2,reading,vector range-for,65536,2,17513.939
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,2,298038.603
+O2,new_vs_malloc,new char[],262144,2,26.071
+O2,zeroed_buffer,malloc + memset,1024,2,320.346
+O2,zeroed_buffer,new int[n],65536,2,18685.885
+O2,zeroed_buffer,new int[n](),65536,2,21434.029
+O2,growth,push_back,1048576,2,1069393.417
+O2,new_vs_malloc,new char[],65536,2,27.338
+O2,new_vs_malloc,malloc,1024,2,7.148
+O2,small_objects,read: pointers shuffled,1000000,2,13050492.000
+O2,new_vs_malloc,operator new,262144,2,26.049
+O2,new_vs_malloc,operator new,1024,2,9.984
+O2,new_vs_malloc,operator new,256,2,9.818
+O2,zeroed_buffer,new int[n],1048576,2,294399.281
+O2,zeroed_buffer,malloc + memset,1048576,2,429072.350
+O2,growth,new int[n] + p[i],1024,2,199.994
+O2,new_vs_malloc,operator new,1048576,2,30.619
+O2,new_vs_malloc,malloc,16,2,8.142
+O2,new_vs_malloc,malloc,65536,2,25.358
+O2,new_vs_malloc,malloc,262144,2,24.958
+O2,new_vs_malloc,operator new,64,2,9.936
+O2,zeroed_buffer,vector<int>(n),65536,2,21550.439
+O2,growth,reserve + push_back,65536,2,35648.214
+O2,growth,new int[n] + p[i],1048576,2,202829.643
+O2,new_vs_malloc,new char[],1024,2,11.542
+O2,small_objects,read: vector<Particle>,1000000,2,1574232.545
+O2,zeroed_buffer,vector<int>(n),1024,2,328.177
+O2,zeroed_buffer,calloc,1024,2,322.682
+O2,growth,reserve + push_back,1048576,2,659568.263
+O2,zeroed_buffer,new int[n](),1048576,2,434258.974
+O2,new_vs_malloc,new char[],64,2,11.365
+O2,growth,resize + v[i],65536,2,13986.029
+O2,reading,std::array,65536,2,8667.723
+O2,growth,resize + v[i],1024,2,200.191
+O2,small_objects,build: vector<unique_ptr>,1000000,2,38619030.000
+O2,new_vs_malloc,new char[],1048576,2,28.156
+O2,new_vs_malloc,new char[],16,2,11.450
+O2,zeroed_buffer,malloc + memset,65536,2,21467.245
+O2,zeroed_buffer,calloc,65536,2,23872.610
+O2,growth,push_back,1024,2,854.608
+O2,small_objects,read: pointers in order,1000000,2,8111321.000
+O2,zeroed_buffer,new int[n](),1024,2,447.046
+O2,new_vs_malloc,operator new,16,2,11.275
+O2,zeroed_buffer,vector<int>(n),1048576,2,536744.615
+O2,zeroed_buffer,new int[n],1024,2,305.316
+O2,new_vs_malloc,malloc,1048576,2,24.960
+O2,new_vs_malloc,malloc,256,2,7.204
+O2,reading,raw pointer,65536,2,18149.827
+O2,growth,reserve + push_back,1024,2,561.743
+O2,small_objects,build: vector<Particle>,1000000,2,6451071.500
+O2,new_vs_malloc,new char[],256,2,11.339
+O2,zeroed_buffer,calloc,1048576,2,446701.098
+O2,zeroed_buffer,make_unique_for_overwrite,65536,2,17223.531
+O2,new_vs_malloc,malloc,4096,2,29.156
+O2,new_vs_malloc,operator new,65536,2,25.974
+O2,growth,new int[n] + p[i],65536,2,9752.328
+O2,new_vs_malloc,malloc,64,2,7.070
+O2,new_vs_malloc,new char[],4096,2,32.696
+O2,growth,push_back,65536,2,42065.061
+O2,growth,resize + v[i],1048576,2,347177.882
+O2,reading,vector v[i],65536,2,17243.126
+O2,new_vs_malloc,new char[],1048576,3,27.535
+O2,growth,new int[n] + p[i],1024,3,177.661
+O2,zeroed_buffer,make_unique_for_overwrite,1024,3,300.767
+O2,new_vs_malloc,malloc,4096,3,29.501
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,3,293404.730
+O2,new_vs_malloc,operator new,1024,3,9.732
+O2,zeroed_buffer,new int[n](),1024,3,322.022
+O2,zeroed_buffer,make_unique_for_overwrite,65536,3,17162.568
+O2,growth,reserve + push_back,65536,3,35641.361
+O2,zeroed_buffer,new int[n],1024,3,299.284
+O2,reading,vector range-for,65536,3,17138.763
+O2,reading,std::array,65536,3,8805.250
+O2,new_vs_malloc,new char[],16,3,11.401
+O2,growth,new int[n] + p[i],1048576,3,194685.321
+O2,zeroed_buffer,new int[n](),65536,3,21582.278
+O2,growth,resize + v[i],65536,3,13939.409
+O2,zeroed_buffer,malloc + memset,1048576,3,446822.150
+O2,growth,resize + v[i],1048576,3,332734.735
+O2,new_vs_malloc,operator new,16,3,9.906
+O2,small_objects,read: pointers in order,1000000,3,7259765.500
+O2,small_objects,read: pointers shuffled,1000000,3,12725695.000
+O2,new_vs_malloc,malloc,16,3,7.412
+O2,zeroed_buffer,new int[n],1048576,3,304379.737
+O2,growth,push_back,1048576,3,991004.250
+O2,zeroed_buffer,new int[n](),1048576,3,428826.487
+O2,small_objects,build: vector<Particle>,1000000,3,6102855.500
+O2,new_vs_malloc,new char[],262144,3,25.935
+O2,growth,push_back,65536,3,42208.381
+O2,new_vs_malloc,operator new,4096,3,31.186
+O2,growth,resize + v[i],1024,3,200.798
+O2,new_vs_malloc,operator new,1048576,3,26.471
+O2,new_vs_malloc,operator new,262144,3,24.823
+O2,new_vs_malloc,operator new,65536,3,26.136
+O2,zeroed_buffer,malloc + memset,65536,3,21468.672
+O2,growth,push_back,1024,3,778.380
+O2,new_vs_malloc,malloc,65536,3,24.833
+O2,growth,reserve + push_back,1024,3,565.923
+O2,new_vs_malloc,operator new,64,3,9.873
+O2,reading,raw pointer,65536,3,17245.392
+O2,zeroed_buffer,vector<int>(n),1048576,3,454201.410
+O2,zeroed_buffer,new int[n],65536,3,17271.927
+O2,zeroed_buffer,calloc,1024,3,320.411
+O2,zeroed_buffer,vector<int>(n),1024,3,322.812
+O2,new_vs_malloc,new char[],256,3,11.394
+O2,new_vs_malloc,new char[],65536,3,27.252
+O2,small_objects,build: vector<unique_ptr>,1000000,3,42818176.000
+O2,new_vs_malloc,malloc,1048576,3,24.628
+O2,new_vs_malloc,operator new,256,3,9.808
+O2,new_vs_malloc,malloc,1024,3,7.160
+O2,new_vs_malloc,malloc,64,3,7.111
+O2,zeroed_buffer,vector<int>(n),65536,3,21445.120
+O2,zeroed_buffer,calloc,1048576,3,449658.244
+O2,new_vs_malloc,new char[],64,3,11.381
+O2,reading,vector v[i],65536,3,17240.649
+O2,zeroed_buffer,malloc + memset,1024,3,319.156
+O2,new_vs_malloc,malloc,262144,3,23.841
+O2,new_vs_malloc,new char[],1024,3,11.387
+O2,zeroed_buffer,calloc,65536,3,21503.495
+O2,new_vs_malloc,malloc,256,3,7.098
+O2,growth,new int[n] + p[i],65536,3,11126.587
+O2,new_vs_malloc,new char[],4096,3,38.694
+O2,small_objects,read: vector<Particle>,1000000,3,2293373.727
+O2,growth,reserve + push_back,1048576,3,731438.579
+O2,new_vs_malloc,operator new,4096,4,32.284
+O2,zeroed_buffer,malloc + memset,1024,4,391.835
+O2,growth,push_back,1048576,4,1538542.333
+O2,zeroed_buffer,new int[n](),1048576,4,486088.923
+O2,zeroed_buffer,vector<int>(n),65536,4,21618.595
+O2,new_vs_malloc,malloc,1024,4,7.170
+O2,zeroed_buffer,new int[n],1048576,4,353083.281
+O2,zeroed_buffer,vector<int>(n),1024,4,357.104
+O2,growth,resize + v[i],65536,4,14491.112
+O2,new_vs_malloc,malloc,1048576,4,25.016
+O2,zeroed_buffer,make_unique_for_overwrite,1024,4,311.156
+O2,new_vs_malloc,malloc,64,4,7.536
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,4,319422.317
+O2,zeroed_buffer,new int[n],1024,4,315.754
+O2,new_vs_malloc,new char[],64,4,11.751
+O2,zeroed_buffer,vector<int>(n),1048576,4,490743.769
+O2,small_objects,build: vector<unique_ptr>,1000000,4,51532052.000
+O2,small_objects,read: vector<Particle>,1000000,4,1997482.818
+O2,new_vs_malloc,new char[],256,4,16.129
+O2,zeroed_buffer,make_unique_for_overwrite,65536,4,24204.536
+O2,small_objects,build: vector<Particle>,1000000,4,8113156.000
+O2,reading,vector range-for,65536,4,24966.331
+O2,zeroed_buffer,malloc + memset,1048576,4,628426.275
+O2,growth,new int[n] + p[i],1024,4,336.526
+O2,zeroed_buffer,new int[n](),65536,4,28500.569
+O2,zeroed_buffer,malloc + memset,65536,4,27736.612
+O2,new_vs_malloc,operator new,1024,4,13.557
+O2,zeroed_buffer,calloc,1024,4,341.928
+O2,growth,resize + v[i],1024,4,288.705
+O2,small_objects,read: pointers shuffled,1000000,4,15704889.000
+O2,new_vs_malloc,operator new,64,4,14.220
+O2,new_vs_malloc,new char[],65536,4,43.627
+O2,new_vs_malloc,operator new,256,4,11.393
+O2,small_objects,read: pointers in order,1000000,4,8520202.500
+O2,zeroed_buffer,new int[n](),1024,4,333.881
+O2,zeroed_buffer,new int[n],65536,4,17714.115
+O2,new_vs_malloc,new char[],4096,4,35.311
+O2,new_vs_malloc,new char[],1024,4,11.689
+O2,new_vs_malloc,operator new,262144,4,29.567
+O2,new_vs_malloc,malloc,262144,4,26.056
+O2,new_vs_malloc,new char[],1048576,4,28.598
+O2,growth,push_back,1024,4,814.128
+O2,new_vs_malloc,operator new,16,4,9.823
+O2,reading,raw pointer,65536,4,17372.297
+O2,new_vs_malloc,malloc,256,4,7.130
+O2,growth,new int[n] + p[i],1048576,4,239213.161
+O2,zeroed_buffer,calloc,1048576,4,493432.049
+O2,new_vs_malloc,malloc,4096,4,31.419
+O2,growth,resize + v[i],1048576,4,419101.441
+O2,growth,reserve + push_back,1024,4,565.577
+O2,growth,reserve + push_back,65536,4,35992.673
+O2,new_vs_malloc,new char[],16,4,11.413
+O2,growth,new int[n] + p[i],65536,4,10685.773
+O2,growth,push_back,65536,4,43544.876
+O2,zeroed_buffer,calloc,65536,4,21564.305
+O2,new_vs_malloc,malloc,16,4,7.206
+O2,new_vs_malloc,operator new,65536,4,26.243
+O2,reading,std::array,65536,4,8656.624
+O2,new_vs_malloc,operator new,1048576,4,26.121
+O2,growth,reserve + push_back,1048576,4,865184.842
+O2,new_vs_malloc,malloc,65536,4,30.671
+O2,reading,vector v[i],65536,4,17381.069
+O2,new_vs_malloc,new char[],262144,4,27.275
+O2,growth,reserve + push_back,1024,5,563.655
+O2,zeroed_buffer,make_unique_for_overwrite,1024,5,302.944
+O2,new_vs_malloc,new char[],65536,5,28.021
+O2,new_vs_malloc,new char[],1048576,5,27.934
+O2,small_objects,read: pointers in order,1000000,5,6818732.500
+O2,new_vs_malloc,operator new,262144,5,25.590
+O2,new_vs_malloc,new char[],256,5,11.611
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,5,298742.032
+O2,zeroed_buffer,malloc + memset,65536,5,21481.023
+O2,growth,reserve + push_back,65536,5,35798.879
+O2,new_vs_malloc,malloc,262144,5,23.742
+O2,zeroed_buffer,new int[n](),1048576,5,443644.564
+O2,zeroed_buffer,malloc + memset,1024,5,319.918
+O2,zeroed_buffer,make_unique_for_overwrite,65536,5,17242.555
+O2,reading,std::array,65536,5,8711.285
+O2,new_vs_malloc,new char[],16,5,11.380
+O2,new_vs_malloc,operator new,4096,5,32.570
+O2,growth,push_back,1048576,5,1062507.667
+O2,zeroed_buffer,vector<int>(n),65536,5,21639.882
+O2,new_vs_malloc,new char[],262144,5,26.496
+O2,reading,vector v[i],65536,5,17389.459
+O2,small_objects,read: vector<Particle>,1000000,5,1436663.727
+O2,new_vs_malloc,operator new,1024,5,10.170
+O2,new_vs_malloc,malloc,4096,5,30.630
+O2,growth,push_back,65536,5,43425.848
+O2,zeroed_buffer,vector<int>(n),1024,5,331.640
+O2,growth,resize + v[i],65536,5,14932.290
+O2,growth,resize + v[i],1024,5,206.473
+O2,new_vs_malloc,operator new,16,5,10.885
+O2,zeroed_buffer,calloc,1024,5,340.993
+O2,zeroed_buffer,malloc + memset,1048576,5,481335.075
+O2,new_vs_malloc,new char[],1024,5,11.497
+O2,zeroed_buffer,new int[n],65536,5,17544.105
+O2,new_vs_malloc,operator new,64,5,10.023
+O2,new_vs_malloc,new char[],4096,5,34.217
+O2,growth,new int[n] + p[i],65536,5,9906.228
+O2,small_objects,build: vector<unique_ptr>,1000000,5,43068505.000
+O2,small_objects,read: pointers shuffled,1000000,5,13562736.000
+O2,new_vs_malloc,malloc,1024,5,7.819
+O2,growth,new int[n] + p[i],1048576,5,203890.089
+O2,new_vs_malloc,malloc,16,5,8.810
+O2,zeroed_buffer,new int[n](),1024,5,327.571
+O2,new_vs_malloc,new char[],64,5,11.364
+O2,small_objects,build: vector<Particle>,1000000,5,5521438.500
+O2,reading,raw pointer,65536,5,17419.586
+O2,zeroed_buffer,new int[n],1048576,5,298396.895
+O2,zeroed_buffer,new int[n],1024,5,299.640
+O2,growth,push_back,1024,5,847.385
+O2,zeroed_buffer,new int[n](),65536,5,22475.296
+O2,new_vs_malloc,operator new,1048576,5,27.603
+O2,new_vs_malloc,malloc,1048576,5,24.855
+O2,new_vs_malloc,operator new,65536,5,26.074
+O2,growth,resize + v[i],1048576,5,416719.118
+O2,new_vs_malloc,operator new,256,5,9.855
+O2,new_vs_malloc,malloc,64,5,7.245
+O2,new_vs_malloc,malloc,256,5,7.649
+O2,zeroed_buffer,calloc,65536,5,21667.859
+O2,reading,vector range-for,65536,5,17625.348
+O2,zeroed_buffer,calloc,1048576,5,482874.829
+O2,growth,reserve + push_back,1048576,5,1032698.684
+O2,zeroed_buffer,vector<int>(n),1048576,5,513454.744
+O2,new_vs_malloc,malloc,65536,5,26.907
+O2,growth,new int[n] + p[i],1024,5,198.281
+O2,new_vs_malloc,operator new,256,6,9.777
+O2,growth,resize + v[i],1024,6,206.976
+O2,zeroed_buffer,new int[n],65536,6,20805.752
+O2,new_vs_malloc,new char[],64,6,13.689
+O2,new_vs_malloc,malloc,4096,6,31.062
+O2,new_vs_malloc,operator new,16,6,11.810
+O2,growth,reserve + push_back,1048576,6,830017.895
+O2,growth,push_back,1048576,6,1061161.417
+O2,zeroed_buffer,new int[n](),1024,6,321.896
+O2,zeroed_buffer,new int[n],1048576,6,306256.860
+O2,zeroed_buffer,make_unique_for_overwrite,65536,6,17220.156
+O2,growth,resize + v[i],1048576,6,444058.676
+O2,new_vs_malloc,new char[],262144,6,26.615
+O2,small_objects,build: vector<Particle>,1000000,6,6121846.000
+O2,new_vs_malloc,malloc,64,6,7.093
+O2,new_vs_malloc,malloc,1024,6,7.585
+O2,new_vs_malloc,operator new,65536,6,26.874
+O2,zeroed_buffer,vector<int>(n),1024,6,329.043
+O2,zeroed_buffer,vector<int>(n),1048576,6,494047.487
+O2,growth,new int[n] + p[i],65536,6,10788.017
+O2,zeroed_buffer,malloc + memset,1048576,6,436260.075
+O2,new_vs_malloc,operator new,64,6,9.966
+O2,growth,reserve + push_back,65536,6,35995.487
+O2,growth,push_back,1024,6,783.343
+O2,new_vs_malloc,new char[],4096,6,34.218
+O2,reading,vector v[i],65536,6,17871.475
+O2,zeroed_buffer,calloc,65536,6,22388.600
+O2,new_vs_malloc,new char[],65536,6,27.755
+O2,new_vs_malloc,new char[],16,6,11.524
+O2,zeroed_buffer,malloc + memset,1024,6,321.922
+O2,new_vs_malloc,operator new,1048576,6,26.048
+O2,new_vs_malloc,new char[],1024,6,11.402
+O2,growth,resize + v[i],65536,6,13986.140
+O2,new_vs_malloc,malloc,1048576,6,39.945
+O2,zeroed_buffer,new int[n](),65536,6,29137.051
+O2,new_vs_malloc,new char[],256,6,15.467
+O2,zeroed_buffer,make_unique_for_overwrite,1024,6,448.350
+O2,zeroed_buffer,malloc + memset,65536,6,28534.990
+O2,growth,push_back,65536,6,68027.297
+O2,small_objects,read: vector<Particle>,1000000,6,1862852.727
+O2,zeroed_buffer,calloc,1024,6,460.987
+O2,new_vs_malloc,operator new,4096,6,50.201
+O2,new_vs_malloc,malloc,262144,6,42.428
+O2,new_vs_malloc,malloc,65536,6,41.462
+O2,small_objects,read: pointers in order,1000000,6,9589335.500
+O2,small_objects,build: vector<unique_ptr>,1000000,6,56005299.000
+O2,new_vs_malloc,operator new,1024,6,14.112
+O2,small_objects,read: pointers shuffled,1000000,6,14058277.000
+O2,zeroed_buffer,new int[n],1024,6,416.730
+O2,reading,raw pointer,65536,6,24232.549
+O2,new_vs_malloc,malloc,16,6,11.711
+O2,new_vs_malloc,operator new,262144,6,44.195
+O2,growth,new int[n] + p[i],1048576,6,297656.143
+O2,reading,std::array,65536,6,13869.922
+O2,growth,new int[n] + p[i],1024,6,289.669
+O2,growth,reserve + push_back,1024,6,981.231
+O2,zeroed_buffer,calloc,1048576,6,603742.902
+O2,new_vs_malloc,malloc,256,6,11.103
+O2,zeroed_buffer,vector<int>(n),65536,6,29120.245
+O2,zeroed_buffer,new int[n](),1048576,6,592303.641
+O2,reading,vector range-for,65536,6,23177.804
+O2,new_vs_malloc,new char[],1048576,6,36.123
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,6,318217.873
+O2,zeroed_buffer,calloc,1024,7,352.686
+O2,new_vs_malloc,operator new,16,7,10.396
+O2,zeroed_buffer,make_unique_for_overwrite,1024,7,326.253
+O2,new_vs_malloc,new char[],16,7,11.343
+O2,zeroed_buffer,new int[n],1048576,7,331851.842
+O2,zeroed_buffer,new int[n](),1024,7,351.132
+O2,growth,reserve + push_back,65536,7,41660.082
+O2,new_vs_malloc,new char[],65536,7,28.566
+O2,reading,vector v[i],65536,7,17562.103
+O2,new_vs_malloc,malloc,256,7,11.100
+O2,new_vs_malloc,new char[],1048576,7,38.961
+O2,small_objects,read: pointers shuffled,1000000,7,15446358.000
+O2,small_objects,build: vector<unique_ptr>,1000000,7,38895272.000
+O2,reading,std::array,65536,7,9909.148
+O2,small_objects,read: pointers in order,1000000,7,8841520.500
+O2,growth,push_back,1024,7,1231.813
+O2,new_vs_malloc,malloc,4096,7,42.435
+O2,zeroed_buffer,calloc,65536,7,27554.856
+O2,zeroed_buffer,malloc + memset,1024,7,346.778
+O2,new_vs_malloc,operator new,256,7,10.369
+O2,new_vs_malloc,new char[],4096,7,38.893
+O2,zeroed_buffer,calloc,1048576,7,509640.195
+O2,growth,new int[n] + p[i],1048576,7,214111.286
+O2,growth,push_back,1048576,7,1086631.250
+O2,new_vs_malloc,malloc,262144,7,25.038
+O2,new_vs_malloc,operator new,262144,7,27.897
+O2,new_vs_malloc,new char[],1024,7,11.604
+O2,growth,resize + v[i],1024,7,205.728
+O2,zeroed_buffer,make_unique_for_overwrite,65536,7,18149.401
+O2,zeroed_buffer,new int[n],65536,7,17392.365
+O2,reading,vector range-for,65536,7,17304.955
+O2,growth,reserve + push_back,1048576,7,692167.632
+O2,zeroed_buffer,vector<int>(n),1024,7,342.128
+O2,growth,resize + v[i],65536,7,14359.770
+O2,new_vs_malloc,new char[],64,7,11.488
+O2,growth,push_back,65536,7,42545.766
+O2,zeroed_buffer,vector<int>(n),1048576,7,480811.564
+O2,new_vs_malloc,malloc,65536,7,27.050
+O2,new_vs_malloc,new char[],262144,7,33.621
+O2,zeroed_buffer,malloc + memset,65536,7,27141.984
+O2,zeroed_buffer,new int[n](),65536,7,23480.901
+O2,growth,new int[n] + p[i],1024,7,185.857
+O2,new_vs_malloc,new char[],256,7,11.707
+O2,reading,raw pointer,65536,7,18224.976
+O2,new_vs_malloc,operator new,64,7,11.054
+O2,zeroed_buffer,malloc + memset,1048576,7,492021.650
+O2,new_vs_malloc,operator new,4096,7,40.016
+O2,new_vs_malloc,operator new,65536,7,30.869
+O2,small_objects,build: vector<Particle>,1000000,7,7857123.000
+O2,new_vs_malloc,operator new,1048576,7,33.124
+O2,new_vs_malloc,operator new,1024,7,12.761
+O2,new_vs_malloc,malloc,16,7,8.203
+O2,zeroed_buffer,new int[n](),1048576,7,522469.923
+O2,growth,resize + v[i],1048576,7,414109.500
+O2,new_vs_malloc,malloc,64,7,8.431
+O2,growth,reserve + push_back,1024,7,732.470
+O2,zeroed_buffer,new int[n],1024,7,337.131
+O2,new_vs_malloc,malloc,1048576,7,32.235
+O2,zeroed_buffer,vector<int>(n),65536,7,21644.043
+O2,growth,new int[n] + p[i],65536,7,9898.096
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,7,339024.683
+O2,new_vs_malloc,malloc,1024,7,7.863
+O2,small_objects,read: vector<Particle>,1000000,7,1450666.364
+O2,new_vs_malloc,malloc,64,8,7.099
+O2,new_vs_malloc,new char[],1024,8,11.476
+O2,zeroed_buffer,make_unique_for_overwrite,1024,8,303.023
+O2,new_vs_malloc,new char[],262144,8,27.715
+O2,growth,push_back,1024,8,760.943
+O2,growth,push_back,1048576,8,1065217.000
+O2,small_objects,build: vector<unique_ptr>,1000000,8,41065334.000
+O2,zeroed_buffer,new int[n](),65536,8,22225.153
+O2,new_vs_malloc,operator new,256,8,9.767
+O2,new_vs_malloc,operator new,16,8,9.794
+O2,new_vs_malloc,operator new,1024,8,11.185
+O2,zeroed_buffer,malloc + memset,1024,8,351.196
+O2,new_vs_malloc,operator new,4096,8,34.952
+O2,reading,vector v[i],65536,8,17238.539
+O2,growth,new int[n] + p[i],1024,8,190.397
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,8,356551.444
+O2,small_objects,read: pointers in order,1000000,8,9004085.000
+O2,reading,vector range-for,65536,8,17982.163
+O2,new_vs_malloc,new char[],4096,8,33.416
+O2,growth,new int[n] + p[i],1048576,8,274960.286
+O2,zeroed_buffer,vector<int>(n),1024,8,342.993
+O2,zeroed_buffer,new int[n],65536,8,17391.949
+O2,new_vs_malloc,new char[],65536,8,27.636
+O2,growth,reserve + push_back,1024,8,750.215
+O2,zeroed_buffer,new int[n](),1024,8,336.190
+O2,zeroed_buffer,make_unique_for_overwrite,65536,8,20413.745
+O2,zeroed_buffer,new int[n],1048576,8,352241.912
+O2,new_vs_malloc,malloc,16,8,7.697
+O2,zeroed_buffer,malloc + memset,1048576,8,508675.400
+O2,new_vs_malloc,malloc,4096,8,31.656
+O2,new_vs_malloc,malloc,1024,8,7.321
+O2,growth,resize + v[i],1048576,8,422949.265
+O2,growth,resize + v[i],1024,8,202.279
+O2,new_vs_malloc,new char[],16,8,11.830
+O2,new_vs_malloc,operator new,65536,8,26.373
+O2,small_objects,build: vector<Particle>,1000000,8,5777831.500
+O2,small_objects,read: vector<Particle>,1000000,8,1539472.545
+O2,growth,resize + v[i],65536,8,14052.199
+O2,growth,reserve + push_back,65536,8,35634.065
+O2,new_vs_malloc,malloc,1048576,8,26.513
+O2,new_vs_malloc,operator new,1048576,8,26.482
+O2,new_vs_malloc,new char[],1048576,8,28.407
+O2,new_vs_malloc,malloc,262144,8,37.079
+O2,growth,push_back,65536,8,44246.058
+O2,zeroed_buffer,vector<int>(n),1048576,8,489679.026
+O2,zeroed_buffer,malloc + memset,65536,8,22209.544
+O2,reading,std::array,65536,8,8922.568
+O2,new_vs_malloc,malloc,256,8,7.211
+O2,zeroed_buffer,calloc,1048576,8,497647.537
+O2,zeroed_buffer,calloc,65536,8,22339.314
+O2,zeroed_buffer,new int[n],1024,8,304.481
+O2,zeroed_buffer,vector<int>(n),65536,8,21754.200
+O2,reading,raw pointer,65536,8,17198.643
+O2,new_vs_malloc,malloc,65536,8,24.691
+O2,small_objects,read: pointers shuffled,1000000,8,14095711.000
+O2,new_vs_malloc,operator new,64,8,10.027
+O2,growth,reserve + push_back,1048576,8,1103092.579
+O2,new_vs_malloc,new char[],256,8,11.688
+O2,zeroed_buffer,new int[n](),1048576,8,514514.615
+O2,growth,new int[n] + p[i],65536,8,10303.320
+O2,new_vs_malloc,new char[],64,8,11.582
+O2,new_vs_malloc,operator new,262144,8,25.973
+O2,zeroed_buffer,calloc,1024,8,355.536
+O2,new_vs_malloc,new char[],65536,9,35.389
+O2,growth,resize + v[i],1048576,9,414445.882
+O2,zeroed_buffer,malloc + memset,65536,9,21694.545
+O2,small_objects,build: vector<unique_ptr>,1000000,9,41657419.000
+O2,zeroed_buffer,new int[n](),65536,9,27181.514
+O2,small_objects,build: vector<Particle>,1000000,9,7004487.000
+O2,zeroed_buffer,calloc,1024,9,349.959
+O2,growth,reserve + push_back,1024,9,591.218
+O2,new_vs_malloc,malloc,1024,9,8.079
+O2,zeroed_buffer,new int[n](),1048576,9,542302.256
+O2,growth,reserve + push_back,65536,9,53143.555
+O2,new_vs_malloc,malloc,1048576,9,39.793
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,9,353126.810
+O2,zeroed_buffer,new int[n](),1024,9,411.587
+O2,growth,new int[n] + p[i],1024,9,230.255
+O2,small_objects,read: pointers shuffled,1000000,9,13435691.000
+O2,zeroed_buffer,malloc + memset,1024,9,327.184
+O2,new_vs_malloc,new char[],4096,9,32.712
+O2,growth,resize + v[i],1024,9,201.578
+O2,new_vs_malloc,malloc,4096,9,29.523
+O2,zeroed_buffer,new int[n],65536,9,17291.412
+O2,reading,raw pointer,65536,9,17282.329
+O2,reading,vector range-for,65536,9,17345.036
+O2,zeroed_buffer,vector<int>(n),1024,9,322.458
+O2,growth,resize + v[i],65536,9,14215.989
+O2,growth,new int[n] + p[i],65536,9,9757.720
+O2,new_vs_malloc,operator new,4096,9,34.635
+O2,new_vs_malloc,malloc,256,9,8.192
+O2,new_vs_malloc,new char[],256,9,12.121
+O2,growth,reserve + push_back,1048576,9,879352.579
+O2,zeroed_buffer,new int[n],1024,9,354.142
+O2,zeroed_buffer,malloc + memset,1048576,9,531508.200
+O2,zeroed_buffer,vector<int>(n),1048576,9,523130.487
+O2,new_vs_malloc,malloc,65536,9,34.961
+O2,new_vs_malloc,malloc,262144,9,37.885
+O2,reading,std::array,65536,9,12516.987
+O2,new_vs_malloc,new char[],16,9,14.615
+O2,growth,new int[n] + p[i],1048576,9,282801.304
+O2,new_vs_malloc,operator new,1048576,9,36.227
+O2,zeroed_buffer,calloc,1048576,9,565582.317
+O2,growth,push_back,65536,9,53956.987
+O2,zeroed_buffer,calloc,65536,9,24538.423
+O2,zeroed_buffer,new int[n],1048576,9,328892.281
+O2,new_vs_malloc,operator new,16,9,12.369
+O2,new_vs_malloc,new char[],64,9,15.062
+O2,new_vs_malloc,operator new,65536,9,39.160
+O2,new_vs_malloc,operator new,64,9,11.460
+O2,growth,push_back,1048576,9,1228090.833
+O2,new_vs_malloc,malloc,16,9,9.217
+O2,growth,push_back,1024,9,1259.765
+O2,zeroed_buffer,make_unique_for_overwrite,1024,9,370.827
+O2,new_vs_malloc,new char[],262144,9,38.590
+O2,reading,vector v[i],65536,9,20797.297
+O2,new_vs_malloc,new char[],1048576,9,39.824
+O2,small_objects,read: vector<Particle>,1000000,9,1762448.818
+O2,zeroed_buffer,make_unique_for_overwrite,65536,9,20853.663
+O2,new_vs_malloc,operator new,256,9,11.096
+O2,new_vs_malloc,malloc,64,9,9.699
+O2,zeroed_buffer,vector<int>(n),65536,9,26534.888
+O2,new_vs_malloc,operator new,262144,9,39.623
+O2,small_objects,read: pointers in order,1000000,9,9139935.500
+O2,new_vs_malloc,operator new,1024,9,11.213
+O2,new_vs_malloc,new char[],1024,9,13.734
+O2,new_vs_malloc,new char[],1048576,10,32.202
+O2,growth,push_back,1048576,10,1383237.917
+O2,zeroed_buffer,vector<int>(n),65536,10,23870.385
+O2,new_vs_malloc,malloc,256,10,10.523
+O2,new_vs_malloc,malloc,65536,10,35.520
+O2,zeroed_buffer,malloc + memset,1048576,10,480427.025
+O2,zeroed_buffer,make_unique_for_overwrite,1024,10,319.024
+O2,growth,reserve + push_back,1048576,10,709834.632
+O2,small_objects,read: vector<Particle>,1000000,10,1773137.727
+O2,zeroed_buffer,vector<int>(n),1048576,10,503652.205
+O2,new_vs_malloc,operator new,1024,10,9.961
+O2,growth,reserve + push_back,65536,10,52749.437
+O2,new_vs_malloc,malloc,262144,10,36.587
+O2,zeroed_buffer,new int[n](),65536,10,25173.078
+O2,zeroed_buffer,calloc,1048576,10,520745.951
+O2,new_vs_malloc,operator new,64,10,12.869
+O2,zeroed_buffer,make_unique_for_overwrite,65536,10,20404.485
+O2,small_objects,read: pointers shuffled,1000000,10,15023208.000
+O2,new_vs_malloc,malloc,4096,10,38.411
+O2,new_vs_malloc,new char[],1024,10,13.967
+O2,new_vs_malloc,new char[],4096,10,36.886
+O2,growth,push_back,1024,10,911.179
+O2,zeroed_buffer,new int[n],1024,10,306.163
+O2,reading,std::array,65536,10,8747.949
+O2,growth,resize + v[i],65536,10,14622.356
+O2,reading,raw pointer,65536,10,18058.819
+O2,new_vs_malloc,malloc,1024,10,7.349
+O2,reading,vector range-for,65536,10,17624.708
+O2,growth,new int[n] + p[i],1048576,10,224232.000
+O2,growth,new int[n] + p[i],1024,10,200.479
+O2,new_vs_malloc,operator new,4096,10,43.552
+O2,zeroed_buffer,new int[n],1048576,10,338852.807
+O2,new_vs_malloc,new char[],65536,10,34.044
+O2,new_vs_malloc,operator new,65536,10,33.245
+O2,small_objects,read: pointers in order,1000000,10,8721695.000
+O2,zeroed_buffer,malloc + memset,1024,10,429.123
+O2,reading,vector v[i],65536,10,22141.381
+O2,zeroed_buffer,calloc,65536,10,24952.588
+O2,zeroed_buffer,new int[n],65536,10,22447.162
+O2,growth,reserve + push_back,1024,10,983.317
+O2,new_vs_malloc,operator new,262144,10,45.005
+O2,new_vs_malloc,new char[],262144,10,39.375
+O2,new_vs_malloc,operator new,1048576,10,39.316
+O2,growth,resize + v[i],1024,10,296.099
+O2,new_vs_malloc,new char[],16,10,14.806
+O2,zeroed_buffer,calloc,1024,10,399.700
+O2,new_vs_malloc,operator new,16,10,12.751
+O2,zeroed_buffer,new int[n](),1048576,10,521860.538
+O2,new_vs_malloc,malloc,1048576,10,35.221
+O2,zeroed_buffer,malloc + memset,65536,10,24476.256
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,10,356107.444
+O2,new_vs_malloc,malloc,16,10,10.214
+O2,new_vs_malloc,new char[],64,10,15.733
+O2,growth,resize + v[i],1048576,10,474977.471
+O2,new_vs_malloc,malloc,64,10,10.825
+O2,new_vs_malloc,operator new,256,10,12.339
+O2,new_vs_malloc,new char[],256,10,14.798
+O2,small_objects,build: vector<Particle>,1000000,10,7749682.000
+O2,zeroed_buffer,vector<int>(n),1024,10,397.074
+O2,small_objects,build: vector<unique_ptr>,1000000,10,53830796.000
+O2,growth,push_back,65536,10,51563.695
+O2,growth,new int[n] + p[i],65536,10,15074.332
+O2,zeroed_buffer,new int[n](),1024,10,378.401
+O2,small_objects,read: pointers shuffled,1000000,11,13940393.000
+O2,new_vs_malloc,new char[],262144,11,41.655
+O2,growth,new int[n] + p[i],1048576,11,276865.161
+O2,reading,std::array,65536,11,9910.126
+O2,new_vs_malloc,new char[],4096,11,38.085
+O2,new_vs_malloc,malloc,4096,11,33.533
+O2,growth,reserve + push_back,1024,11,626.214
+O2,zeroed_buffer,malloc + memset,65536,11,22674.703
+O2,new_vs_malloc,malloc,1048576,11,28.978
+O2,growth,resize + v[i],1048576,11,420688.559
+O2,new_vs_malloc,operator new,16,11,12.853
+O2,reading,vector v[i],65536,11,18526.658
+O2,zeroed_buffer,make_unique_for_overwrite,65536,11,20662.789
+O2,new_vs_malloc,new char[],65536,11,38.383
+O2,growth,new int[n] + p[i],1024,11,195.325
+O2,zeroed_buffer,malloc + memset,1024,11,323.384
+O2,small_objects,build: vector<Particle>,1000000,11,7110554.000
+O2,new_vs_malloc,malloc,16,11,12.555
+O2,zeroed_buffer,new int[n](),65536,11,29556.179
+O2,small_objects,build: vector<unique_ptr>,1000000,11,55603056.000
+O2,new_vs_malloc,operator new,64,11,14.567
+O2,new_vs_malloc,new char[],16,11,16.937
+O2,new_vs_malloc,malloc,262144,11,45.392
+O2,new_vs_malloc,new char[],64,11,17.411
+O2,growth,reserve + push_back,65536,11,61109.130
+O2,zeroed_buffer,vector<int>(n),65536,11,28757.441
+O2,new_vs_malloc,new char[],1048576,11,45.216
+O2,zeroed_buffer,new int[n](),1024,11,418.373
+O2,growth,resize + v[i],1024,11,373.873
+O2,zeroed_buffer,calloc,65536,11,30279.912
+O2,new_vs_malloc,operator new,256,11,15.978
+O2,zeroed_buffer,new int[n](),1048576,11,615429.949
+O2,new_vs_malloc,operator new,262144,11,48.849
+O2,new_vs_malloc,malloc,64,11,13.083
+O2,small_objects,read: vector<Particle>,1000000,11,1866637.545
+O2,growth,push_back,65536,11,66126.058
+O2,growth,reserve + push_back,1048576,11,1039208.895
+O2,new_vs_malloc,malloc,65536,11,42.939
+O2,zeroed_buffer,malloc + memset,1048576,11,599382.050
+O2,new_vs_malloc,new char[],256,11,16.132
+O2,zeroed_buffer,make_unique_for_overwrite,1024,11,458.762
+O2,new_vs_malloc,new char[],1024,11,17.546
+O2,small_objects,read: pointers in order,1000000,11,8917668.500
+O2,new_vs_malloc,operator new,1024,11,15.222
+O2,new_vs_malloc,operator new,4096,11,55.356
+O2,zeroed_buffer,new int[n],1048576,11,404318.737
+O2,zeroed_buffer,calloc,1048576,11,593752.902
+O2,new_vs_malloc,malloc,1024,11,12.531
+O2,reading,vector range-for,65536,11,25046.873
+O2,new_vs_malloc,malloc,256,11,13.108
+O2,zeroed_buffer,vector<int>(n),1048576,11,623444.231
+O2,new_vs_malloc,operator new,65536,11,48.602
+O2,growth,new int[n] + p[i],65536,11,18391.496
+O2,new_vs_malloc,operator new,1048576,11,46.973
+O2,zeroed_buffer,vector<int>(n),1024,11,460.735
+O2,zeroed_buffer,calloc,1024,11,478.503
+O2,growth,push_back,1024,11,967.781
+O2,zeroed_buffer,new int[n],1024,11,311.297
+O2,growth,push_back,1048576,11,1149451.250
+O2,growth,resize + v[i],65536,11,14146.707
+O2,reading,raw pointer,65536,11,19207.661
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,11,325031.063
+O2,zeroed_buffer,new int[n],65536,11,17840.713
+O2,new_vs_malloc,new char[],256,12,11.559
+O2,new_vs_malloc,new char[],65536,12,30.545
+O2,new_vs_malloc,new char[],1024,12,11.666
+O2,growth,push_back,1048576,12,1116579.250
+O2,growth,reserve + push_back,1024,12,675.643
+O2,new_vs_malloc,operator new,65536,12,32.342
+O2,new_vs_malloc,new char[],16,12,11.705
+O2,new_vs_malloc,new char[],64,12,11.806
+O2,new_vs_malloc,malloc,1024,12,7.472
+O2,growth,new int[n] + p[i],1024,12,184.104
+O2,small_objects,read: pointers in order,1000000,12,8396767.500
+O2,new_vs_malloc,malloc,16,12,7.677
+O2,new_vs_malloc,operator new,64,12,9.891
+O2,reading,raw pointer,65536,12,18070.691
+O2,reading,vector range-for,65536,12,17544.685
+O2,small_objects,build: vector<Particle>,1000000,12,6710537.500
+O2,zeroed_buffer,malloc + memset,65536,12,22165.999
+O2,new_vs_malloc,operator new,1024,12,10.118
+O2,growth,resize + v[i],65536,12,14048.157
+O2,new_vs_malloc,operator new,16,12,9.799
+O2,new_vs_malloc,malloc,1048576,12,30.984
+O2,new_vs_malloc,malloc,65536,12,40.960
+O2,new_vs_malloc,malloc,256,12,11.565
+O2,new_vs_malloc,malloc,64,12,9.187
+O2,zeroed_buffer,malloc + memset,1024,12,326.495
+O2,reading,std::array,65536,12,8842.870
+O2,zeroed_buffer,malloc + memset,1048576,12,491077.000
+O2,growth,new int[n] + p[i],65536,12,10163.447
+O2,zeroed_buffer,new int[n](),65536,12,22537.126
+O2,growth,push_back,65536,12,48167.576
+O2,zeroed_buffer,calloc,1048576,12,555114.902
+O2,reading,vector v[i],65536,12,21337.496
+O2,growth,resize + v[i],1048576,12,485070.088
+O2,new_vs_malloc,operator new,256,12,13.954
+O2,zeroed_buffer,new int[n],65536,12,21165.529
+O2,zeroed_buffer,new int[n],1048576,12,363174.316
+O2,small_objects,read: vector<Particle>,1000000,12,1873720.545
+O2,growth,new int[n] + p[i],1048576,12,296871.946
+O2,new_vs_malloc,malloc,4096,12,50.450
+O2,small_objects,build: vector<unique_ptr>,1000000,12,50748020.000
+O2,zeroed_buffer,vector<int>(n),1048576,12,494292.821
+O2,new_vs_malloc,new char[],1048576,12,28.873
+O2,new_vs_malloc,new char[],262144,12,26.386
+O2,zeroed_buffer,calloc,65536,12,21605.548
+O2,growth,reserve + push_back,65536,12,36486.944
+O2,growth,reserve + push_back,1048576,12,801061.263
+O2,zeroed_buffer,make_unique_for_overwrite,65536,12,20955.375
+O2,growth,resize + v[i],1024,12,299.098
+O2,new_vs_malloc,new char[],4096,12,52.598
+O2,zeroed_buffer,make_unique_for_overwrite,1024,12,394.752
+O2,new_vs_malloc,operator new,262144,12,39.252
+O2,zeroed_buffer,vector<int>(n),1024,12,435.305
+O2,zeroed_buffer,vector<int>(n),65536,12,26752.531
+O2,small_objects,read: pointers shuffled,1000000,12,14227832.000
+O2,new_vs_malloc,operator new,1048576,12,27.611
+O2,zeroed_buffer,new int[n],1024,12,304.391
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,12,320024.635
+O2,zeroed_buffer,new int[n](),1048576,12,482762.205
+O2,zeroed_buffer,calloc,1024,12,351.542
+O2,new_vs_malloc,malloc,262144,12,24.635
+O2,new_vs_malloc,operator new,4096,12,33.324
+O2,zeroed_buffer,new int[n](),1024,12,326.858
+O2,growth,push_back,1024,12,773.188
+O2,zeroed_buffer,malloc + memset,1048576,13,486236.250
+O2,growth,resize + v[i],1048576,13,414382.559
+O2,new_vs_malloc,malloc,256,13,7.539
+O2,small_objects,read: vector<Particle>,1000000,13,1746326.818
+O2,new_vs_malloc,operator new,256,13,9.999
+O2,small_objects,read: pointers in order,1000000,13,8109289.500
+O2,reading,vector v[i],65536,13,18545.986
+O2,new_vs_malloc,operator new,64,13,10.292
+O2,new_vs_malloc,new char[],16,13,12.637
+O2,zeroed_buffer,new int[n],1024,13,322.065
+O2,zeroed_buffer,vector<int>(n),1048576,13,512854.872
+O2,growth,resize + v[i],1024,13,228.645
+O2,growth,push_back,65536,13,48473.853
+O2,small_objects,read: pointers shuffled,1000000,13,13919291.000
+O2,small_objects,build: vector<Particle>,1000000,13,6624611.000
+O2,new_vs_malloc,operator new,65536,13,27.204
+O2,new_vs_malloc,operator new,1048576,13,27.366
+O2,new_vs_malloc,malloc,4096,13,29.617
+O2,growth,push_back,1048576,13,1246151.833
+O2,new_vs_malloc,malloc,1048576,13,30.328
+O2,zeroed_buffer,malloc + memset,1024,13,337.911
+O2,growth,reserve + push_back,1048576,13,779972.105
+O2,new_vs_malloc,malloc,65536,13,29.541
+O2,zeroed_buffer,make_unique_for_overwrite,1024,13,367.872
+O2,zeroed_buffer,new int[n](),1024,13,326.723
+O2,new_vs_malloc,new char[],1024,13,11.442
+O2,new_vs_malloc,operator new,1024,13,9.781
+O2,new_vs_malloc,malloc,64,13,7.203
+O2,zeroed_buffer,new int[n](),1048576,13,482858.513
+O2,new_vs_malloc,new char[],256,13,11.469
+O2,zeroed_buffer,calloc,1048576,13,472504.780
+O2,new_vs_malloc,new char[],262144,13,30.240
+O2,new_vs_malloc,new char[],65536,13,27.605
+O2,zeroed_buffer,vector<int>(n),1024,13,329.580
+O2,zeroed_buffer,calloc,1024,13,364.571
+O2,new_vs_malloc,new char[],64,13,11.637
+O2,zeroed_buffer,vector<int>(n),65536,13,21956.845
+O2,reading,raw pointer,65536,13,17256.997
+O2,zeroed_buffer,calloc,65536,13,24538.128
+O2,new_vs_malloc,operator new,16,13,9.982
+O2,reading,std::array,65536,13,8841.527
+O2,growth,reserve + push_back,65536,13,35955.814
+O2,growth,new int[n] + p[i],1048576,13,220536.125
+O2,new_vs_malloc,new char[],1048576,13,27.730
+O2,growth,new int[n] + p[i],65536,13,9787.293
+O2,zeroed_buffer,new int[n],65536,13,18621.372
+O2,new_vs_malloc,malloc,262144,13,24.172
+O2,growth,new int[n] + p[i],1024,13,180.222
+O2,new_vs_malloc,new char[],4096,13,32.761
+O2,reading,vector range-for,65536,13,17231.216
+O2,zeroed_buffer,malloc + memset,65536,13,22032.575
+O2,small_objects,build: vector<unique_ptr>,1000000,13,41336997.000
+O2,zeroed_buffer,new int[n],1048576,13,303648.737
+O2,new_vs_malloc,operator new,262144,13,24.980
+O2,zeroed_buffer,make_unique_for_overwrite,65536,13,17697.597
+O2,zeroed_buffer,new int[n](),65536,13,21627.624
+O2,new_vs_malloc,malloc,16,13,7.172
+O2,growth,reserve + push_back,1024,13,563.182
+O2,new_vs_malloc,malloc,1024,13,7.134
+O2,growth,push_back,1024,13,793.547
+O2,new_vs_malloc,operator new,4096,13,32.680
+O2,growth,resize + v[i],65536,13,15147.563
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,13,311208.127
+O2,growth,new int[n] + p[i],1048576,14,235198.375
+O2,growth,resize + v[i],1048576,14,326142.441
+O2,new_vs_malloc,operator new,262144,14,27.453
+O2,new_vs_malloc,malloc,4096,14,30.281
+O2,zeroed_buffer,vector<int>(n),65536,14,21703.685
+O2,small_objects,read: pointers shuffled,1000000,14,13292908.000
+O2,new_vs_malloc,new char[],65536,14,28.458
+O2,new_vs_malloc,new char[],1024,14,11.513
+O2,growth,new int[n] + p[i],65536,14,9865.788
+O2,new_vs_malloc,new char[],64,14,11.435
+O2,growth,reserve + push_back,65536,14,36280.806
+O2,small_objects,read: pointers in order,1000000,14,7060272.500
+O2,new_vs_malloc,operator new,64,14,13.323
+O2,reading,vector range-for,65536,14,18911.085
+O2,new_vs_malloc,new char[],256,14,13.380
+O2,new_vs_malloc,new char[],1048576,14,27.532
+O2,reading,std::array,65536,14,9112.885
+O2,zeroed_buffer,vector<int>(n),1048576,14,489252.923
+O2,zeroed_buffer,calloc,1048576,14,477197.512
+O2,small_objects,build: vector<unique_ptr>,1000000,14,43535510.000
+O2,new_vs_malloc,malloc,1048576,14,25.609
+O2,new_vs_malloc,malloc,65536,14,25.832
+O2,new_vs_malloc,malloc,64,14,7.778
+O2,zeroed_buffer,new int[n],1024,14,300.450
+O2,new_vs_malloc,operator new,1048576,14,26.279
+O2,zeroed_buffer,make_unique_for_overwrite,1024,14,301.794
+O2,new_vs_malloc,operator new,4096,14,31.096
+O2,zeroed_buffer,malloc + memset,1048576,14,443317.600
+O2,reading,raw pointer,65536,14,17329.869
+O2,zeroed_buffer,vector<int>(n),1024,14,322.442
+O2,growth,resize + v[i],1024,14,206.869
+O2,small_objects,read: vector<Particle>,1000000,14,1583726.182
+O2,zeroed_buffer,malloc + memset,1024,14,322.946
+O2,new_vs_malloc,operator new,256,14,9.838
+O2,new_vs_malloc,malloc,262144,14,23.762
+O2,growth,push_back,65536,14,42322.381
+O2,new_vs_malloc,new char[],262144,14,26.371
+O2,growth,reserve + push_back,1048576,14,657149.737
+O2,small_objects,build: vector<Particle>,1000000,14,6056764.000
+O2,zeroed_buffer,new int[n],1048576,14,297396.930
+O2,growth,push_back,1048576,14,992906.750
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,14,285065.714
+O2,new_vs_malloc,operator new,65536,14,27.019
+O2,new_vs_malloc,malloc,256,14,7.176
+O2,new_vs_malloc,new char[],16,14,11.346
+O2,growth,new int[n] + p[i],1024,14,182.327
+O2,growth,push_back,1024,14,813.920
+O2,zeroed_buffer,new int[n](),65536,14,21619.608
+O2,new_vs_malloc,operator new,16,14,9.816
+O2,zeroed_buffer,calloc,1024,14,322.522
+O2,zeroed_buffer,new int[n](),1048576,14,449511.667
+O2,growth,resize + v[i],65536,14,14677.545
+O2,new_vs_malloc,new char[],4096,14,33.602
+O2,reading,vector v[i],65536,14,17350.283
+O2,zeroed_buffer,new int[n](),1024,14,326.984
+O2,zeroed_buffer,malloc + memset,65536,14,21534.471
+O2,zeroed_buffer,new int[n],65536,14,17435.561
+O2,growth,reserve + push_back,1024,14,578.479
+O2,new_vs_malloc,malloc,1024,14,7.091
+O2,zeroed_buffer,calloc,65536,14,21742.164
+O2,new_vs_malloc,malloc,16,14,7.122
+O2,new_vs_malloc,operator new,1024,14,9.751
+O2,zeroed_buffer,make_unique_for_overwrite,65536,14,17228.924
+O2,zeroed_buffer,vector<int>(n),65536,15,21453.536
+O2,growth,push_back,65536,15,42584.414
+O2,new_vs_malloc,malloc,1048576,15,24.957
+O2,new_vs_malloc,new char[],4096,15,33.306
+O2,new_vs_malloc,malloc,262144,15,24.059
+O2,zeroed_buffer,new int[n],1024,15,305.833
+O2,zeroed_buffer,malloc + memset,1048576,15,445200.950
+O2,zeroed_buffer,calloc,1024,15,322.976
+O2,zeroed_buffer,new int[n],1048576,15,296529.439
+O2,small_objects,build: vector<Particle>,1000000,15,5713077.500
+O2,zeroed_buffer,malloc + memset,65536,15,21673.139
+O2,new_vs_malloc,malloc,1024,15,7.122
+O2,new_vs_malloc,new char[],1048576,15,27.834
+O2,new_vs_malloc,new char[],256,15,11.404
+O2,new_vs_malloc,new char[],64,15,11.433
+O2,zeroed_buffer,vector<int>(n),1024,15,375.193
+O2,zeroed_buffer,calloc,1048576,15,496559.488
+O2,zeroed_buffer,new int[n](),1024,15,323.150
+O2,growth,resize + v[i],1024,15,201.633
+O2,reading,vector range-for,65536,15,18171.152
+O2,new_vs_malloc,operator new,256,15,10.042
+O2,growth,reserve + push_back,1024,15,614.043
+O2,growth,reserve + push_back,1048576,15,775194.421
+O2,zeroed_buffer,malloc + memset,1024,15,321.592
+O2,growth,resize + v[i],65536,15,13968.708
+O2,new_vs_malloc,operator new,4096,15,34.075
+O2,new_vs_malloc,operator new,65536,15,26.039
+O2,new_vs_malloc,new char[],262144,15,26.943
+O2,growth,push_back,1048576,15,1154595.333
+O2,reading,raw pointer,65536,15,17347.637
+O2,new_vs_malloc,new char[],16,15,12.428
+O2,growth,resize + v[i],1048576,15,450673.059
+O2,new_vs_malloc,malloc,16,15,7.227
+O2,zeroed_buffer,make_unique_for_overwrite,65536,15,17352.257
+O2,reading,std::array,65536,15,8638.976
+O2,small_objects,read: pointers in order,1000000,15,8719565.500
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,15,305142.730
+O2,zeroed_buffer,new int[n](),65536,15,21633.019
+O2,small_objects,build: vector<unique_ptr>,1000000,15,40194812.000
+O2,zeroed_buffer,new int[n](),1048576,15,489511.564
+O2,new_vs_malloc,malloc,256,15,7.501
+O2,growth,new int[n] + p[i],1024,15,180.033
+O2,growth,new int[n] + p[i],1048576,15,226311.821
+O2,small_objects,read: vector<Particle>,1000000,15,1852448.273
+O2,new_vs_malloc,malloc,65536,15,25.350
+O2,new_vs_malloc,operator new,16,15,11.195
+O2,new_vs_malloc,operator new,1048576,15,25.786
+O2,growth,push_back,1024,15,771.445
+O2,small_objects,read: pointers shuffled,1000000,15,15048700.000
+O2,new_vs_malloc,malloc,4096,15,35.041
+O2,reading,vector v[i],65536,15,17429.407
+O2,new_vs_malloc,malloc,64,15,7.430
+O2,growth,new int[n] + p[i],65536,15,9861.944
+O2,zeroed_buffer,calloc,65536,15,21657.496
+O2,new_vs_malloc,new char[],1024,15,11.499
+O2,new_vs_malloc,new char[],65536,15,29.132
+O2,new_vs_malloc,operator new,262144,15,27.802
+O2,zeroed_buffer,new int[n],65536,15,18093.598
+O2,zeroed_buffer,make_unique_for_overwrite,1024,15,317.593
+O2,zeroed_buffer,vector<int>(n),1048576,15,489002.795
+O2,growth,reserve + push_back,65536,15,36330.625
+O2,new_vs_malloc,operator new,64,15,11.840
+O2,new_vs_malloc,operator new,1024,15,9.820
+O2,growth,reserve + push_back,65536,16,35802.868
+O2,zeroed_buffer,make_unique_for_overwrite,1024,16,305.388
+O2,new_vs_malloc,malloc,1024,16,8.024
+O2,small_objects,build: vector<Particle>,1000000,16,7047060.000
+O2,growth,push_back,1024,16,797.984
+O2,new_vs_malloc,malloc,262144,16,24.103
+O2,new_vs_malloc,operator new,4096,16,32.291
+O2,new_vs_malloc,malloc,256,16,7.337
+O2,new_vs_malloc,operator new,65536,16,34.629
+O2,new_vs_malloc,operator new,16,16,9.758
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,16,327792.603
+O2,new_vs_malloc,new char[],64,16,11.554
+O2,growth,resize + v[i],1024,16,222.562
+O2,new_vs_malloc,malloc,64,16,7.128
+O2,growth,resize + v[i],1048576,16,438894.647
+O2,zeroed_buffer,new int[n](),65536,16,23631.952
+O2,growth,reserve + push_back,1024,16,594.001
+O2,growth,new int[n] + p[i],1048576,16,269062.286
+O2,growth,push_back,65536,16,43334.904
+O2,new_vs_malloc,malloc,16,16,7.241
+O2,new_vs_malloc,operator new,1048576,16,27.711
+O2,new_vs_malloc,malloc,4096,16,29.937
+O2,new_vs_malloc,new char[],65536,16,31.388
+O2,reading,vector range-for,65536,16,17483.142
+O2,zeroed_buffer,malloc + memset,1048576,16,457478.150
+O2,zeroed_buffer,new int[n],65536,16,17716.255
+O2,new_vs_malloc,operator new,1024,16,9.983
+O2,zeroed_buffer,malloc + memset,1024,16,324.796
+O2,new_vs_malloc,malloc,65536,16,25.059
+O2,zeroed_buffer,calloc,1024,16,330.634
+O2,small_objects,read: pointers shuffled,1000000,16,14006325.000
+O2,new_vs_malloc,operator new,256,16,10.798
+O2,reading,raw pointer,65536,16,20530.037
+O2,growth,push_back,1048576,16,1139591.083
+O2,growth,new int[n] + p[i],1024,16,193.076
+O2,small_objects,read: pointers in order,1000000,16,7049813.500
+O2,growth,resize + v[i],65536,16,14029.593
+O2,zeroed_buffer,calloc,1048576,16,442333.000
+O2,new_vs_malloc,new char[],1024,16,11.688
+O2,zeroed_buffer,new int[n],1024,16,301.828
+O2,zeroed_buffer,vector<int>(n),1048576,16,471046.872
+O2,new_vs_malloc,new char[],262144,16,27.244
+O2,zeroed_buffer,new int[n](),1024,16,332.405
+O2,new_vs_malloc,malloc,1048576,16,27.405
+O2,zeroed_buffer,new int[n],1048576,16,306933.579
+O2,zeroed_buffer,calloc,65536,16,22799.109
+O2,new_vs_malloc,new char[],256,16,11.912
+O2,reading,vector v[i],65536,16,19484.381
+O2,growth,reserve + push_back,1048576,16,732554.737
+O2,new_vs_malloc,operator new,262144,16,25.011
+O2,new_vs_malloc,new char[],1048576,16,28.355
+O2,zeroed_buffer,new int[n](),1048576,16,542599.692
+O2,new_vs_malloc,new char[],4096,16,34.238
+O2,new_vs_malloc,new char[],16,16,11.777
+O2,growth,new int[n] + p[i],65536,16,10092.125
+O2,reading,std::array,65536,16,10010.224
+O2,new_vs_malloc,operator new,64,16,10.648
+O2,small_objects,build: vector<unique_ptr>,1000000,16,48081324.000
+O2,zeroed_buffer,vector<int>(n),65536,16,23817.421
+O2,zeroed_buffer,vector<int>(n),1024,16,385.599
+O2,small_objects,read: vector<Particle>,1000000,16,2248267.727
+O2,zeroed_buffer,malloc + memset,65536,16,24618.372
+O2,zeroed_buffer,make_unique_for_overwrite,65536,16,20910.042
+O2,new_vs_malloc,operator new,65536,17,35.237
+O2,growth,resize + v[i],65536,17,17905.973
+O2,new_vs_malloc,malloc,1024,17,7.564
+O2,growth,reserve + push_back,1024,17,608.974
+O2,reading,std::array,65536,17,8660.645
+O2,new_vs_malloc,operator new,262144,17,29.911
+O2,new_vs_malloc,malloc,1048576,17,26.884
+O2,small_objects,build: vector<Particle>,1000000,17,7033706.500
+O2,small_objects,read: pointers shuffled,1000000,17,14616495.000
+O2,new_vs_malloc,new char[],16,17,11.926
+O2,growth,reserve + push_back,65536,17,38913.608
+O2,new_vs_malloc,new char[],1048576,17,29.389
+O2,zeroed_buffer,make_unique_for_overwrite,65536,17,18623.613
+O2,new_vs_malloc,new char[],256,17,11.986
+O2,zeroed_buffer,new int[n],1048576,17,324488.825
+O2,small_objects,read: vector<Particle>,1000000,17,1755390.000
+O2,zeroed_buffer,calloc,1024,17,351.286
+O2,zeroed_buffer,vector<int>(n),1048576,17,502855.897
+O2,new_vs_malloc,malloc,16,17,7.508
+O2,new_vs_malloc,new char[],4096,17,37.424
+O2,reading,vector range-for,65536,17,18711.216
+O2,zeroed_buffer,new int[n],65536,17,17542.553
+O2,growth,push_back,65536,17,49633.003
+O2,zeroed_buffer,calloc,1048576,17,508691.512
+O2,new_vs_malloc,operator new,256,17,10.301
+O2,reading,vector v[i],65536,17,17967.563
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,17,311020.587
+O2,zeroed_buffer,vector<int>(n),1024,17,435.900
+O2,new_vs_malloc,new char[],64,17,11.686
+O2,zeroed_buffer,malloc + memset,65536,17,21495.673
+O2,growth,new int[n] + p[i],65536,17,11020.015
+O2,zeroed_buffer,new int[n](),65536,17,21522.016
+O2,small_objects,read: pointers in order,1000000,17,6744069.500
+O2,zeroed_buffer,malloc + memset,1024,17,343.220
+O2,growth,reserve + push_back,1048576,17,648217.053
+O2,new_vs_malloc,malloc,262144,17,23.679
+O2,new_vs_malloc,operator new,4096,17,31.172
+O2,zeroed_buffer,new int[n](),1048576,17,443035.846
+O2,growth,push_back,1048576,17,955160.250
+O2,new_vs_malloc,operator new,1024,17,9.771
+O2,growth,push_back,1024,17,778.879
+O2,new_vs_malloc,malloc,64,17,7.075
+O2,new_vs_malloc,malloc,4096,17,29.352
+O2,new_vs_malloc,malloc,65536,17,24.584
+O2,zeroed_buffer,make_unique_for_overwrite,1024,17,301.492
+O2,growth,resize + v[i],1024,17,200.963
+O2,new_vs_malloc,operator new,1048576,17,25.667
+O2,growth,resize + v[i],1048576,17,344861.500
+O2,new_vs_malloc,operator new,16,17,9.809
+O2,zeroed_buffer,calloc,65536,17,21455.937
+O2,new_vs_malloc,new char[],1024,17,11.389
+O2,zeroed_buffer,new int[n],1024,17,301.447
+O2,zeroed_buffer,new int[n](),1024,17,321.850
+O2,growth,new int[n] + p[i],1048576,17,193421.857
+O2,new_vs_malloc,operator new,64,17,9.802
+O2,zeroed_buffer,vector<int>(n),65536,17,21429.580
+O2,growth,new int[n] + p[i],1024,17,179.256
+O2,zeroed_buffer,malloc + memset,1048576,17,446893.250
+O2,new_vs_malloc,new char[],262144,17,25.883
+O2,new_vs_malloc,new char[],65536,17,27.329
+O2,small_objects,build: vector<unique_ptr>,1000000,17,39549197.000
+O2,new_vs_malloc,malloc,256,17,7.455
+O2,reading,raw pointer,65536,17,17250.423
+O2,growth,new int[n] + p[i],1024,18,179.148
+O2,zeroed_buffer,new int[n],1024,18,297.951
+O2,new_vs_malloc,operator new,64,18,9.756
+O2,growth,resize + v[i],65536,18,14170.172
+O2,reading,raw pointer,65536,18,17855.719
+O2,new_vs_malloc,operator new,1024,18,9.743
+O2,small_objects,build: vector<Particle>,1000000,18,5380034.500
+O2,small_objects,read: vector<Particle>,1000000,18,1486209.455
+O2,zeroed_buffer,new int[n](),65536,18,21640.330
+O2,zeroed_buffer,vector<int>(n),1048576,18,458494.513
+O2,growth,new int[n] + p[i],1048576,18,183312.089
+O2,growth,push_back,65536,18,41853.571
+O2,zeroed_buffer,calloc,1024,18,320.503
+O2,new_vs_malloc,new char[],4096,18,32.621
+O2,new_vs_malloc,malloc,262144,18,23.895
+O2,new_vs_malloc,malloc,1024,18,7.350
+O2,new_vs_malloc,malloc,4096,18,29.679
+O2,new_vs_malloc,malloc,16,18,7.157
+O2,growth,push_back,1024,18,745.489
+O2,zeroed_buffer,malloc + memset,1024,18,321.932
+O2,growth,push_back,1048576,18,1052082.250
+O2,zeroed_buffer,malloc + memset,1048576,18,437935.900
+O2,reading,std::array,65536,18,8793.178
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,18,299502.984
+O2,small_objects,read: pointers in order,1000000,18,8272420.500
+O2,zeroed_buffer,make_unique_for_overwrite,65536,18,19176.756
+O2,reading,vector v[i],65536,18,17394.361
+O2,growth,resize + v[i],1048576,18,360174.441
+O2,zeroed_buffer,vector<int>(n),1024,18,326.651
+O2,new_vs_malloc,malloc,1048576,18,24.213
+O2,zeroed_buffer,vector<int>(n),65536,18,21450.460
+O2,growth,new int[n] + p[i],65536,18,10064.626
+O2,new_vs_malloc,new char[],64,18,11.636
+O2,new_vs_malloc,new char[],1024,18,11.437
+O2,new_vs_malloc,operator new,4096,18,31.529
+O2,new_vs_malloc,new char[],1048576,18,27.985
+O2,reading,vector range-for,65536,18,26712.836
+O2,small_objects,read: pointers shuffled,1000000,18,14916402.000
+O2,new_vs_malloc,new char[],256,18,14.077
+O2,zeroed_buffer,make_unique_for_overwrite,1024,18,364.450
+O2,new_vs_malloc,new char[],65536,18,38.970
+O2,growth,reserve + push_back,1048576,18,887026.211
+O2,small_objects,build: vector<unique_ptr>,1000000,18,45510072.000
+O2,zeroed_buffer,new int[n](),1024,18,418.775
+O2,growth,reserve + push_back,1024,18,850.922
+O2,new_vs_malloc,operator new,16,18,12.093
+O2,new_vs_malloc,malloc,65536,18,36.077
+O2,zeroed_buffer,malloc + memset,65536,18,24304.428
+O2,zeroed_buffer,calloc,1048576,18,548698.366
+O2,zeroed_buffer,calloc,65536,18,24740.712
+O2,new_vs_malloc,malloc,64,18,9.983
+O2,new_vs_malloc,operator new,1048576,18,37.285
+O2,new_vs_malloc,new char[],262144,18,38.957
+O2,new_vs_malloc,operator new,256,18,11.742
+O2,new_vs_malloc,new char[],16,18,14.189
+O2,zeroed_buffer,new int[n](),1048576,18,561606.974
+O2,growth,resize + v[i],1024,18,274.591
+O2,new_vs_malloc,operator new,65536,18,39.370
+O2,new_vs_malloc,malloc,256,18,7.338
+O2,zeroed_buffer,new int[n],65536,18,19329.974
+O2,zeroed_buffer,new int[n],1048576,18,319811.211
+O2,growth,reserve + push_back,65536,18,42240.913
+O2,new_vs_malloc,operator new,262144,18,25.087
+O2,growth,resize + v[i],65536,19,14242.748
+O2,growth,resize + v[i],1048576,19,364502.176
+O2,growth,reserve + push_back,1048576,19,720609.789
+O2,zeroed_buffer,new int[n],1024,19,333.847
+O2,zeroed_buffer,make_unique_for_overwrite,65536,19,18137.158
+O2,zeroed_buffer,malloc + memset,1024,19,349.496
+O2,new_vs_malloc,operator new,16,19,10.874
+O2,small_objects,read: pointers in order,1000000,19,8626671.000
+O2,new_vs_malloc,operator new,262144,19,26.007
+O2,zeroed_buffer,new int[n](),1024,19,329.401
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,19,317353.778
+O2,new_vs_malloc,new char[],256,19,11.770
+O2,growth,reserve + push_back,65536,19,45009.870
+O2,small_objects,read: vector<Particle>,1000000,19,2050071.364
+O2,new_vs_malloc,malloc,1024,19,7.758
+O2,zeroed_buffer,malloc + memset,65536,19,23141.431
+O2,reading,vector range-for,65536,19,27715.026
+O2,new_vs_malloc,operator new,64,19,10.930
+O2,growth,push_back,65536,19,58138.726
+O2,new_vs_malloc,malloc,64,19,7.339
+O2,reading,raw pointer,65536,19,17611.453
+O2,new_vs_malloc,operator new,1024,19,10.829
+O2,zeroed_buffer,malloc + memset,1048576,19,635732.400
+O2,reading,vector v[i],65536,19,18666.170
+O2,zeroed_buffer,calloc,1048576,19,469033.756
+O2,zeroed_buffer,vector<int>(n),1024,19,331.825
+O2,new_vs_malloc,new char[],1024,19,11.509
+O2,new_vs_malloc,malloc,65536,19,29.300
+O2,new_vs_malloc,operator new,4096,19,36.387
+O2,new_vs_malloc,malloc,262144,19,36.450
+O2,zeroed_buffer,new int[n],65536,19,20357.859
+O2,zeroed_buffer,vector<int>(n),65536,19,24296.949
+O2,small_objects,build: vector<unique_ptr>,1000000,19,58213115.000
+O2,zeroed_buffer,new int[n](),1048576,19,689792.513
+O2,zeroed_buffer,vector<int>(n),1048576,19,651257.410
+O2,growth,push_back,1024,19,1152.120
+O2,new_vs_malloc,malloc,1048576,19,36.782
+O2,growth,reserve + push_back,1024,19,845.947
+O2,growth,resize + v[i],1024,19,207.311
+O2,new_vs_malloc,new char[],64,19,11.543
+O2,new_vs_malloc,new char[],262144,19,26.247
+O2,new_vs_malloc,new char[],4096,19,33.190
+O2,zeroed_buffer,calloc,65536,19,21524.672
+O2,new_vs_malloc,new char[],16,19,11.415
+O2,growth,new int[n] + p[i],1048576,19,235411.375
+O2,new_vs_malloc,new char[],65536,19,28.077
+O2,zeroed_buffer,new int[n](),65536,19,21804.200
+O2,zeroed_buffer,new int[n],1048576,19,306753.088
+O2,zeroed_buffer,make_unique_for_overwrite,1024,19,303.710
+O2,growth,new int[n] + p[i],1024,19,181.672
+O2,new_vs_malloc,malloc,16,19,7.138
+O2,new_vs_malloc,malloc,256,19,7.170
+O2,small_objects,build: vector<Particle>,1000000,19,6061245.000
+O2,growth,push_back,1048576,19,1053193.750
+O2,new_vs_malloc,operator new,1048576,19,25.978
+O2,small_objects,read: pointers shuffled,1000000,19,13174609.000
+O2,reading,std::array,65536,19,10410.162
+O2,new_vs_malloc,malloc,4096,19,30.600
+O2,growth,new int[n] + p[i],65536,19,9785.313
+O2,new_vs_malloc,operator new,65536,19,26.171
+O2,zeroed_buffer,calloc,1024,19,320.335
+O2,new_vs_malloc,operator new,256,19,9.857
+O2,new_vs_malloc,new char[],1048576,19,28.183
+O2,new_vs_malloc,operator new,64,20,9.847
+O2,zeroed_buffer,malloc + memset,1048576,20,448021.275
+O2,growth,new int[n] + p[i],1048576,20,185397.857
+O2,new_vs_malloc,malloc,16,20,7.153
+O2,new_vs_malloc,malloc,262144,20,23.933
+O2,zeroed_buffer,calloc,1048576,20,445064.585
+O2,zeroed_buffer,new int[n],1024,20,300.043
+O2,small_objects,build: vector<Particle>,1000000,20,5350768.500
+O2,new_vs_malloc,new char[],65536,20,27.474
+O2,zeroed_buffer,vector<int>(n),65536,20,21442.053
+O2,zeroed_buffer,vector<int>(n),1048576,20,448831.410
+O2,reading,vector v[i],65536,20,17299.130
+O2,zeroed_buffer,calloc,1024,20,321.514
+O2,new_vs_malloc,operator new,4096,20,30.909
+O2,zeroed_buffer,new int[n](),1024,20,363.864
+O2,small_objects,read: vector<Particle>,1000000,20,1942747.000
+O2,small_objects,build: vector<unique_ptr>,1000000,20,56220039.000
+O2,zeroed_buffer,make_unique_for_overwrite,65536,20,20909.187
+O2,new_vs_malloc,malloc,1048576,20,38.050
+O2,new_vs_malloc,new char[],256,20,15.461
+O2,new_vs_malloc,malloc,4096,20,47.705
+O2,new_vs_malloc,new char[],64,20,14.700
+O2,zeroed_buffer,calloc,65536,20,25995.972
+O2,reading,raw pointer,65536,20,22603.819
+O2,growth,reserve + push_back,65536,20,45312.118
+O2,zeroed_buffer,malloc + memset,1024,20,381.745
+O2,small_objects,read: pointers in order,1000000,20,9106528.500
+O2,zeroed_buffer,malloc + memset,65536,20,24588.347
+O2,growth,push_back,65536,20,57870.472
+O2,zeroed_buffer,new int[n](),1048576,20,561003.692
+O2,reading,std::array,65536,20,11818.999
+O2,new_vs_malloc,new char[],16,20,16.235
+O2,new_vs_malloc,malloc,65536,20,41.079
+O2,new_vs_malloc,operator new,262144,20,37.822
+O2,new_vs_malloc,new char[],262144,20,33.311
+O2,growth,new int[n] + p[i],65536,20,13426.774
+O2,new_vs_malloc,operator new,1024,20,13.185
+O2,growth,push_back,1048576,20,1324825.667
+O2,growth,resize + v[i],65536,20,19557.577
+O2,new_vs_malloc,operator new,1048576,20,29.676
+O2,zeroed_buffer,vector<int>(n),1024,20,329.520
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,20,318484.159
+O2,growth,resize + v[i],1048576,20,453759.471
+O2,new_vs_malloc,operator new,256,20,13.471
+O2,reading,vector range-for,65536,20,22308.906
+O2,growth,reserve + push_back,1024,20,824.322
+O2,new_vs_malloc,operator new,16,20,13.380
+O2,growth,push_back,1024,20,1495.786
+O2,zeroed_buffer,new int[n],65536,20,25447.770
+O2,zeroed_buffer,new int[n],1048576,20,350603.526
+O2,zeroed_buffer,make_unique_for_overwrite,1024,20,394.372
+O2,new_vs_malloc,operator new,65536,20,37.968
+O2,growth,resize + v[i],1024,20,318.976
+O2,new_vs_malloc,new char[],1024,20,14.461
+O2,new_vs_malloc,malloc,1024,20,10.748
+O2,small_objects,read: pointers shuffled,1000000,20,13407093.000
+O2,new_vs_malloc,malloc,256,20,12.904
+O2,zeroed_buffer,new int[n](),65536,20,29029.694
+O2,new_vs_malloc,new char[],4096,20,34.594
+O2,growth,reserve + push_back,1048576,20,1072614.368
+O2,new_vs_malloc,malloc,64,20,9.447
+O2,new_vs_malloc,new char[],1048576,20,42.063
+O2,growth,new int[n] + p[i],1024,20,272.062
+O2,small_objects,read: vector<Particle>,1000000,21,1734988.000
+O2,zeroed_buffer,new int[n](),1024,21,419.384
+O2,growth,push_back,1024,21,1246.379
+O2,new_vs_malloc,malloc,256,21,11.988
+O2,growth,reserve + push_back,1024,21,1028.283
+O2,growth,resize + v[i],1024,21,357.793
+O2,reading,vector v[i],65536,21,24277.208
+O2,new_vs_malloc,operator new,1048576,21,46.499
+O2,growth,reserve + push_back,65536,21,61520.406
+O2,zeroed_buffer,new int[n](),1048576,21,562283.974
+O2,zeroed_buffer,make_unique_for_overwrite,1024,21,408.594
+O2,zeroed_buffer,malloc + memset,65536,21,28911.023
+O2,new_vs_malloc,new char[],1024,21,17.134
+O2,zeroed_buffer,new int[n],1024,21,433.884
+O2,new_vs_malloc,malloc,64,21,13.254
+O2,growth,new int[n] + p[i],1048576,21,307596.911
+O2,new_vs_malloc,new char[],1048576,21,44.483
+O2,zeroed_buffer,vector<int>(n),1024,21,387.854
+O2,zeroed_buffer,malloc + memset,1024,21,422.464
+O2,zeroed_buffer,vector<int>(n),1048576,21,656188.462
+O2,new_vs_malloc,operator new,1024,21,12.129
+O2,new_vs_malloc,new char[],65536,21,40.075
+O2,small_objects,build: vector<Particle>,1000000,21,8993019.500
+O2,zeroed_buffer,calloc,1048576,21,702689.854
+O2,zeroed_buffer,malloc + memset,1048576,21,546283.425
+O2,new_vs_malloc,operator new,256,21,14.181
+O2,new_vs_malloc,malloc,16,21,11.032
+O2,new_vs_malloc,malloc,65536,21,39.494
+O2,new_vs_malloc,malloc,1024,21,11.080
+O2,zeroed_buffer,make_unique_for_overwrite,65536,21,19841.941
+O2,new_vs_malloc,new char[],16,21,15.653
+O2,small_objects,build: vector<unique_ptr>,1000000,21,58098248.000
+O2,growth,new int[n] + p[i],1024,21,320.582
+O2,growth,new int[n] + p[i],65536,21,17398.564
+O2,zeroed_buffer,new int[n],1048576,21,398850.263
+O2,reading,vector range-for,65536,21,21762.025
+O2,new_vs_malloc,new char[],262144,21,43.442
+O2,zeroed_buffer,vector<int>(n),65536,21,27703.979
+O2,growth,resize + v[i],65536,21,22940.983
+O2,zeroed_buffer,make_unique_for_overwrite,1048576,21,382865.302
+O2,growth,push_back,65536,21,61973.371
+O2,new_vs_malloc,operator new,64,21,13.533
+O2,reading,std::array,65536,21,12076.910
+O2,new_vs_malloc,operator new,65536,21,41.216
+O2,zeroed_buffer,new int[n](),65536,21,25923.777
+O2,small_objects,read: pointers in order,1000000,21,9683699.000
+O2,new_vs_malloc,operator new,4096,21,48.985
+O2,small_objects,read: pointers shuffled,1000000,21,13949070.000
+O2,growth,reserve + push_back,1048576,21,939087.421
+O2,zeroed_buffer,calloc,1024,21,402.956
+O2,new_vs_malloc,malloc,262144,21,38.966
+O2,new_vs_malloc,new char[],64,21,16.026
+O2,new_vs_malloc,operator new,16,21,13.960
+O2,zeroed_buffer,calloc,65536,21,24284.149
+O2,zeroed_buffer,new int[n],65536,21,20273.251
+O2,reading,raw pointer,65536,21,19802.371
+O2,new_vs_malloc,malloc,4096,21,46.348
+O2,new_vs_malloc,malloc,1048576,21,38.342
+O2,new_vs_malloc,new char[],4096,21,51.236
+O2,growth,resize + v[i],1048576,21,479968.353
+O2,growth,push_back,1048576,21,1332053.000
+O2,new_vs_malloc,new char[],256,21,15.573
+O2,new_vs_malloc,operator new,262144,21,41.224
+O0,reading,vector range-for,65536,1,414459.766
+O0,reading,raw pointer,65536,1,134424.849
+O0,reading,std::array,65536,1,148256.486
+O0,reading,vector v[i],65536,1,249004.849
+O0,reading,std::array,65536,2,135017.041
+O0,reading,vector range-for,65536,2,412175.957
+O0,reading,raw pointer,65536,2,135595.270
+O0,reading,vector v[i],65536,2,242797.035
+O0,reading,vector v[i],65536,3,241499.035
+O0,reading,raw pointer,65536,3,136710.533
+O0,reading,std::array,65536,3,137406.425
+O0,reading,vector range-for,65536,3,413478.255
+O0,reading,vector v[i],65536,4,259938.047
+O0,reading,std::array,65536,4,147625.205
+O0,reading,vector range-for,65536,4,409848.894
+O0,reading,raw pointer,65536,4,136389.592
+O0,reading,vector range-for,65536,5,413519.128
+O0,reading,raw pointer,65536,5,132304.395
+O0,reading,vector v[i],65536,5,241460.314
+O0,reading,std::array,65536,5,138122.452
+O0,reading,std::array,65536,6,134191.274
+O0,reading,raw pointer,65536,6,132716.586
+O0,reading,vector range-for,65536,6,411309.957
+O0,reading,vector v[i],65536,6,234962.058
+O0,reading,vector range-for,65536,7,407124.191
+O0,reading,raw pointer,65536,7,131505.658
+O0,reading,vector v[i],65536,7,227674.395
+O0,reading,std::array,65536,7,134550.253
+O0,reading,raw pointer,65536,8,131203.072
+O0,reading,std::array,65536,8,132546.630
+O0,reading,vector range-for,65536,8,400283.021
+O0,reading,vector v[i],65536,8,233162.663
+O0,reading,std::array,65536,9,133581.226
+O0,reading,raw pointer,65536,9,131221.651
+O0,reading,vector v[i],65536,9,230764.791
+O0,reading,vector range-for,65536,9,408526.532
+O0,reading,vector v[i],65536,10,238827.837
+O0,reading,std::array,65536,10,149645.753
+O0,reading,vector range-for,65536,10,446215.362
+O0,reading,raw pointer,65536,10,133109.099
+O0,reading,raw pointer,65536,11,132283.250
+O0,reading,vector v[i],65536,11,255569.826
+O0,reading,vector range-for,65536,11,444754.660
+O0,reading,std::array,65536,11,139442.582
+O0,reading,raw pointer,65536,12,131995.500
+O0,reading,vector range-for,65536,12,410583.277
+O0,reading,std::array,65536,12,141897.390
+O0,reading,vector v[i],65536,12,235269.023
+O0,reading,vector v[i],65536,13,226745.070
+O0,reading,vector range-for,65536,13,402118.553
+O0,reading,std::array,65536,13,135040.342
+O0,reading,raw pointer,65536,13,132013.816
+O0,reading,raw pointer,65536,14,130958.809
+O0,reading,vector v[i],65536,14,225925.326
+O0,reading,vector range-for,65536,14,400488.745
+O0,reading,std::array,65536,14,133878.938
+O0,reading,vector range-for,65536,15,403846.298
+O0,reading,vector v[i],65536,15,231022.477
+O0,reading,std::array,65536,15,134290.733
+O0,reading,raw pointer,65536,15,131119.263
+O0,reading,vector range-for,65536,16,402656.021
+O0,reading,std::array,65536,16,134640.014
+O0,reading,vector v[i],65536,16,233310.698
+O0,reading,raw pointer,65536,16,130802.204
+O0,reading,vector range-for,65536,17,446917.064
+O0,reading,std::array,65536,17,144349.795
+O0,reading,vector v[i],65536,17,205269.244
+O0,reading,raw pointer,65536,17,133766.309
+O0,reading,raw pointer,65536,18,131549.441
+O0,reading,vector range-for,65536,18,333996.574
+O0,reading,vector v[i],65536,18,225868.535
+O0,reading,std::array,65536,18,148633.377
+O0,reading,raw pointer,65536,19,131239.651
+O0,reading,vector v[i],65536,19,180031.081
+O0,reading,vector range-for,65536,19,346108.426
+O0,reading,std::array,65536,19,148415.562
+O0,reading,vector range-for,65536,20,331052.596
+O0,reading,std::array,65536,20,113539.932
+O0,reading,raw pointer,65536,20,132186.151
+O0,reading,vector v[i],65536,20,206135.953
+O0,reading,raw pointer,65536,21,135963.493
+O0,reading,std::array,65536,21,147071.267
+O0,reading,vector range-for,65536,21,418514.574
+O0,reading,vector v[i],65536,21,220904.512
+O3,reading,vector range-for,65536,1,14271.294
+O3,reading,raw pointer,65536,1,14448.003
+O3,reading,std::array,65536,1,12495.309
+O3,reading,vector v[i],65536,1,13246.709
+O3,reading,std::array,65536,2,10202.608
+O3,reading,vector range-for,65536,2,9350.973
+O3,reading,raw pointer,65536,2,9068.161
+O3,reading,vector v[i],65536,2,11047.630
+O3,reading,vector v[i],65536,3,11518.362
+O3,reading,raw pointer,65536,3,11711.967
+O3,reading,std::array,65536,3,10899.209
+O3,reading,vector range-for,65536,3,11585.325
+O3,reading,vector v[i],65536,4,10181.578
+O3,reading,std::array,65536,4,9003.665
+O3,reading,vector range-for,65536,4,15134.769
+O3,reading,raw pointer,65536,4,15416.015
+O3,reading,vector range-for,65536,5,15816.366
+O3,reading,raw pointer,65536,5,15633.754
+O3,reading,vector v[i],65536,5,15374.204
+O3,reading,std::array,65536,5,15179.640
+O3,reading,std::array,65536,6,15544.972
+O3,reading,raw pointer,65536,6,15877.062
+O3,reading,vector range-for,65536,6,15917.130
+O3,reading,vector v[i],65536,6,14787.976
+O3,reading,vector range-for,65536,7,12448.608
+O3,reading,raw pointer,65536,7,15574.619
+O3,reading,vector v[i],65536,7,15319.064
+O3,reading,std::array,65536,7,14934.906
+O3,reading,raw pointer,65536,8,14987.401
+O3,reading,std::array,65536,8,15059.500
+O3,reading,vector range-for,65536,8,13512.780
+O3,reading,vector v[i],65536,8,15002.794
+O3,reading,std::array,65536,9,15229.048
+O3,reading,raw pointer,65536,9,12428.958
+O3,reading,vector v[i],65536,9,13786.350
+O3,reading,vector range-for,65536,9,15083.307
+O3,reading,vector v[i],65536,10,13450.538
+O3,reading,std::array,65536,10,14848.960
+O3,reading,vector range-for,65536,10,15704.263
+O3,reading,raw pointer,65536,10,13780.150
+O3,reading,raw pointer,65536,11,15129.504
+O3,reading,vector v[i],65536,11,15184.232
+O3,reading,vector range-for,65536,11,15243.330
+O3,reading,std::array,65536,11,11679.239
+O3,reading,raw pointer,65536,12,14738.678
+O3,reading,vector range-for,65536,12,13919.130
+O3,reading,std::array,65536,12,15021.272
+O3,reading,vector v[i],65536,12,15561.600
+O3,reading,vector v[i],65536,13,14904.552
+O3,reading,vector range-for,65536,13,13842.279
+O3,reading,std::array,65536,13,15152.991
+O3,reading,raw pointer,65536,13,15265.281
+O3,reading,raw pointer,65536,14,15108.013
+O3,reading,vector v[i],65536,14,15342.449
+O3,reading,vector range-for,65536,14,13834.482
+O3,reading,std::array,65536,14,15105.386
+O3,reading,vector range-for,65536,15,15442.393
+O3,reading,vector v[i],65536,15,15388.921
+O3,reading,std::array,65536,15,14804.306
+O3,reading,raw pointer,65536,15,15196.218
+O3,reading,vector range-for,65536,16,14824.076
+O3,reading,std::array,65536,16,14658.870
+O3,reading,vector v[i],65536,16,15670.867
+O3,reading,raw pointer,65536,16,14172.715
+O3,reading,vector range-for,65536,17,15231.327
+O3,reading,std::array,65536,17,14341.496
+O3,reading,vector v[i],65536,17,15351.368
+O3,reading,raw pointer,65536,17,15154.753
+O3,reading,raw pointer,65536,18,14691.939
+O3,reading,vector range-for,65536,18,14075.511
+O3,reading,vector v[i],65536,18,15366.073
+O3,reading,std::array,65536,18,12756.809
+O3,reading,raw pointer,65536,19,14191.098
+O3,reading,vector v[i],65536,19,15152.335
+O3,reading,vector range-for,65536,19,14445.702
+O3,reading,std::array,65536,19,14604.468
+O3,reading,vector range-for,65536,20,15305.196
+O3,reading,std::array,65536,20,15168.014
+O3,reading,raw pointer,65536,20,12251.281
+O3,reading,vector v[i],65536,20,15679.051
+O3,reading,raw pointer,65536,21,15306.465
+O3,reading,std::array,65536,21,12713.084
+O3,reading,vector range-for,65536,21,15588.263
+O3,reading,vector v[i],65536,21,15168.734

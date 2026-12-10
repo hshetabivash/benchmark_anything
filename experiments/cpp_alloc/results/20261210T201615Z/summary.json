@@ -1,0 +1,712 @@
+[
+ {
+  "build": "O2",
+  "comparison": "growth",
+  "variant": "new int[n] + p[i]",
+  "param": 1024,
+  "median_ns": 190.397,
+  "q1": 180.484,
+  "q3": 215.36700000000002,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "growth",
+  "variant": "resize + v[i]",
+  "param": 1024,
+  "median_ns": 207.311,
+  "q1": 201.95600000000002,
+  "q3": 292.402,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "growth",
+  "variant": "reserve + push_back",
+  "param": 1024,
+  "median_ns": 626.214,
+  "q1": 572.201,
+  "q3": 839.251,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "growth",
+  "variant": "push_back",
+  "param": 1024,
+  "median_ns": 814.128,
+  "q1": 778.6295,
+  "q3": 1059.9505,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "growth",
+  "variant": "new int[n] + p[i]",
+  "param": 65536,
+  "median_ns": 10092.125,
+  "q1": 9863.866,
+  "q3": 11073.301,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "growth",
+  "variant": "resize + v[i]",
+  "param": 65536,
+  "median_ns": 14242.748,
+  "q1": 14038.875,
+  "q3": 14804.9175,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "growth",
+  "variant": "reserve + push_back",
+  "param": 65536,
+  "median_ns": 36486.944,
+  "q1": 35879.341,
+  "q3": 45160.994000000006,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "growth",
+  "variant": "push_back",
+  "param": 65536,
+  "median_ns": 44246.058,
+  "q1": 42471.69500000001,
+  "q3": 55913.7295,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "growth",
+  "variant": "new int[n] + p[i]",
+  "param": 1048576,
+  "median_ns": 226311.821,
+  "q1": 203359.866,
+  "q3": 275912.7235,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "growth",
+  "variant": "resize + v[i]",
+  "param": 1048576,
+  "median_ns": 416719.118,
+  "q1": 356480.941,
+  "q3": 447365.8675,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "growth",
+  "variant": "reserve + push_back",
+  "param": 1048576,
+  "median_ns": 779972.105,
+  "q1": 709039.5264999999,
+  "q3": 913056.816,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "growth",
+  "variant": "push_back",
+  "param": 1048576,
+  "median_ns": 1108912.083,
+  "q1": 1057177.5835,
+  "q3": 1237121.333,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "malloc",
+  "param": 16,
+  "median_ns": 7.508,
+  "q1": 7.167999999999999,
+  "q3": 9.0135,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "operator new",
+  "param": 16,
+  "median_ns": 10.874,
+  "q1": 9.819500000000001,
+  "q3": 12.231,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "new char[]",
+  "param": 16,
+  "median_ns": 11.83,
+  "q1": 11.414,
+  "q3": 14.402000000000001,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "malloc",
+  "param": 64,
+  "median_ns": 7.536,
+  "q1": 7.1195,
+  "q3": 9.573,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "operator new",
+  "param": 64,
+  "median_ns": 10.292,
+  "q1": 9.913499999999999,
+  "q3": 12.3545,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "new char[]",
+  "param": 64,
+  "median_ns": 11.637,
+  "q1": 11.461500000000001,
+  "q3": 14.881,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "malloc",
+  "param": 256,
+  "median_ns": 7.501,
+  "q1": 7.2075,
+  "q3": 11.1015,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "operator new",
+  "param": 256,
+  "median_ns": 10.301,
+  "q1": 9.828,
+  "q3": 12.040500000000002,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "new char[]",
+  "param": 256,
+  "median_ns": 11.912,
+  "q1": 11.514,
+  "q3": 15.1295,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "malloc",
+  "param": 1024,
+  "median_ns": 7.472,
+  "q1": 7.154,
+  "q3": 7.9435,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "operator new",
+  "param": 1024,
+  "median_ns": 10.118,
+  "q1": 9.8005,
+  "q3": 12.445,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "new char[]",
+  "param": 1024,
+  "median_ns": 11.542,
+  "q1": 11.459,
+  "q3": 12.7265,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "malloc",
+  "param": 4096,
+  "median_ns": 31.062,
+  "q1": 29.648,
+  "q3": 36.726,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "operator new",
+  "param": 4096,
+  "median_ns": 33.674,
+  "q1": 31.9065,
+  "q3": 38.201499999999996,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "new char[]",
+  "param": 4096,
+  "median_ns": 34.238,
+  "q1": 33.248,
+  "q3": 37.7545,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "new char[]",
+  "param": 65536,
+  "median_ns": 28.458,
+  "q1": 27.6205,
+  "q3": 34.716499999999996,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "malloc",
+  "param": 65536,
+  "median_ns": 29.541,
+  "q1": 25.354,
+  "q3": 39.0235,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "operator new",
+  "param": 65536,
+  "median_ns": 30.56,
+  "q1": 26.207,
+  "q3": 36.602500000000006,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "malloc",
+  "param": 262144,
+  "median_ns": 24.635,
+  "q1": 23.914,
+  "q3": 36.833,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "new char[]",
+  "param": 262144,
+  "median_ns": 27.275,
+  "q1": 26.3785,
+  "q3": 36.105500000000006,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "operator new",
+  "param": 262144,
+  "median_ns": 27.802,
+  "q1": 25.3385,
+  "q3": 39.4375,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "malloc",
+  "param": 1048576,
+  "median_ns": 27.405,
+  "q1": 24.988,
+  "q3": 36.00149999999999,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "operator new",
+  "param": 1048576,
+  "median_ns": 27.603,
+  "q1": 26.1045,
+  "q3": 34.6755,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "new_vs_malloc",
+  "variant": "new char[]",
+  "param": 1048576,
+  "median_ns": 28.407,
+  "q1": 27.9595,
+  "q3": 37.542,
+  "runs": 21
+ },
+ {
+  "build": "O0",
+  "comparison": "reading",
+  "variant": "raw pointer",
+  "param": 65536,
+  "median_ns": 132186.151,
+  "q1": 131230.651,
+  "q3": 134095.579,
+  "runs": 21
+ },
+ {
+  "build": "O0",
+  "comparison": "reading",
+  "variant": "std::array",
+  "param": 65536,
+  "median_ns": 137406.425,
+  "q1": 134241.0035,
+  "q3": 147348.23599999998,
+  "runs": 21
+ },
+ {
+  "build": "O0",
+  "comparison": "reading",
+  "variant": "vector v[i]",
+  "param": 65536,
+  "median_ns": 233162.663,
+  "q1": 225896.93050000002,
+  "q3": 241479.67450000002,
+  "runs": 21
+ },
+ {
+  "build": "O0",
+  "comparison": "reading",
+  "variant": "vector range-for",
+  "param": 65536,
+  "median_ns": 409848.894,
+  "q1": 401303.649,
+  "q3": 413989.44700000004,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "reading",
+  "variant": "std::array",
+  "param": 65536,
+  "median_ns": 8842.87,
+  "q1": 8689.504,
+  "q3": 10210.193,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "reading",
+  "variant": "vector v[i]",
+  "param": 65536,
+  "median_ns": 17562.103,
+  "q1": 17324.7065,
+  "q3": 19075.2755,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "reading",
+  "variant": "raw pointer",
+  "param": 65536,
+  "median_ns": 17611.453,
+  "q1": 17306.099000000002,
+  "q3": 18716.3185,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "reading",
+  "variant": "vector range-for",
+  "param": 65536,
+  "median_ns": 17982.163,
+  "q1": 17498.5405,
+  "q3": 22743.355,
+  "runs": 21
+ },
+ {
+  "build": "O3",
+  "comparison": "reading",
+  "variant": "std::array",
+  "param": 65536,
+  "median_ns": 14804.306,
+  "q1": 12604.1965,
+  "q3": 15129.1885,
+  "runs": 21
+ },
+ {
+  "build": "O3",
+  "comparison": "reading",
+  "variant": "vector range-for",
+  "param": 65536,
+  "median_ns": 14824.076,
+  "q1": 13838.3805,
+  "q3": 15373.7945,
+  "runs": 21
+ },
+ {
+  "build": "O3",
+  "comparison": "reading",
+  "variant": "raw pointer",
+  "param": 65536,
+  "median_ns": 14987.401,
+  "q1": 13976.432499999999,
+  "q3": 15285.873,
+  "runs": 21
+ },
+ {
+  "build": "O3",
+  "comparison": "reading",
+  "variant": "vector v[i]",
+  "param": 65536,
+  "median_ns": 15168.734,
+  "q1": 13618.444,
+  "q3": 15370.138500000001,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "small_objects",
+  "variant": "read: vector<Particle>",
+  "param": 1000000,
+  "median_ns": 1773137.727,
+  "q1": 1578979.3635,
+  "q3": 1908233.7725,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "small_objects",
+  "variant": "build: vector<Particle>",
+  "param": 1000000,
+  "median_ns": 6451071.5,
+  "q1": 5917297.75,
+  "q3": 7078807.0,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "small_objects",
+  "variant": "read: pointers in order",
+  "param": 1000000,
+  "median_ns": 8520202.5,
+  "q1": 7160019.0,
+  "q3": 8960876.75,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "small_objects",
+  "variant": "read: pointers shuffled",
+  "param": 1000000,
+  "median_ns": 13986092.0,
+  "q1": 13421392.0,
+  "q3": 14766448.5,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "small_objects",
+  "variant": "build: vector<unique_ptr>",
+  "param": 1000000,
+  "median_ns": 43535510.0,
+  "q1": 41201165.5,
+  "q3": 54716926.0,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "zeroed_buffer",
+  "variant": "new int[n]",
+  "param": 1024,
+  "median_ns": 305.316,
+  "q1": 300.94849999999997,
+  "q3": 327.956,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "zeroed_buffer",
+  "variant": "make_unique_for_overwrite",
+  "param": 1024,
+  "median_ns": 321.672,
+  "q1": 303.3665,
+  "q3": 382.59950000000003,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "zeroed_buffer",
+  "variant": "malloc + memset",
+  "param": 1024,
+  "median_ns": 327.184,
+  "q1": 321.927,
+  "q3": 350.346,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "zeroed_buffer",
+  "variant": "vector<int>(n)",
+  "param": 1024,
+  "median_ns": 331.825,
+  "q1": 327.414,
+  "q3": 386.7265,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "zeroed_buffer",
+  "variant": "new int[n]()",
+  "param": 1024,
+  "median_ns": 333.881,
+  "q1": 326.7905,
+  "q3": 394.994,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "zeroed_buffer",
+  "variant": "calloc",
+  "param": 1024,
+  "median_ns": 349.959,
+  "q1": 322.602,
+  "q3": 362.7995,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "zeroed_buffer",
+  "variant": "new int[n]",
+  "param": 65536,
+  "median_ns": 17840.713,
+  "q1": 17442.6735,
+  "q3": 20315.555,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "zeroed_buffer",
+  "variant": "make_unique_for_overwrite",
+  "param": 65536,
+  "median_ns": 19176.756,
+  "q1": 17297.406000000003,
+  "q3": 20881.425000000003,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "zeroed_buffer",
+  "variant": "vector<int>(n)",
+  "param": 65536,
+  "median_ns": 21754.2,
+  "q1": 21501.9875,
+  "q3": 25415.9185,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "zeroed_buffer",
+  "variant": "calloc",
+  "param": 65536,
+  "median_ns": 22388.6,
+  "q1": 21631.521999999997,
+  "q3": 24639.567499999997,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "zeroed_buffer",
+  "variant": "new int[n]()",
+  "param": 65536,
+  "median_ns": 22475.296,
+  "q1": 21623.616,
+  "q3": 26552.6455,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "zeroed_buffer",
+  "variant": "malloc + memset",
+  "param": 65536,
+  "median_ns": 22674.703,
+  "q1": 21603.805,
+  "q3": 25403.11,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "zeroed_buffer",
+  "variant": "make_unique_for_overwrite",
+  "param": 1048576,
+  "median_ns": 318484.159,
+  "q1": 302322.85699999996,
+  "q3": 341887.254,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "zeroed_buffer",
+  "variant": "new int[n]",
+  "param": 1048576,
+  "median_ns": 324488.825,
+  "q1": 304014.237,
+  "q3": 351422.71900000004,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "zeroed_buffer",
+  "variant": "malloc + memset",
+  "param": 1048576,
+  "median_ns": 481335.075,
+  "q1": 446011.55000000005,
+  "q3": 538895.8125,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "zeroed_buffer",
+  "variant": "vector<int>(n)",
+  "param": 1048576,
+  "median_ns": 494292.821,
+  "q1": 484907.17949999997,
+  "q3": 518292.6155,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "zeroed_buffer",
+  "variant": "calloc",
+  "param": 1048576,
+  "median_ns": 496559.488,
+  "q1": 465644.988,
+  "q3": 551906.6340000001,
+  "runs": 21
+ },
+ {
+  "build": "O2",
+  "comparison": "zeroed_buffer",
+  "variant": "new int[n]()",
+  "param": 1048576,
+  "median_ns": 514514.615,
+  "q1": 466136.936,
+  "q3": 561305.3330000001,
+  "runs": 21
+ }
+]

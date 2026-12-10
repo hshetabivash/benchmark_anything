@@ -1,0 +1,1 @@
+Table of bars: extra time to get a buffer of ints, write every element and free it, compared with an uninitialized new int[n]. vector<int>(n): 4 KB +9%, 256 KB +22%, 4 MB +52%; new int[n](): 4 KB +9%, 256 KB +26%, 4 MB +59%; malloc + memset: 4 KB +7%, 256 KB +27%, 4 MB +48%; calloc: 4 KB +15%, 256 KB +25%, 4 MB +53%; make_unique_for_overwrite: 4 KB +5%, 256 KB +7%, 4 MB -2%.

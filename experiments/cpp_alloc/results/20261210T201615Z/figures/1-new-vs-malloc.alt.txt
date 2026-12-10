@@ -1,0 +1,1 @@
+Line chart: time to allocate and free one block, by block size from 16 bytes to 1 MB, for malloc, operator new and new char[]. Up to 1 KB: malloc about 7.5 ns, operator new 10.1 ns, new char[] 11.5 ns. From 4 KB up all three cost 25 to 34 ns. The shaded region up to 1 KB is served by glibc's per-thread cache.

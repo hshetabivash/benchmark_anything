@@ -1,0 +1,1 @@
+Bar chart in milliseconds. Building 1,000,000 32-byte objects: one vector<Particle> 6.5 ms, one new per object 43.5 ms. Reading one field from each: vector<Particle> 1.8 ms, pointers in allocation order 8.5 ms, pointers shuffled 14.0 ms.
