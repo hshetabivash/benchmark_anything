@@ -1,0 +1,2 @@
+static/app/components/stackTrace/frame/getFrameVariableCopyText.ts(79,21): error TS2339: Property 'rawJSON' does not exist on type 'JSON'.
+static/oxlint/eslintPluginScraps/src/ast/utils/selectors.ts(21,3): error TS2578: Unused '@ts-expect-error' directive.
