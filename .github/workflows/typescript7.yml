@@ -8,7 +8,7 @@ on:
     inputs:
       projects:
         description: "comma-separated projects from experiments/typescript7/projects.json"
-        default: "ky,playwright,bluesky,vscode,sentry"
+        default: "ky,playwright"
       ts7:
         description: "npm version or range of typescript (TypeScript 7)"
         default: "7"

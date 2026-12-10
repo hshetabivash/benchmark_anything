@@ -63,6 +63,17 @@ def timed(launcher, cmd, cwd, cpus=None):
     return wall / 1e9, peak / 1024, (user + system) / 1e6, proc.returncode, errors, out
 
 
+def package_bin(package_dir, *names):
+    """Path of the first of names in a package's own "bin" field."""
+    bins = json.loads((package_dir / "package.json").read_text()).get("bin", {})
+    if isinstance(bins, str):
+        bins = {"tsc": bins}
+    for name in names:
+        if name in bins:
+            return (package_dir / bins[name]).resolve()
+    raise SystemExit(f"{package_dir} has no bin named any of {names}: {bins}")
+
+
 def detect_install(repo):
     if (repo / "pnpm-lock.yaml").exists():
         return ["pnpm", "install", "--frozen-lockfile", "--ignore-scripts"]
@@ -119,13 +130,20 @@ def main():
     if not (args.ts6_bin and args.ts7_bin):
         sh(["npm", "install", "--no-audit", "--no-fund", "--prefix", str(tools),
             f"typescript@{args.ts7}", f"@typescript/typescript6@{args.ts6}"])
-    ts7 = Path(args.ts7_bin) if args.ts7_bin else tools / "node_modules" / ".bin" / "tsc"
-    ts6 = Path(args.ts6_bin) if args.ts6_bin else tools / "node_modules" / ".bin" / "tsc6"
+    # Resolve each compiler from its own package's "bin" entry. Both packages can
+    # claim the name "tsc" in node_modules/.bin, and whichever links last wins,
+    # which once made the "ts7" runs silently use TypeScript 6.
+    ts7 = Path(args.ts7_bin) if args.ts7_bin else package_bin(tools / "node_modules" / "typescript", "tsc")
+    ts6 = Path(args.ts6_bin) if args.ts6_bin else package_bin(tools / "node_modules" / "@typescript" / "typescript6", "tsc6", "tsc")
     versions = {
         "ts7": sh([str(ts7), "--version"]).stdout.strip(),
         "ts6": sh([str(ts6), "--version"]).stdout.strip(),
         "node": sh(["node", "--version"]).stdout.strip(),
     }
+    for name, major in (("ts7", "7"), ("ts6", "6")):
+        found = re.search(r"(\d+)\.\d+", versions[name])
+        if not found or found.group(1) != major:
+            raise SystemExit(f"{name} is not TypeScript {major}: {versions[name]!r}")
     compilers = {"ts6": [str(ts6)], "ts7": [str(ts7)], "ts7_single": [str(ts7), "--singleThreaded"]}
     launcher = build_launcher(work)
     check = spec["check"]
